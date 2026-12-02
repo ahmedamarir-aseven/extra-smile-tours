@@ -242,7 +242,7 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-[#0B0908]/65" />
 
         {/* HERO CONTENT — Clean, focused, left-aligned */}
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full pt-16 sm:pt-20">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full pt-16 pb-10 sm:pt-20 sm:pb-12">
           <div className="w-full max-w-xl lg:max-w-2xl space-y-5 sm:space-y-6">
             {/* Reserved eyebrow spacing (kept intentionally blank) */}
             <p

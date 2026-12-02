@@ -32,7 +32,7 @@ export function TrustBadgesBar() {
   ];
 
   return (
-    <section className="py-8 bg-sand/30 border-y border-border/40">
+    <section className="relative z-20 -mt-7 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-background pt-9 pb-8 sm:pt-11 sm:pb-10 border-b border-border/40 shadow-[0_-12px_40px_rgba(0,0,0,0.14)]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {badges.map((b, idx) => {
