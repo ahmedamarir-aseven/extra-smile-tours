@@ -23,6 +23,7 @@ function TermsPage() {
         title={t.legal.termsTitle}
         subtitle={t.legal.termsSubtitle}
         backgroundImage="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/e8/f2/3f/caption.jpg?w=1400&h=-1&s=1"
+        showSocialProof={false}
       />
       {/* Overlapping Rounded Ivory Sheet */}
       <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] py-12 sm:py-16">

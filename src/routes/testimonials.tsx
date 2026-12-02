@@ -6,10 +6,11 @@ import {
   Compass,
   ExternalLink,
   MessageSquarePlus,
+  ShieldCheck,
   Star,
   UserCheck,
 } from "lucide-react";
-import { PageHeader, PageShell } from "@/components/PageShell";
+import { PageHeader, PageShell, SheetHighlightStrip } from "@/components/PageShell";
 
 const TESTIMONIALS_HERO_BG =
   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/56/fb/15/caption.jpg?w=1600&h=-1&s=1";
@@ -269,6 +270,25 @@ function TestimonialsPage() {
     },
   ];
 
+  const reviewPillars = [
+    {
+      icon: Star,
+      label: { EN: "4.9 / 5.0 Average Score", FR: "Note Moyenne 4,9 / 5", ES: "Nota Media 4,9 / 5", AR: "تقييم 4.9 من 5.0" }[language],
+    },
+    {
+      icon: Award,
+      label: { EN: "510+ Verified Reviews", FR: "510+ Avis Vérifiés", ES: "510+ Reseñas Reales", AR: "أكثر من 510 تقييم" }[language],
+    },
+    {
+      icon: ShieldCheck,
+      label: { EN: "97% Traveler Approval", FR: "97% Recommandé", ES: "97% Recomendado", AR: "97% توصية المسافرين" }[language],
+    },
+    {
+      icon: UserCheck,
+      label: { EN: "Licensed Driver-Guides", FR: "Guides Agréés d'État", ES: "Guías Oficiales", AR: "مرشدون وسائقون مرخصون" }[language],
+    },
+  ];
+
   return (
     <PageShell>
       <PageHeader
@@ -277,7 +297,7 @@ function TestimonialsPage() {
         subtitle={t.testimonialsPage.subtitle}
         backgroundImage={TESTIMONIALS_HERO_BG}
         badge={
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-emerald-100 text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-emerald-100 text-xs font-bold">
             <Star className="w-3.5 h-3.5 fill-emerald-300 text-emerald-300 shrink-0" />
             <span>{copy.headerBadge}</span>
           </span>
@@ -285,7 +305,10 @@ function TestimonialsPage() {
       />
 
       {/* Overlapping Rounded Ivory Sheet */}
-      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-10 sm:pt-14 pb-20 lg:pb-24">
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-6 sm:pt-9 pb-20 lg:pb-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 pb-8">
+        <SheetHighlightStrip items={reviewPillars} />
+      </div>
       {/* ──────────────── Verified TripAdvisor Overview & Score Breakdown ──────────────── */}
       <section className="mx-auto max-w-7xl px-5 sm:px-8 pb-6">
         <div className="rounded-[2rem] bg-[#E9F9F0] border border-[#C5ECD6] p-6 sm:p-10 shadow-xs">

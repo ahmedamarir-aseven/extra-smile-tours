@@ -23,6 +23,7 @@ function PrivacyPolicyPage() {
         eyebrow={t.legal.privacyBadge}
         title={t.legal.privacyTitle}
         subtitle={t.legal.privacySubtitle}
+        showSocialProof={false}
       />
       {/* Overlapping Rounded Ivory Sheet */}
       <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] py-12 sm:py-16">

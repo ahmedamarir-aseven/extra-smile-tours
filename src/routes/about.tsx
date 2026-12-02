@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
-import { PageShell, PageHeader } from "@/components/PageShell";
+import { ArrowRight, ArrowUpRight, Award, CheckCircle2, Compass, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { PageShell, PageHeader, SheetHighlightStrip } from "@/components/PageShell";
 import tea from "@/assets/about-tea.jpg";
 import { useTranslation } from "@/services/i18n";
 
@@ -26,7 +26,26 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+
+  const pillars = [
+    {
+      icon: Award,
+      label: { EN: "Licensed Since 2012", FR: "Agréée Depuis 2012", ES: "Licencia Desde 2012", AR: "مرخصة منذ 2012" }[language],
+    },
+    {
+      icon: Users,
+      label: { EN: "+8,400 Happy Guests", FR: "+8 400 Voyageurs Ravis", ES: "+8.400 Viajeros Felices", AR: "+8,400 مسافر سعيد" }[language],
+    },
+    {
+      icon: ShieldCheck,
+      label: { EN: "100% Local Guides", FR: "100% Guides Locaux", ES: "100% Guías Locales", AR: "مرشدون محليون 100%" }[language],
+    },
+    {
+      icon: Compass,
+      label: { EN: "Tailor-Made Morocco", FR: "Maroc Sur Mesure", ES: "Marruecos a Medida", AR: "رحلات مصممة حسب الطلب" }[language],
+    },
+  ];
 
   return (
     <PageShell>
@@ -38,7 +57,11 @@ function AboutPage() {
       />
 
       {/* Overlapping Rounded Ivory Sheet */}
-      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-12 sm:pt-16 pb-24 lg:pb-32">
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-6 sm:pt-9 pb-20 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 pb-10">
+          <SheetHighlightStrip items={pillars} />
+        </div>
+
         <section className="mx-auto max-w-4xl px-6 pb-16 lg:pb-20 text-center">
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F2EEE4] px-4 py-1.5 rounded-full inline-block border border-[#E5DEC9] mb-6">
             {t.aboutPage.rootsEyebrow}

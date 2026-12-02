@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
-import { ArrowUpRight, ArrowRight, Sparkles, MapPin, Compass } from "lucide-react";
-import { PageShell, PageHeader } from "@/components/PageShell";
+import { ArrowUpRight, ArrowRight, Sparkles, MapPin, Compass, Mountain, Sun, Waves } from "lucide-react";
+import { PageShell, PageHeader, SheetHighlightStrip } from "@/components/PageShell";
 import { destinations } from "@/data/destinations";
 
 import aitbenhaddouImg from "@/assets/aitbenhaddou.jpg";
@@ -45,6 +45,25 @@ function DestinationsPage() {
     return base.map((d) => localizeDestination(d, language));
   }, [selectedCategory, language]);
 
+  const destPillars = [
+    {
+      icon: Sun,
+      label: { EN: "Erg Chebbi Sahara", FR: "Sahara d'Erg Chebbi", ES: "Sáhara Erg Chebbi", AR: "صحراء عرق الشبي" }[language],
+    },
+    {
+      icon: Mountain,
+      label: { EN: "High Atlas Peaks", FR: "Sommets Haut Atlas", ES: "Cumbres Alto Atlas", AR: "قمم الأطلس الكبير" }[language],
+    },
+    {
+      icon: Waves,
+      label: { EN: "Atlantic Coast", FR: "Côte Atlantique", ES: "Costa Atlántica", AR: "الساحل الأطلسي" }[language],
+    },
+    {
+      icon: Compass,
+      label: { EN: "Imperial Cities", FR: "Villes Impériales", ES: "Ciudades Imperiales", AR: "المدن الإمبراطورية" }[language],
+    },
+  ];
+
   return (
     <PageShell>
       <PageHeader
@@ -55,8 +74,12 @@ function DestinationsPage() {
       />
 
       {/* Overlapping Rounded Ivory Sheet */}
-      <section className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-10 sm:pt-14 pb-20 lg:pb-24">
+      <section className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-6 sm:pt-9 pb-20 lg:pb-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="pb-8">
+          <SheetHighlightStrip items={destPillars} />
+        </div>
+
         {/* Category Filter Pills */}
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none">
           {categories.map((cat) => {

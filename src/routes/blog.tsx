@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Clock, Filter } from "lucide-react";
-import { PageShell, PageHeader } from "@/components/PageShell";
+import { ArrowRight, ArrowUpRight, BookOpen, Clock, Compass, Filter, Mountain, ShieldCheck, Sparkles } from "lucide-react";
+import { PageShell, PageHeader, SheetHighlightStrip } from "@/components/PageShell";
 import { guidebooks } from "@/data/guidebooks";
 
 const BLOG_HERO_BG =
@@ -66,6 +66,25 @@ function BlogPage() {
   const feature = filteredArticles[0] || localizeGuidebook(guidebooks[0], language);
   const rest = filteredArticles.slice(1);
 
+  const blogPillars = [
+    {
+      icon: Mountain,
+      label: { EN: "High Atlas Advice", FR: "Conseils Haut Atlas", ES: "Guía Alto Atlas", AR: "نصائح الأطلس الكبير" }[language],
+    },
+    {
+      icon: Compass,
+      label: { EN: "Sahara Packing Lists", FR: "Valise pour le Sahara", ES: "Qué Llevar al Sáhara", AR: "تجهيزات الصحراء الكبرى" }[language],
+    },
+    {
+      icon: BookOpen,
+      label: { EN: "Medina & Souk Tips", FR: "Codes des Médinas", ES: "Etiqueta en Zocos", AR: "آداب الأسواق التقليدية" }[language],
+    },
+    {
+      icon: ShieldCheck,
+      label: { EN: "Written by Locals", FR: "Rédigé par Nos Guides", ES: "Escrito por Locales", AR: "بقلم مرشدين محليين" }[language],
+    },
+  ];
+
   return (
     <PageShell>
       <PageHeader
@@ -76,10 +95,12 @@ function BlogPage() {
       />
 
       {/* Overlapping Rounded Ivory Sheet */}
-      <section className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-10 sm:pt-14 pb-20 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-6 sm:pt-9 pb-20 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
+          <SheetHighlightStrip items={blogPillars} />
+
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-12 pb-6 border-b border-[#E7E1D4]">
+        <div className="flex flex-wrap items-center gap-2 pb-6 border-b border-[#E7E1D4]">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground mr-2">
             <Filter className="w-3.5 h-3.5" />
             <span>{t.blogPage.filterTopics}</span>
@@ -192,6 +213,38 @@ function BlogPage() {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Bottom CTA Banner */}
+        <div className="mt-8 rounded-[2rem] bg-ink text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-widest text-primary">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{t.destinationsPage.aiEyebrow}</span>
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-light leading-tight">
+              {t.home.builderTitleLine1} {t.home.builderTitleLine2}
+            </h2>
+            <p className="text-sm sm:text-base text-white/80 font-light leading-relaxed">
+              {t.home.builderBody}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/build-your-trip"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-deep text-ink font-bold px-6 py-3.5 text-xs sm:text-sm transition"
+            >
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>{t.destinationsPage.aiPrimaryCta}</span>
+            </Link>
+            <Link
+              to="/tours"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 text-xs sm:text-sm transition"
+            >
+              <span>{t.destinationsPage.aiSecondaryCta}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </div>
         </div>
         </div>
       </section>

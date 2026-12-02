@@ -117,16 +117,17 @@ function BlogArticlePage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-white/85 hover:text-primary transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-semibold transition"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               <span>{t.blogPage.backToGuides}</span>
             </Link>
-            <div className="flex items-center gap-3 text-xs">
-              <span className="px-3.5 py-1.5 rounded-full bg-primary/95 border border-primary/40 font-bold uppercase tracking-wider text-ink shadow-sm">
-                {article.category}
+            <div className="flex items-center gap-2.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF3DD] text-ink font-bold shadow-xs">
+                <BookOpen className="h-3.5 w-3.5 text-primary-deep" />
+                <span>{article.category}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-white/85 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white font-semibold">
                 <Clock className="h-3.5 w-3.5 text-primary" />
                 {article.readTime}
               </span>
