@@ -19,7 +19,7 @@ export function SiteFooter() {
   const { t, language } = useTranslation();
 
   return (
-    <footer className="relative mt-20 overflow-hidden bg-black text-white">
+    <footer className="relative mt-0 overflow-hidden bg-black text-white">
       {/* Background Desert Photography with Vignette */}
       <div className="absolute inset-0">
         <img
@@ -35,7 +35,7 @@ export function SiteFooter() {
       {/* Creative Dune Wave Divider at the Top */}
       <div className="relative z-10 w-full overflow-hidden leading-none -mb-1 pointer-events-none">
         <svg
-          className="relative block w-full h-20 sm:h-28 md:h-36 lg:h-44 text-background fill-current"
+          className="relative block w-full h-20 sm:h-28 md:h-36 lg:h-44 text-[#FAF8F4] fill-current"
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
         >

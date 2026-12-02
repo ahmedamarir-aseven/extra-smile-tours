@@ -284,8 +284,10 @@ function TestimonialsPage() {
         }
       />
 
+      {/* Overlapping Rounded Ivory Sheet */}
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-10 sm:pt-14 pb-20 lg:pb-24">
       {/* ──────────────── Verified TripAdvisor Overview & Score Breakdown ──────────────── */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 pt-12 pb-6">
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 pb-6">
         <div className="rounded-[2rem] bg-[#E9F9F0] border border-[#C5ECD6] p-6 sm:p-10 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Main Score, Ranking & Tripadvisor Action Links */}
@@ -400,7 +402,7 @@ function TestimonialsPage() {
       </section>
 
       {/* ──────────────── Topic Filter Bar + Detailed TripAdvisor Reviews ──────────────── */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-12 lg:py-16">
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 pt-10">
         <div className="flex flex-wrap items-center gap-2.5 mb-10">
           {filters.map((filter) => {
             const active = activeTopic === filter.id;
@@ -412,7 +414,7 @@ function TestimonialsPage() {
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                   active
                     ? "bg-[#00AA6C] text-white border-[#00AA6C] shadow-xs"
-                    : "bg-white text-ink border-border hover:border-[#00AA6C]/50 hover:bg-[#E9F9F0]/50"
+                    : "bg-white text-ink border-[#E7E1D4] hover:border-[#00AA6C]/50 hover:bg-[#E9F9F0]/50"
                 }`}
               >
                 <span>{filter.label}</span>
@@ -445,7 +447,7 @@ function TestimonialsPage() {
             return (
               <article
                 key={review.id}
-                className="rounded-[2rem] bg-[#F8F7F4] border border-border/60 p-6 sm:p-8 shadow-2xs hover:shadow-warm transition-all duration-300 flex flex-col justify-between gap-6"
+                className="rounded-[2rem] bg-white border border-[#E7E1D4] p-6 sm:p-8 shadow-2xs hover:shadow-warm transition-all duration-300 flex flex-col justify-between gap-6"
               >
                 <div className="space-y-4">
                   {/* Top Bar: 5 Green Circles + Verified Badge + Owl Link */}
@@ -576,6 +578,7 @@ function TestimonialsPage() {
           </div>
         </div>
       </section>
+      </div>
     </PageShell>
   );
 }

@@ -24,9 +24,11 @@ function PrivacyPolicyPage() {
         title={t.legal.privacyTitle}
         subtitle={t.legal.privacySubtitle}
       />
-      <div className="py-12 sm:py-16 px-6 sm:px-12 max-w-4xl mx-auto space-y-8 text-foreground">
-        <div className="bg-card border border-border/80 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
-          <div className="flex items-center gap-3 pb-6 border-b border-border/60">
+      {/* Overlapping Rounded Ivory Sheet */}
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] py-12 sm:py-16">
+        <div className="px-6 sm:px-12 max-w-4xl mx-auto space-y-8 text-foreground">
+        <div className="bg-white border border-[#E7E1D4] rounded-[2rem] p-6 sm:p-10 shadow-xs space-y-6">
+          <div className="flex items-center gap-3 pb-6 border-b border-[#E7E1D4]">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary-deep flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
@@ -81,7 +83,7 @@ function PrivacyPolicyPage() {
             <p className="text-sm text-muted-foreground leading-relaxed font-light">
               If you wish to review, update, or request the deletion of your personal contact data, please reach out directly:
             </p>
-            <div className="p-4 rounded-2xl bg-muted/50 border border-border/60 flex flex-col sm:flex-row gap-4 text-xs font-medium">
+            <div className="p-4 rounded-2xl bg-[#F2EEE4]/70 border border-[#E5DEC9] flex flex-col sm:flex-row gap-4 text-xs font-medium">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-primary" />
                 <span>contact@extrasmiletravel.com</span>
@@ -104,6 +106,7 @@ function PrivacyPolicyPage() {
             <ArrowLeft className="w-4 h-4" />
             <span>{t.common.backToHome}</span>
           </Link>
+        </div>
         </div>
       </div>
     </PageShell>

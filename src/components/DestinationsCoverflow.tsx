@@ -176,7 +176,7 @@ export function DestinationsCoverflow() {
 
   return (
     <section
-      className="relative py-28 lg:py-36 overflow-hidden"
+      className="relative bg-[#FAF8F4] py-24 lg:py-32 overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => {
         if (!isDragging) setIsPaused(false);
@@ -184,7 +184,7 @@ export function DestinationsCoverflow() {
     >
       {/* SECTION HEADER */}
       <div data-scroll-fade className="mx-auto max-w-7xl px-6 text-center mb-8 sm:mb-12">
-        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-block border border-border/40 mb-4 shadow-2xs">
+        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-foreground/80 bg-[#F2EEE4] px-4 py-1.5 rounded-full inline-block border border-[#E5DEC9] mb-4 shadow-2xs">
           {t.coverflow.eyebrow}
         </span>
         <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-ink tracking-tight">
@@ -200,14 +200,14 @@ export function DestinationsCoverflow() {
             <button
               onClick={prev}
               aria-label="Previous category"
-              className="h-11 w-11 rounded-full border border-border/80 bg-white hover:bg-ink hover:text-white hover:border-ink text-ink flex items-center justify-center transition-all shadow-xs cursor-pointer active:scale-95"
+              className="h-11 w-11 rounded-full border border-[#E7E1D4] bg-white hover:bg-ink hover:text-white hover:border-ink text-ink flex items-center justify-center transition-all shadow-xs cursor-pointer active:scale-95"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
 
             <Link
               to="/tours"
-              className="text-xs sm:text-sm font-semibold text-ink/80 hover:text-ink tracking-wider uppercase transition-all py-2.5 px-5 rounded-full bg-[#F4F1EA] hover:bg-primary/25 border border-border/60 shadow-2xs hover:-translate-y-0.5 active:translate-y-0"
+              className="text-xs sm:text-sm font-semibold text-ink/80 hover:text-ink tracking-wider uppercase transition-all py-2.5 px-5 rounded-full bg-[#F2EEE4] hover:bg-primary/25 border border-[#E5DEC9] shadow-2xs hover:-translate-y-0.5 active:translate-y-0"
             >
               {t.common.exploreTours}
             </Link>

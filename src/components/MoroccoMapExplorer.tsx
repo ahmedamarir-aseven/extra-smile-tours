@@ -575,7 +575,7 @@ export function MoroccoMapExplorer() {
   };
 
   return (
-    <section className="relative bg-[#FAF8F5] py-16 sm:py-20 lg:py-28 overflow-hidden border-b border-stone-200/70">
+    <section className="relative bg-[#FAF8F4] py-16 sm:py-20 lg:py-28 overflow-hidden border-b border-[#E7E1D4]">
       {/* Decorative ambient subtle background glows */}
       <div className="pointer-events-none absolute -top-24 right-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
@@ -584,7 +584,7 @@ export function MoroccoMapExplorer() {
         {/* Top Header */}
         <div data-scroll-fade className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/80 shadow-xs mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E1D4] shadow-xs mb-3">
               <Compass className="h-3.5 w-3.5 text-primary-deep" />
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-ink/85">
                 {mapUi.eyebrow}

@@ -75,9 +75,11 @@ function BlogPage() {
         backgroundImage={BLOG_HERO_BG}
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:py-24">
+      {/* Overlapping Rounded Ivory Sheet */}
+      <section className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-10 sm:pt-14 pb-20 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-12 pb-6 border-b border-border/50">
+        <div className="flex flex-wrap items-center gap-2 mb-12 pb-6 border-b border-[#E7E1D4]">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground mr-2">
             <Filter className="w-3.5 h-3.5" />
             <span>{t.blogPage.filterTopics}</span>
@@ -88,8 +90,8 @@ function BlogPage() {
               onClick={() => setSelectedCategory(c.id)}
               className={`px-4 py-2 rounded-full text-xs font-medium transition cursor-pointer ${
                 selectedCategory === c.id
-                  ? "bg-primary text-primary-foreground font-bold shadow-xs scale-105"
-                  : "bg-card border border-border/60 text-muted-foreground hover:bg-muted"
+                  ? "bg-primary text-ink font-bold shadow-xs scale-105"
+                  : "bg-white border border-[#E7E1D4] text-muted-foreground hover:bg-[#F2EEE4] hover:text-ink"
               }`}
             >
               {c.label}
@@ -98,11 +100,11 @@ function BlogPage() {
         </div>
 
         {/* Featured Article */}
-        <article className="group grid lg:grid-cols-2 gap-10 items-center mb-20 bg-[#F8F7F4] rounded-[2.5rem] p-6 lg:p-10 shadow-xs border border-border/50">
+        <article className="group grid lg:grid-cols-2 gap-10 items-center mb-16 bg-[#F2EEE4]/80 rounded-[2.25rem] p-6 lg:p-10 shadow-xs border border-[#E5DEC9]">
           <Link
             to="/blog/$slug"
             params={{ slug: feature.slug }}
-            className="overflow-hidden rounded-[2rem] aspect-[4/3] bg-muted block"
+            className="overflow-hidden rounded-[1.75rem] aspect-[4/3] bg-muted block"
           >
             <img
               src={feature.image}
@@ -113,7 +115,7 @@ function BlogPage() {
           </Link>
           <div>
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] mb-4">
-              <span className="font-semibold text-foreground/80 bg-white px-3.5 py-1.5 rounded-full border border-border/40 shadow-2xs">
+              <span className="font-semibold text-foreground/80 bg-white px-3.5 py-1.5 rounded-full border border-[#E7E1D4] shadow-2xs">
                 {feature.category}
               </span>
               <span className="flex items-center gap-1.5 text-muted-foreground font-medium">
@@ -148,7 +150,7 @@ function BlogPage() {
           {rest.map((p) => (
             <article
               key={p.slug}
-              className="group bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all flex flex-col justify-between"
+              className="group bg-white rounded-[2rem] overflow-hidden border border-[#E7E1D4] shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all flex flex-col justify-between"
             >
               <div>
                 <Link
@@ -165,7 +167,7 @@ function BlogPage() {
                 </Link>
                 <div className="p-7">
                   <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-3">
-                    <span className="font-semibold text-foreground/80 bg-white px-3 py-1 rounded-full border border-border/40 text-[10px]">
+                    <span className="font-semibold text-foreground/80 bg-[#F2EEE4] px-3 py-1 rounded-full border border-[#E5DEC9] text-[10px]">
                       {p.category}
                     </span>
                     <span className="text-muted-foreground text-[10px]">· {p.readTime}</span>
@@ -182,7 +184,7 @@ function BlogPage() {
                 <Link
                   to="/blog/$slug"
                   params={{ slug: p.slug }}
-                  className="w-full py-3 px-5 rounded-full bg-white hover:bg-ink hover:text-white border border-border/40 text-ink text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-between shadow-2xs group/btn"
+                  className="w-full py-3 px-5 rounded-full bg-[#FAF8F4] hover:bg-ink hover:text-white border border-[#E7E1D4] text-ink text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-between shadow-2xs group/btn"
                 >
                   <span>{t.blogPage.exploreGuide}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -190,6 +192,7 @@ function BlogPage() {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </section>
     </PageShell>

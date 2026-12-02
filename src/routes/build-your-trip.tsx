@@ -1291,7 +1291,7 @@ function BuildTripPage() {
       <section
         id="planner"
         ref={plannerSectionRef}
-        className="pt-14 sm:pt-20 pb-24 sm:pb-20 bg-[#F2EEE4]/70 dark:bg-muted/20 border-t border-[#E5DEC9] scroll-mt-20"
+        className="pt-14 sm:pt-20 pb-24 sm:pb-24 bg-[#FAF8F4] dark:bg-muted/20 border-t border-[#E5DEC9] scroll-mt-20"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
           {/* Section Header */}
@@ -2321,7 +2321,7 @@ function BuildTripPage() {
       {/* ──────────────── QUICK WIZARD BOOKING INQUIRY MODAL ──────────────── */}
       {showBookingModal && (
         <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-5">
+          <div className="bg-white dark:bg-card border border-[#E7E1D4] dark:border-border rounded-[2rem] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-5">
             <button
               type="button"
               onClick={() => setShowBookingModal(false)}

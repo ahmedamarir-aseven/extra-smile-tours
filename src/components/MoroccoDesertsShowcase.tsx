@@ -420,7 +420,7 @@ export function MoroccoDesertsShowcase() {
   const recommendation = getRecommendation();
 
   return (
-    <section className="relative bg-[#FAF8F5] border-y border-stone-200/80 py-20 sm:py-24 lg:py-32 overflow-hidden">
+    <section className="relative bg-[#FAF8F4] border-y border-[#E7E1D4] py-20 sm:py-24 lg:py-32 overflow-hidden">
       {/* Decorative ambient background glows */}
       <div className="pointer-events-none absolute -top-40 -left-20 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />

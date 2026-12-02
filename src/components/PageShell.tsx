@@ -16,7 +16,7 @@ export function PageShell({
   useScrollAnimations();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-foreground">
       <SiteHeader solidHeader={solidHeader} />
       <main className="flex-1">{children}</main>
       <SiteFooter />
@@ -40,20 +40,20 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] pt-28 pb-10 sm:pb-12 w-full overflow-hidden bg-ink text-white flex flex-col justify-end">
+    <section className="relative min-h-[360px] sm:min-h-[420px] lg:min-h-[440px] pt-28 pb-16 sm:pb-20 w-full overflow-hidden bg-[#0B0908] text-white flex flex-col justify-end">
       <img
         src={backgroundImage || DEFAULT_HERO_BG}
         alt=""
         className="absolute inset-0 h-full w-full object-cover object-center"
         loading="eager"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/75" />
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-6">
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/35 to-[#0B0908]/90" />
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8">
         <div className="max-w-3xl">
           {(eyebrow || badge) && (
             <div className="flex flex-wrap items-center gap-3 mb-4 animate-fade-up">
               {eyebrow && (
-                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-white bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full inline-block border border-white/20 shadow-xs">
+                <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-ink bg-primary/95 backdrop-blur-md px-3.5 py-1.5 rounded-full inline-block border border-primary/40 shadow-sm">
                   {eyebrow}
                 </span>
               )}

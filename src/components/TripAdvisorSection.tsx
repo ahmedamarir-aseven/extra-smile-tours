@@ -204,7 +204,7 @@ export function TripAdvisorSection() {
           return (
             <div
               key={rev.id}
-              className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-soft transition-all duration-300 flex flex-col justify-between space-y-5"
+              className="bg-white border border-[#E7E1D4] rounded-[2rem] p-6 sm:p-7 shadow-xs hover:shadow-soft transition-all duration-300 flex flex-col justify-between space-y-5"
             >
               <div className="space-y-3.5">
                 {/* Card Top: 5 Green Dots + Tripadvisor Badge */}

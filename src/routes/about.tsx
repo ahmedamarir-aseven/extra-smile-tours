@@ -37,66 +37,69 @@ function AboutPage() {
         backgroundImage={ABOUT_HERO_BG}
       />
 
-      <section className="mx-auto max-w-4xl px-6 py-20 lg:py-28 text-center">
-        <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-block border border-border/40 mb-6">
-          {t.aboutPage.rootsEyebrow}
-        </span>
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.2] text-ink tracking-tight mb-8">
-          {t.aboutPage.rootsTitle}
-        </h2>
-        <p className="text-base sm:text-lg text-ink/75 font-light leading-relaxed max-w-2xl mx-auto">
-          {t.aboutPage.rootsBody}
-        </p>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 pb-28 lg:pb-36 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="rounded-[2.5rem] overflow-hidden shadow-soft aspect-[4/3] relative group">
-          <img
-            src={tea}
-            alt="Pouring Moroccan mint tea"
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]"
-          />
-        </div>
-        <div>
-          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-block border border-border/40 mb-4">
-            {t.aboutPage.promiseEyebrow}
+      {/* Overlapping Rounded Ivory Sheet */}
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-12 sm:pt-16 pb-24 lg:pb-32">
+        <section className="mx-auto max-w-4xl px-6 pb-16 lg:pb-20 text-center">
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F2EEE4] px-4 py-1.5 rounded-full inline-block border border-[#E5DEC9] mb-6">
+            {t.aboutPage.rootsEyebrow}
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-tight tracking-tight mb-8">
-            {t.aboutPage.promiseTitleLine1}<br />
-            {t.aboutPage.promiseTitleLine2}
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.2] text-ink tracking-tight mb-8">
+            {t.aboutPage.rootsTitle}
           </h2>
+          <p className="text-base sm:text-lg text-ink/75 font-light leading-relaxed max-w-2xl mx-auto">
+            {t.aboutPage.rootsBody}
+          </p>
+        </section>
 
-          <div className="grid sm:grid-cols-2 gap-4 mb-8">
-            {t.aboutPage.values.map((val) => (
-              <div key={val.title} className="rounded-2xl bg-[#F8F7F4] border border-border/50 p-5 shadow-xs">
-                <div className="flex items-center gap-2 mb-1.5 font-display text-lg font-semibold text-ink">
-                  <CheckCircle2 className="h-4 w-4 text-primary-deep shrink-0" />
-                  <span>{val.title}</span>
+        <section className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="rounded-[2.25rem] overflow-hidden shadow-soft border border-[#E7E1D4] aspect-[4/3] relative group">
+            <img
+              src={tea}
+              alt="Pouring Moroccan mint tea"
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]"
+            />
+          </div>
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F2EEE4] px-4 py-1.5 rounded-full inline-block border border-[#E5DEC9] mb-4">
+              {t.aboutPage.promiseEyebrow}
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-tight tracking-tight mb-8">
+              {t.aboutPage.promiseTitleLine1}<br />
+              {t.aboutPage.promiseTitleLine2}
+            </h2>
+
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+              {t.aboutPage.values.map((val) => (
+                <div key={val.title} className="rounded-2xl bg-white border border-[#E7E1D4] p-5 shadow-xs">
+                  <div className="flex items-center gap-2 mb-1.5 font-display text-lg font-semibold text-ink">
+                    <CheckCircle2 className="h-4 w-4 text-primary-deep shrink-0" />
+                    <span>{val.title}</span>
+                  </div>
+                  <div className="text-xs sm:text-sm text-ink/70 font-light leading-relaxed">{val.desc}</div>
                 </div>
-                <div className="text-xs sm:text-sm text-ink/70 font-light leading-relaxed">{val.desc}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-            <Link
-              to="/build-your-trip"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white text-xs font-semibold px-6 py-3.5 whitespace-nowrap text-center transition-all hover:-translate-y-0.5 shadow-sm"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span>{t.aboutPage.ctaAi}</span>
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F4F1EA] hover:bg-[#EAE6DD] text-ink border border-border/60 text-xs font-semibold px-6 py-3.5 whitespace-nowrap text-center transition-all hover:-translate-y-0.5 shadow-2xs"
-            >
-              <span>{t.aboutPage.ctaTeam}</span>
-              <ArrowUpRight className="h-4 w-4 shrink-0" />
-            </Link>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <Link
+                to="/build-your-trip"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white text-xs font-semibold px-6 py-3.5 whitespace-nowrap text-center transition-all hover:-translate-y-0.5 shadow-sm"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>{t.aboutPage.ctaAi}</span>
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#F2EEE4] text-ink border border-[#E7E1D4] text-xs font-semibold px-6 py-3.5 whitespace-nowrap text-center transition-all hover:-translate-y-0.5 shadow-2xs"
+              >
+                <span>{t.aboutPage.ctaTeam}</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </PageShell>
   );
 }

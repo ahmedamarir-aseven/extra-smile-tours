@@ -34,6 +34,7 @@ import { MoroccoMapExplorer } from "@/components/MoroccoMapExplorer";
 import { MoroccoDesertsShowcase } from "@/components/MoroccoDesertsShowcase";
 import { TrustBadgesBar } from "@/components/TrustBadgesBar";
 import { useTranslation } from "@/services/i18n";
+import { useCurrency } from "@/services/currency";
 import { localizeTour, localizeGuidebook } from "@/services/tourLocalization";
 const hero = "https://res.cloudinary.com/do9xoilza/image/upload/f_auto/q_auto/2K_Sahara_Hero_Image_fkznmh.png";
 const heroSrcSet = [
@@ -186,6 +187,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t, language } = useTranslation();
+  const { formatPrice } = useCurrency();
   const [selectedActivityCategory, setSelectedActivityCategory] = useState("all");
   const [showAllActivities, setShowAllActivities] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -312,11 +314,11 @@ function Home() {
       <DestinationsCoverflow />
 
       {/* FEATURED TOURS */}
-      <section className="bg-sand/30 pt-24 pb-24 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32 scroll-mt-28">
+      <section className="bg-[#F2EEE4]/70 border-y border-[#E5DEC9] pt-24 pb-24 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32 scroll-mt-28">
         <div className="mx-auto max-w-7xl px-6">
           <div data-scroll-fade className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
             <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-block border border-border/40 mb-4">
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-white px-4 py-1.5 rounded-full inline-block border border-[#E7E1D4] mb-4 shadow-2xs">
                 {t.home.featuredEyebrow}
               </span>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-ink tracking-tight">
@@ -345,7 +347,7 @@ function Home() {
                   key={tourItem.slug}
                   to="/tours/$slug"
                   params={{ slug: tourItem.slug }}
-                  className="group flex flex-col bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all duration-500"
+                  className="group flex flex-col bg-white rounded-[2rem] overflow-hidden border border-[#E7E1D4] shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all duration-500"
                 >
                   <div className="aspect-[16/10] overflow-hidden relative bg-muted">
                     <img
@@ -360,8 +362,8 @@ function Home() {
                       </span>
                     </div>
                     {tourItem.from && (
-                      <div className="absolute top-4 right-4 px-3 py-1 bg-ink/85 backdrop-blur-sm text-white text-[11px] font-semibold rounded-full shadow-xs">
-                        {t.common.from} {tourItem.from}
+                      <div className="absolute top-4 right-4 px-3 py-1 bg-ink/90 backdrop-blur-sm text-white text-[11px] font-semibold rounded-full shadow-xs">
+                        {t.common.from} {formatPrice(tourItem.from)}
                       </div>
                     )}
                   </div>
@@ -384,8 +386,8 @@ function Home() {
                       {tourItem.blurb}
                     </p>
 
-                    <div className="flex items-center justify-between pt-4 border-t border-border/40">
-                      <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium bg-white px-3.5 py-1 rounded-full border border-border/40">
+                    <div className="flex items-center justify-between pt-4 border-t border-[#E7E1D4]">
+                      <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium bg-[#FAF8F4] px-3.5 py-1 rounded-full border border-[#E7E1D4]">
                         {tourItem.duration} · {t.home.circuitLabel}
                       </span>
                       <span className="h-10 w-10 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-primary-foreground flex items-center justify-center transition-all shadow-xs">
@@ -403,7 +405,7 @@ function Home() {
       <MoroccoMapExplorer />
 
       {/* BROWSE BY ACTIVITY / THINGS TO DO IN MOROCCO */}
-      <section className="relative bg-[#FAF8F5] border-y border-stone-200/70 py-16 sm:py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#FAF8F4] border-y border-[#E7E1D4] py-16 sm:py-20 lg:py-28 overflow-hidden">
         {/* Decorative ambient background glows */}
         <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
@@ -412,7 +414,7 @@ function Home() {
           {/* Header row */}
           <div data-scroll-fade className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/80 shadow-xs mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E1D4] shadow-xs mb-3">
                 <Compass className="h-3.5 w-3.5 text-primary-deep" />
                 <span className="text-xs uppercase tracking-[0.2em] font-semibold text-ink/80">
                   {t.home.activitiesEyebrow}
@@ -546,9 +548,9 @@ function Home() {
           )}
 
           {/* Quick Helper Banner below activity grid */}
-          <div className="mt-10 sm:mt-12 rounded-2xl bg-white border border-stone-200/80 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+          <div className="mt-10 sm:mt-12 rounded-[2rem] bg-white border border-[#E7E1D4] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
             <div className="flex items-center gap-3.5">
-              <div className="h-10 w-10 rounded-full bg-[#F4F1EA] flex items-center justify-center shrink-0 border border-stone-200">
+              <div className="h-10 w-10 rounded-full bg-[#F2EEE4] flex items-center justify-center shrink-0 border border-[#E5DEC9]">
                 <Sparkles className="h-5 w-5 text-primary-deep" />
               </div>
               <div>
@@ -576,7 +578,7 @@ function Home() {
 
       {/* TAILOR-MADE JOURNEY BUILDER BANNER */}
       <section className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-stone-900 via-stone-850 to-stone-950 text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-soft">
+        <div className="relative overflow-hidden rounded-[2rem] bg-ink text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-soft">
           <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
           <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
@@ -636,11 +638,11 @@ function Home() {
       <TripAdvisorSection />
 
       {/* BLOGS / TRAVEL JOURNAL */}
-      <section className="relative py-24 lg:py-32 overflow-hidden bg-sand/20">
+      <section className="relative py-24 lg:py-32 overflow-hidden bg-[#F2EEE4]/70 border-y border-[#E5DEC9]">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14" data-scroll-fade>
             <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-flex items-center gap-2 border border-border/40 mb-4">
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-white px-4 py-1.5 rounded-full inline-flex items-center gap-2 border border-[#E7E1D4] mb-4 shadow-2xs">
                 <BookOpen className="w-3.5 h-3.5 text-primary-deep" />
                 <span>{t.home.journalEyebrow}</span>
               </span>
@@ -667,7 +669,7 @@ function Home() {
               <article
                 key={article.slug}
                 data-scroll-fade
-                className="group bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white rounded-[2rem] overflow-hidden border border-[#E7E1D4] shadow-xs hover:shadow-warm hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="overflow-hidden aspect-[16/10] bg-muted relative">
@@ -702,7 +704,7 @@ function Home() {
                   <Link
                     to="/blog/$slug"
                     params={{ slug: article.slug }}
-                    className="w-full py-2.5 px-5 rounded-full bg-white hover:bg-ink hover:text-white border border-border/40 text-ink text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-between shadow-2xs group/btn"
+                    className="w-full py-2.5 px-5 rounded-full bg-[#FAF8F4] hover:bg-ink hover:text-white border border-[#E7E1D4] text-ink text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-between shadow-2xs group/btn"
                   >
                     <span>{t.home.readGuide}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -717,7 +719,7 @@ function Home() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
-        <div data-scroll-scale className="relative overflow-hidden rounded-[2.5rem] bg-[#1C1917] text-white p-12 md:p-20 text-center shadow-xl border border-white/10">
+        <div data-scroll-scale className="relative overflow-hidden rounded-[2.5rem] bg-ink text-white p-12 md:p-20 text-center shadow-xl border border-white/10">
           <div className="absolute inset-0 opacity-25 mix-blend-overlay pointer-events-none">
             <img src={hero} alt="" className="h-full w-full object-cover scale-105" />
           </div>

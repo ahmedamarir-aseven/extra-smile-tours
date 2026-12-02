@@ -24,9 +24,11 @@ function TermsPage() {
         subtitle={t.legal.termsSubtitle}
         backgroundImage="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/e8/f2/3f/caption.jpg?w=1400&h=-1&s=1"
       />
-      <div className="py-12 sm:py-16 px-6 sm:px-12 max-w-4xl mx-auto space-y-8 text-foreground">
-        <div className="bg-card border border-border/80 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
-          <div className="flex items-center gap-3 pb-6 border-b border-border/60">
+      {/* Overlapping Rounded Ivory Sheet */}
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] py-12 sm:py-16">
+        <div className="px-6 sm:px-12 max-w-4xl mx-auto space-y-8 text-foreground">
+        <div className="bg-white border border-[#E7E1D4] rounded-[2rem] p-6 sm:p-10 shadow-xs space-y-6">
+          <div className="flex items-center gap-3 pb-6 border-b border-[#E7E1D4]">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary-deep flex items-center justify-center shrink-0">
               <FileText className="w-6 h-6" />
             </div>
@@ -79,6 +81,7 @@ function TermsPage() {
             <ArrowLeft className="w-4 h-4" />
             <span>{t.common.backToHome}</span>
           </Link>
+        </div>
         </div>
       </div>
     </PageShell>
