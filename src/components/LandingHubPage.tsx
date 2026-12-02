@@ -1,27 +1,36 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Car,
   Check,
   ChevronDown,
   Clock,
+  Compass,
+  Crown,
   Heart,
   HelpCircle,
   MessageCircle,
+  Mountain,
   ShieldCheck,
   Sparkles,
+  Users,
+  Zap,
 } from "lucide-react";
-import { PageHeader, PageShell } from "@/components/PageShell";
+import { PageShell } from "@/components/PageShell";
 import { seoHubs, type SeoHubId } from "@/data/seoHubs";
 import { CONTACT_WA_BASE_URL } from "@/data/contactInfo";
 import { tours } from "@/data/tours";
 import { useTranslation } from "@/services/i18n";
+import { useCurrency } from "@/services/currency";
 import { useFavorites } from "@/services/favorites";
 import { localizeTour } from "@/services/tourLocalization";
 
 export function LandingHubPage({ hubId }: { hubId: SeoHubId }) {
   const { t, language } = useTranslation();
+  const { formatPrice } = useCurrency();
   const { isFavorite, toggleFavorite } = useFavorites();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const config = seoHubs[hubId];
@@ -73,27 +82,116 @@ export function LandingHubPage({ hubId }: { hubId: SeoHubId }) {
       label: (seoHubs[id].locales[language] || seoHubs[id].locales.EN).breadcrumbName,
     }));
 
+  const hubPillars = {
+    EN: [
+      { label: "Scenic Landscapes", Icon: Mountain },
+      { label: "Authentic Routes", Icon: Compass },
+      { label: "Flexible Pace", Icon: Zap },
+      { label: "Safe & Licensed", Icon: ShieldCheck },
+    ],
+    FR: [
+      { label: "Paysages Sublimes", Icon: Mountain },
+      { label: "Circuits Authentiques", Icon: Compass },
+      { label: "Rythme Flexible", Icon: Zap },
+      { label: "Agréé & Fiable", Icon: ShieldCheck },
+    ],
+    ES: [
+      { label: "Paisajes Únicos", Icon: Mountain },
+      { label: "Rutas Auténticas", Icon: Compass },
+      { label: "Ritmo Flexible", Icon: Zap },
+      { label: "Seguro y Oficial", Icon: ShieldCheck },
+    ],
+    AR: [
+      { label: "مناظر خلابة", Icon: Mountain },
+      { label: "مسارات أصيلة", Icon: Compass },
+      { label: "مرونة تامة", Icon: Zap },
+      { label: "مرخص وموثوق", Icon: ShieldCheck },
+    ],
+  }[language];
+
+  const heroBg = curatedTours[0]?.image?.startsWith("http")
+    ? curatedTours[0].image.replace("h=1200", "h=-1").replace("w=1200", "w=1600")
+    : "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/df/9e/c2/caption.jpg?w=1600&h=-1&s=1";
+
   return (
     <PageShell>
-      <PageHeader
-        eyebrow={content.eyebrow}
-        title={content.title}
-        subtitle={content.subtitle}
-        backgroundImage={
-          curatedTours[0]?.image?.startsWith("http")
-            ? curatedTours[0].image.replace("h=1200", "h=-1").replace("w=1200", "w=1600")
-            : "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/df/9e/c2/caption.jpg?w=1600&h=-1&s=1"
-        }
-        badge={
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5 text-primary" />
-            <span>{content.badge}</span>
-          </span>
-        }
-      />
+      {/* Atmospheric Hero Banner */}
+      <section className="relative min-h-[400px] sm:min-h-[450px] lg:min-h-[480px] pt-24 pb-16 sm:pb-20 w-full overflow-hidden bg-ink text-white flex flex-col justify-between">
+        <img
+          src={heroBg}
+          alt={content.title}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80" />
+
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-2">
+          <Link
+            to="/tours"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-semibold transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{t.nav.tours}</span>
+          </Link>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 space-y-5 mt-8">
+          <div className="max-w-3xl space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3DD] text-ink text-xs font-bold shadow-xs">
+                <Crown className="w-3.5 h-3.5 text-primary-deep" />
+                <span>{content.eyebrow}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-primary" />
+                <span>{content.badge}</span>
+              </span>
+            </div>
+
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.08] tracking-tight drop-shadow-sm">
+              {content.title}
+            </h1>
+
+            <p className="text-sm sm:text-lg text-white/85 font-light max-w-2xl leading-relaxed">
+              {content.subtitle}
+            </p>
+          </div>
+
+          <div className="pt-3 border-t border-white/20 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90 font-medium">
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-primary" />
+              <span>{t.home.privateLabel}</span>
+            </span>
+            <span className="h-3.5 w-px bg-white/25 hidden sm:inline-block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <Car className="w-3.5 h-3.5 text-primary" />
+              <span>{t.common.privateTransport}</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Overlapping Rounded Ivory Sheet */}
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-6 sm:pt-9">
+        {/* 4-Column Pillar Strip */}
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="rounded-2xl bg-[#F2EEE4] border border-[#E5DEC9] px-3 py-4 sm:px-6 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {hubPillars.map((pillar) => {
+              const Icon = pillar.Icon;
+              return (
+                <div key={pillar.label} className="flex flex-col items-center gap-1.5">
+                  <Icon className="w-5 h-5 text-ink stroke-[1.75]" />
+                  <span className="text-[11px] sm:text-xs font-semibold text-ink/85 leading-snug">
+                    {pillar.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
       {/* Editorial Guide + Direct Value Proposition */}
-      <section className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
+      <section className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-ink tracking-tight leading-snug">
@@ -137,7 +235,7 @@ export function LandingHubPage({ hubId }: { hubId: SeoHubId }) {
       </section>
 
       {/* Curated Tours Grid */}
-      <section className="bg-sand/30 py-16 lg:py-24 border-y border-border/50">
+      <section className="bg-[#F2EEE4]/65 py-16 lg:py-20 border-y border-[#E5DEC9]">
         <div className="mx-auto max-w-7xl px-6 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -179,7 +277,7 @@ export function LandingHubPage({ hubId }: { hubId: SeoHubId }) {
                   </div>
                   {tourItem.from && (
                     <div className="absolute top-4 right-4 px-3 py-1 bg-ink/85 text-white text-[11px] font-semibold rounded-full shadow-xs">
-                      {t.common.from} {tourItem.from}
+                      {t.common.from} {formatPrice(tourItem.from)}
                     </div>
                   )}
                   <button
@@ -317,6 +415,7 @@ export function LandingHubPage({ hubId }: { hubId: SeoHubId }) {
           </div>
         </div>
       </section>
+      </div>
     </PageShell>
   );
 }

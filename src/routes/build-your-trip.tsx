@@ -1291,12 +1291,12 @@ function BuildTripPage() {
       <section
         id="planner"
         ref={plannerSectionRef}
-        className="pt-14 sm:pt-20 pb-24 sm:pb-20 bg-[#F4F0E8] dark:bg-muted/20 border-t border-border/60 scroll-mt-20"
+        className="pt-14 sm:pt-20 pb-24 sm:pb-20 bg-[#F2EEE4]/70 dark:bg-muted/20 border-t border-[#E5DEC9] scroll-mt-20"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
           {/* Section Header */}
           <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary-deep">
               <Compass className="w-3.5 h-3.5" />
               <span>{copy.plannerEyebrow}</span>
             </span>
@@ -1309,7 +1309,7 @@ function BuildTripPage() {
           </div>
 
           {/* 5-Tab Navigation Pill Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 rounded-2xl bg-card border border-border/80 shadow-2xs">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 rounded-2xl bg-white border border-[#E7E1D4] shadow-2xs">
             {(
               [
                 { k: 1 as const, label: copy.tabs.destinations },
@@ -1327,13 +1327,13 @@ function BuildTripPage() {
                   onClick={() => switchPlannerTab(tab.k)}
                   className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     active
-                      ? "bg-[#162544] text-white shadow-xs dark:bg-primary dark:text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      ? "bg-ink text-white shadow-xs dark:bg-primary dark:text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground hover:bg-[#FAF8F4]"
                   }`}
                 >
                   <span
                     className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center shrink-0 ${
-                      active ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
+                      active ? "bg-primary text-ink" : "bg-[#F2EEE4] text-ink"
                     }`}
                   >
                     {tab.k}
@@ -1346,7 +1346,7 @@ function BuildTripPage() {
 
           {/* Inline Compact Summary Bar for Planner Tabs 1-3 (non-overlapping) */}
           {plannerTab <= 3 && selectedStopIds.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 rounded-2xl bg-[#162544] text-white border border-white/10 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 rounded-2xl bg-ink text-white border border-white/10 shadow-sm">
               <div className="text-xs font-semibold flex flex-wrap items-center gap-y-1">
                 <span>{customDays} {customDays === 1 ? copy.dayUnit : copy.daysUnit}</span>
                 <span className="mx-2 opacity-50">·</span>
@@ -2181,7 +2181,7 @@ function BuildTripPage() {
 
           {/* TAB 5: FINAL CUSTOM ROUTE REQUEST */}
           {plannerTab === 5 && (
-            <div className="bg-card border border-border/80 rounded-3xl p-6 sm:p-9 max-w-2xl mx-auto shadow-soft space-y-6">
+            <div className="bg-white border border-[#E7E1D4] rounded-[2rem] p-6 sm:p-9 max-w-2xl mx-auto shadow-soft space-y-6">
               <div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
                   {copy.requestTitle}

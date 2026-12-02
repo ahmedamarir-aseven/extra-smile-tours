@@ -15,18 +15,22 @@ import {
   SlidersHorizontal,
   CheckCircle2,
   MapPin,
-  Users,
   Sparkles,
   ShieldCheck,
   Plus,
   Minus,
   Heart,
+  Mountain,
+  Zap,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { tours } from "@/data/tours";
+import { TRIPADVISOR_SUMMARY, verifiedTripAdvisorReviews } from "@/data/tripadvisorReviews";
 import { useFavorites } from "@/services/favorites";
 import { useTranslation } from "@/services/i18n";
+import { useCurrency } from "@/services/currency";
 import { localizeTour, localizeCategory } from "@/services/tourLocalization";
+import aitbenhaddouHero from "@/assets/aitbenhaddou.jpg";
 
 const durationFilters = [
   { label: "All", min: 0, max: Infinity },
@@ -131,6 +135,7 @@ function useClickOutside(ref: React.RefObject<HTMLElement | null>, handler: () =
 
 function ToursPage() {
   const { t, language } = useTranslation();
+  const { formatPrice } = useCurrency();
   const { isFavorite, toggleFavorite } = useFavorites();
   const search = Route.useSearch();
   const [selectedDuration, setSelectedDuration] = useState(durationFilters[0]);
@@ -214,7 +219,7 @@ function ToursPage() {
       key={tour.slug}
       to="/tours/$slug"
       params={{ slug: tour.slug }}
-      className="group flex flex-col bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all duration-500 animate-fade-up"
+      className="group flex flex-col bg-white rounded-[2rem] overflow-hidden border border-[#E7E1D4] shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all duration-500 animate-fade-up"
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
@@ -259,16 +264,23 @@ function ToursPage() {
       </div>
 
       <div className="flex flex-col flex-1 p-6 lg:p-7">
-        <div className="flex items-center gap-4 text-xs text-ink/75 font-medium mb-3">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary-deep" /> {tour.duration}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary-deep" /> {t.home.privateLabel}
-          </span>
+        <div className="flex items-center justify-between gap-3 text-xs text-ink/75 font-medium mb-3">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2EEE4] text-ink font-semibold">
+              <Clock className="h-3 w-3 text-primary-deep" /> {tour.duration}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary-deep" /> {t.home.privateLabel}
+            </span>
+          </div>
+          {rawTour.from && (
+            <span className="font-display text-sm font-bold text-ink shrink-0">
+              {t.common.from} {formatPrice(rawTour.from)}
+            </span>
+          )}
         </div>
 
-        <h3 className="font-display text-2xl font-semibold leading-snug mb-2 group-hover:text-primary transition-colors text-ink">
+        <h3 className="font-display text-2xl font-semibold leading-snug mb-2 group-hover:text-primary-deep transition-colors text-ink">
           {tour.name}
         </h3>
 
@@ -281,24 +293,24 @@ function ToursPage() {
             {tour.highlights.slice(0, 2).map((h) => (
               <span
                 key={h}
-                className="inline-flex items-center gap-1 text-[11px] text-foreground/75 bg-white px-2.5 py-1 rounded-full border border-border/40"
+                className="inline-flex items-center gap-1 text-[11px] text-foreground/75 bg-[#FAF8F4] px-2.5 py-1 rounded-full border border-[#E7E1D4]"
               >
                 <CheckCircle2 className="h-3 w-3 text-primary-deep" /> {h}
               </span>
             ))}
             {tour.highlights.length > 2 && (
-              <span className="text-[11px] text-muted-foreground bg-sand/30 px-2.5 py-1 rounded-full border border-border/30">
+              <span className="text-[11px] text-muted-foreground bg-[#F2EEE4] px-2.5 py-1 rounded-full">
                 +{tour.highlights.length - 2}
               </span>
             )}
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-4 border-t border-border/40">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium bg-white px-3.5 py-1 rounded-full border border-border/40">
+        <div className="flex items-center justify-between pt-4 border-t border-[#EFEAE0]">
+          <span className="text-xs uppercase tracking-wider text-ink/70 font-medium bg-[#FAF8F4] px-3.5 py-1 rounded-full border border-[#E7E1D4]">
             {t.common.tailorMade}
           </span>
-          <span className="h-10 w-10 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-primary-foreground flex items-center justify-center transition-all shadow-xs">
+          <span className="h-10 w-10 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-ink flex items-center justify-center transition-all shadow-xs">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
@@ -315,7 +327,7 @@ function ToursPage() {
       key={tour.slug}
       to="/tours/$slug"
       params={{ slug: tour.slug }}
-      className="group flex flex-col sm:flex-row bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-0.5 transition-all duration-500 animate-fade-up"
+      className="group flex flex-col sm:flex-row bg-white rounded-[2rem] overflow-hidden border border-[#E7E1D4] shadow-xs hover:shadow-warm hover:-translate-y-0.5 transition-all duration-500 animate-fade-up"
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <div className="relative sm:w-72 lg:w-80 shrink-0 aspect-[16/10] sm:aspect-auto overflow-hidden bg-muted">
@@ -360,16 +372,23 @@ function ToursPage() {
       </div>
 
       <div className="flex flex-col flex-1 p-6 lg:p-8">
-        <div className="flex items-center gap-4 text-xs text-ink/75 font-medium mb-2">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary-deep" /> {tour.duration}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary-deep" /> {t.home.privateLabel}
-          </span>
+        <div className="flex items-center justify-between gap-4 text-xs text-ink/75 font-medium mb-2">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2EEE4] text-ink font-semibold">
+              <Clock className="h-3 w-3 text-primary-deep" /> {tour.duration}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary-deep" /> {t.home.privateLabel}
+            </span>
+          </div>
+          {rawTour.from && (
+            <span className="font-display text-base font-bold text-ink">
+              {t.common.from} {formatPrice(rawTour.from)}
+            </span>
+          )}
         </div>
 
-        <h3 className="font-display text-2xl lg:text-3xl font-semibold leading-snug mb-3 group-hover:text-primary transition-colors text-ink">
+        <h3 className="font-display text-2xl lg:text-3xl font-semibold leading-snug mb-3 group-hover:text-primary-deep transition-colors text-ink">
           {tour.name}
         </h3>
 
@@ -382,7 +401,7 @@ function ToursPage() {
             {tour.highlights.slice(0, 3).map((h) => (
               <span
                 key={h}
-                className="inline-flex items-center gap-1 text-xs text-foreground/75 bg-white px-3 py-1.5 rounded-full border border-border/40"
+                className="inline-flex items-center gap-1 text-xs text-foreground/75 bg-[#FAF8F4] px-3 py-1.5 rounded-full border border-[#E7E1D4]"
               >
                 <CheckCircle2 className="h-3 w-3 text-primary-deep" /> {h}
               </span>
@@ -390,11 +409,11 @@ function ToursPage() {
           </div>
         )}
 
-        <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/40">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium bg-white px-3.5 py-1 rounded-full border border-border/40">
+        <div className="flex items-center justify-between mt-auto pt-4 border-t border-[#EFEAE0]">
+          <span className="text-xs uppercase tracking-wider text-ink/70 font-medium bg-[#FAF8F4] px-3.5 py-1 rounded-full border border-[#E7E1D4]">
             {t.common.tailorMade}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-primary-foreground px-5 py-2.5 text-xs font-semibold transition-all shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-ink px-5 py-2.5 text-xs font-semibold transition-all shadow-xs">
             <span>{t.common.viewDetails}</span>
             <ArrowUpRight className="h-4 w-4" />
           </span>
@@ -404,40 +423,115 @@ function ToursPage() {
   );
   };
 
+  const tourPillars = {
+    EN: [
+      { label: "Scenic Routes", Icon: Mountain },
+      { label: "Local Guides", Icon: Compass },
+      { label: "100% Flexible", Icon: Zap },
+      { label: "Free 24h Cancel", Icon: ShieldCheck },
+    ],
+    FR: [
+      { label: "Routes Panoramiques", Icon: Mountain },
+      { label: "Guides Locaux", Icon: Compass },
+      { label: "100 % Flexible", Icon: Zap },
+      { label: "Annulation 24h", Icon: ShieldCheck },
+    ],
+    ES: [
+      { label: "Rutas Escénicas", Icon: Mountain },
+      { label: "Guías Locales", Icon: Compass },
+      { label: "100 % Flexible", Icon: Zap },
+      { label: "Cancelación 24h", Icon: ShieldCheck },
+    ],
+    AR: [
+      { label: "مسارات خلابة", Icon: Mountain },
+      { label: "مرشدون محليون", Icon: Compass },
+      { label: "مرونة 100%", Icon: Zap },
+      { label: "إلغاء مجاني 24 ساعة", Icon: ShieldCheck },
+    ],
+  }[language];
+
   return (
-    <PageShell solidHeader>
-      {/* Clean Page Header (no hero background image) */}
-      <section className="pt-28 pb-10 sm:pb-12 w-full bg-[#FAF8F5] dark:bg-background border-b border-border/40">
-        <div className="mx-auto max-w-7xl w-full px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <div className="max-w-2xl">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-primary-deep bg-primary/10 px-4 py-1.5 rounded-full inline-flex items-center gap-2 border border-primary/20 mb-4">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                {tours.length} {t.toursPage.badgeSuffix}
-              </span>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-ink dark:text-foreground tracking-tight">
+    <PageShell>
+      {/* Atmospheric Hero Banner */}
+      <section className="relative min-h-[390px] sm:min-h-[430px] lg:min-h-[460px] pt-28 pb-16 sm:pb-20 w-full overflow-hidden bg-ink text-white flex flex-col justify-end">
+        <img
+          src={aitbenhaddouHero}
+          alt={t.toursPage.title}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80" />
+
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-7">
+            <div className="max-w-2xl space-y-3.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF3DD] text-ink text-xs font-bold shadow-xs">
+                  <Sparkles className="h-3.5 w-3.5 text-primary-deep" />
+                  <span>
+                    {tours.length} {t.toursPage.badgeSuffix}
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
+                  <Star className="w-3.5 h-3.5 text-primary fill-primary" />
+                  <span>
+                    {TRIPADVISOR_SUMMARY.score}/5 ({TRIPADVISOR_SUMMARY.totalReviews})
+                  </span>
+                </span>
+              </div>
+
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-white tracking-tight">
                 {t.toursPage.title}
               </h1>
-              <p className="mt-4 text-base sm:text-lg text-muted-foreground font-light max-w-xl leading-relaxed">
+
+              <p className="text-sm sm:text-base text-white/85 font-light max-w-xl leading-relaxed">
                 {t.toursPage.subtitle}
               </p>
+
+              {/* Social Proof Avatar Stack */}
+              <div className="flex items-center gap-3 pt-1">
+                <div className="flex -space-x-2 shrink-0">
+                  {verifiedTripAdvisorReviews.slice(0, 3).map((rev, i) => (
+                    <span
+                      key={rev.id}
+                      className={`w-7 h-7 rounded-full border-2 border-white/90 flex items-center justify-center text-[10px] font-bold shadow-xs ${
+                        i === 0
+                          ? "bg-ink text-primary"
+                          : i === 1
+                            ? "bg-primary text-ink"
+                            : "bg-[#EAE3D2] text-ink"
+                      }`}
+                    >
+                      {rev.authorInitial}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-xs font-medium text-white/90">
+                  {{
+                    EN: "+8,400 travelers explored Morocco with us",
+                    FR: "+8 400 voyageurs ont exploré le Maroc avec nous",
+                    ES: "+8.400 viajeros exploraron Marruecos con nosotros",
+                    AR: "+8,400 مسافر استكشفوا المغرب معنا",
+                  }[language]}
+                </span>
+              </div>
             </div>
 
-            {/* Search Bar */}
+            {/* Integrated Search Bar */}
             <div className="w-full lg:w-auto lg:min-w-[380px]">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink/60" />
                 <input
                   type="text"
                   placeholder={t.toursPage.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white dark:bg-card text-foreground border border-border shadow-xs text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground"
+                  className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white/95 text-ink border border-white/40 shadow-soft text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-6 w-6 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-6 w-6 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -448,8 +542,27 @@ function ToursPage() {
         </div>
       </section>
 
-      {/* Sticky Filter Bar */}
-      <div className="sticky top-[72px] z-30 bg-background/85 backdrop-blur-xl border-b border-border/40">
+      {/* Overlapping Rounded Ivory Sheet */}
+      <div className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-6 sm:pt-8">
+        {/* 4-Column Pillar Strip */}
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 pb-5">
+          <div className="rounded-2xl bg-[#F2EEE4] border border-[#E5DEC9] px-3 py-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {tourPillars.map((pillar) => {
+              const Icon = pillar.Icon;
+              return (
+                <div key={pillar.label} className="flex flex-col items-center gap-1.5">
+                  <Icon className="w-5 h-5 text-ink stroke-[1.75]" />
+                  <span className="text-[11px] sm:text-xs font-semibold text-ink/85 leading-snug">
+                    {pillar.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Sticky Filter Bar */}
+        <div className="sticky top-[72px] z-30 bg-[#FAF8F4]/95 backdrop-blur-xl border-y border-[#E7E1D4]">
         <div className="mx-auto max-w-7xl px-6 py-3">
           <div className="flex flex-wrap items-center gap-2">
             {/* Category Pills */}
@@ -720,8 +833,8 @@ function ToursPage() {
         {/* Bottom CTA — AI Trip Architect & Custom Tours */}
         {filteredTours.length > 0 && (
           <div className="mt-20">
-            <div className="max-w-4xl mx-auto bg-[#F8F7F4] rounded-[2.5rem] border border-border/60 p-8 sm:p-12 text-center shadow-xs">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-border/60 text-xs font-semibold uppercase tracking-wider text-ink mb-6 shadow-2xs">
+            <div className="max-w-4xl mx-auto bg-white rounded-[2.5rem] border border-[#E7E1D4] p-8 sm:p-12 text-center shadow-soft">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EEE4] border border-[#E5DEC9] text-xs font-semibold uppercase tracking-wider text-ink mb-6 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-primary-deep" />
                 <span>{t.home.builderEyebrow}</span>
               </div>
@@ -741,7 +854,7 @@ function ToursPage() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#F2EFE9] text-ink border border-border/70 px-6 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap text-center shadow-2xs hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FAF8F4] hover:bg-[#F2EEE4] text-ink border border-[#DFD9CC] px-6 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap text-center shadow-2xs hover:-translate-y-0.5 transition-all"
                 >
                   <span>{t.nav.contact}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
@@ -751,6 +864,7 @@ function ToursPage() {
           </div>
         )}
       </section>
+      </div>
     </PageShell>
   );
 }

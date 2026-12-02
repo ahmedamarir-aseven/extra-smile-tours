@@ -8,7 +8,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { PageHeader, PageShell } from "@/components/PageShell";
+import { PageShell } from "@/components/PageShell";
 import { buildWhatsAppUrl } from "@/data/contactInfo";
 
 const FAVORITES_HERO_BG =
@@ -152,24 +152,42 @@ function FavoritesPage() {
 
   return (
     <PageShell>
-      <PageHeader
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        subtitle={copy.subtitle}
-        backgroundImage={FAVORITES_HERO_BG}
-        badge={
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/20 backdrop-blur-md border border-rose-400/35 text-rose-100 text-xs font-bold">
-            <Heart className="w-3.5 h-3.5 fill-rose-400 text-rose-300 shrink-0" />
-            <span>
-              {count} {count === 1 ? copy.savedSingular : copy.savedPlural}
-            </span>
-          </span>
-        }
-      />
+      {/* Atmospheric Hero Banner */}
+      <section className="relative min-h-[350px] sm:min-h-[390px] pt-28 pb-16 sm:pb-20 w-full overflow-hidden bg-ink text-white flex flex-col justify-end">
+        <img
+          src={FAVORITES_HERO_BG}
+          alt={copy.title}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80" />
 
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-14 lg:py-20">
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 space-y-3.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-3 py-1 rounded-full bg-[#FAF3DD] text-ink text-xs font-bold shadow-xs">
+              {copy.eyebrow}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/25 backdrop-blur-md border border-rose-300/40 text-rose-100 text-xs font-bold">
+              <Heart className="w-3.5 h-3.5 fill-rose-400 text-rose-300 shrink-0" />
+              <span>
+                {count} {count === 1 ? copy.savedSingular : copy.savedPlural}
+              </span>
+            </span>
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.08] tracking-tight max-w-3xl">
+            {copy.title}
+          </h1>
+          <p className="text-sm sm:text-base text-white/85 font-light max-w-2xl leading-relaxed">
+            {copy.subtitle}
+          </p>
+        </div>
+      </section>
+
+      {/* Overlapping Rounded Ivory Sheet */}
+      <section className="relative z-20 -mt-8 sm:-mt-10 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] pt-8 sm:pt-12 pb-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {savedTours.length === 0 ? (
-          <div className="max-w-2xl mx-auto rounded-[2rem] bg-[#F8F7F4] border border-border/60 p-10 sm:p-14 text-center space-y-5 shadow-2xs">
+          <div className="max-w-2xl mx-auto rounded-[2rem] bg-white border border-[#E7E1D4] p-10 sm:p-14 text-center space-y-5 shadow-2xs">
             <div className="w-16 h-16 rounded-full bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center mx-auto">
               <Heart className="w-7 h-7" />
             </div>
@@ -198,7 +216,7 @@ function FavoritesPage() {
           </div>
         ) : (
           <div className="space-y-10">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border/50">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E7E1D4]">
               <div className="text-sm font-medium text-muted-foreground">
                 <span className="font-bold text-ink">{savedTours.length}</span>{" "}
                 {savedTours.length === 1 ? copy.savedSingular : copy.savedPlural}
@@ -221,7 +239,7 @@ function FavoritesPage() {
                 return (
                   <article
                     key={raw.slug}
-                    className="rounded-[2rem] bg-[#F8F7F4] border border-border/60 overflow-hidden shadow-2xs hover:shadow-warm transition-all flex flex-col justify-between"
+                    className="rounded-[2rem] bg-white border border-[#E7E1D4] overflow-hidden shadow-2xs hover:shadow-warm transition-all flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative aspect-[16/10] bg-muted overflow-hidden">
@@ -314,6 +332,7 @@ function FavoritesPage() {
             )}
           </div>
         )}
+        </div>
       </section>
     </PageShell>
   );
