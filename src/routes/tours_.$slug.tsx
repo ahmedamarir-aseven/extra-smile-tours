@@ -4,11 +4,12 @@ import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_WA_BASE_URL,
 } from "@/data/contactInfo";
-import { 
-  ArrowRight, 
-  Clock, 
-  MapPin, 
-  Users, 
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  MapPin,
+  Users,
   ChevronRight,
   CheckCircle2,
   XCircle,
@@ -19,24 +20,26 @@ import {
   Sparkles,
   Share2,
   Heart,
-  Camera,
   Car,
   Calendar,
   Compass,
+  Crown,
   Info,
   HelpCircle,
   Check,
   Sun,
-  Shield,
   PhoneCall,
   Shirt,
   Banknote,
   Smartphone,
   Minus,
-  Plus
+  Plus,
+  Mountain,
+  Zap,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { tours, type Tour } from "@/data/tours";
+import { tours } from "@/data/tours";
+import { TRIPADVISOR_SUMMARY, verifiedTripAdvisorReviews } from "@/data/tripadvisorReviews";
 import { useState, useMemo } from "react";
 import { PrintItineraryButton } from "@/components/PrintItineraryButton";
 import { TourGallery, getTourGalleryPhotos } from "@/components/TourGallery";
@@ -220,10 +223,13 @@ function TourDetailPage() {
   const isFavorite = checkFavorite(rawTour.slug);
   const tour = useMemo(() => localizeTour(rawTour, language), [rawTour, language]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [expandedDayIdx, setExpandedDayIdx] = useState<number | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const [adults, setAdults] = useState(2);
   const [childrenCount, setChildrenCount] = useState(0);
   const [preferredDate, setPreferredDate] = useState("");
+
+  const galleryPhotos = useMemo(() => getTourGalleryPhotos(rawTour), [rawTour]);
 
   // Handle share click with clipboard fallback
   const handleShare = () => {
@@ -481,176 +487,408 @@ function TourDetailPage() {
     },
   }[language];
 
+  const sheetUi = {
+    EN: {
+      privateJourneyBadge: "Private Journey",
+      backToTours: "All Tours",
+      transportMeta: "4x4 & VIP Minivan",
+      pillars: [
+        { label: "Stunning Landscapes", Icon: Mountain },
+        { label: "Authentic Experiences", Icon: Compass },
+        { label: "Flexible & Customizable", Icon: Zap },
+        { label: "Safe & Reliable", Icon: ShieldCheck },
+      ],
+      tripOverviewTitle: "Trip Overview",
+      includedSummary: "Transport · Accommodation · Activities · Guide",
+      bookJourneyCta: "Book This Journey",
+      travelersCountTop: "850+ travelers",
+      travelersCountSub: "have booked this journey",
+      reviewsSub: `from ${TRIPADVISOR_SUMMARY.totalReviews} reviews`,
+      dayPrefix: "Day",
+    },
+    FR: {
+      privateJourneyBadge: "Voyage Privé",
+      backToTours: "Tous les Circuits",
+      transportMeta: "4x4 & Van VIP",
+      pillars: [
+        { label: "Paysages Sublimes", Icon: Mountain },
+        { label: "Expériences Authentiques", Icon: Compass },
+        { label: "Flexible & Sur-Mesure", Icon: Zap },
+        { label: "Sûr & Fiable", Icon: ShieldCheck },
+      ],
+      tripOverviewTitle: "Aperçu du Voyage",
+      includedSummary: "Transport · Hébergement · Activités · Guide",
+      bookJourneyCta: "Réserver ce Voyage",
+      travelersCountTop: "850+ voyageurs",
+      travelersCountSub: "ont réservé ce parcours",
+      reviewsSub: `sur ${TRIPADVISOR_SUMMARY.totalReviews} avis`,
+      dayPrefix: "Jour",
+    },
+    ES: {
+      privateJourneyBadge: "Viaje Privado",
+      backToTours: "Todos los Tours",
+      transportMeta: "4x4 y Van VIP",
+      pillars: [
+        { label: "Paisajes Increíbles", Icon: Mountain },
+        { label: "Experiencias Auténticas", Icon: Compass },
+        { label: "Flexible y a Medida", Icon: Zap },
+        { label: "Seguro y Fiable", Icon: ShieldCheck },
+      ],
+      tripOverviewTitle: "Resumen del Viaje",
+      includedSummary: "Transporte · Alojamiento · Actividades · Guía",
+      bookJourneyCta: "Reservar Este Viaje",
+      travelersCountTop: "850+ viajeros",
+      travelersCountSub: "han reservado esta ruta",
+      reviewsSub: `de ${TRIPADVISOR_SUMMARY.totalReviews} reseñas`,
+      dayPrefix: "Día",
+    },
+    AR: {
+      privateJourneyBadge: "رحلة خاصة",
+      backToTours: "جميع الجولات",
+      transportMeta: "4x4 وميني فان VIP",
+      pillars: [
+        { label: "مناظر خلابة", Icon: Mountain },
+        { label: "تجارب أصيلة", Icon: Compass },
+        { label: "مرونة وتخصيص كامل", Icon: Zap },
+        { label: "أمان وموثوقية", Icon: ShieldCheck },
+      ],
+      tripOverviewTitle: "نظرة عامة على الرحلة",
+      includedSummary: "النقل · الإقامة · الأنشطة · المرشد",
+      bookJourneyCta: "احجز هذه الرحلة",
+      travelersCountTop: "+850 مسافر",
+      travelersCountSub: "حجزوا هذه التجربة",
+      reviewsSub: `من ${TRIPADVISOR_SUMMARY.totalReviews} تقييم`,
+      dayPrefix: "اليوم",
+    },
+  }[language];
+
+  const socialProofBar = (
+    <div className="flex items-center justify-between gap-3 pt-1">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex -space-x-2 shrink-0">
+          {verifiedTripAdvisorReviews.slice(0, 3).map((rev, i) => (
+            <span
+              key={rev.id}
+              className={`w-7 h-7 rounded-full border-2 border-[#FAF8F4] dark:border-card flex items-center justify-center text-[10px] font-bold shadow-2xs ${
+                i === 0
+                  ? "bg-ink text-primary"
+                  : i === 1
+                    ? "bg-primary text-ink"
+                    : "bg-[#EAE3D2] text-ink"
+              }`}
+            >
+              {rev.authorInitial}
+            </span>
+          ))}
+        </div>
+        <div className="text-[11px] leading-tight min-w-0">
+          <div className="font-bold text-ink dark:text-foreground truncate">
+            {sheetUi.travelersCountTop}
+          </div>
+          <div className="text-muted-foreground truncate">{sheetUi.travelersCountSub}</div>
+        </div>
+      </div>
+
+      <div className="h-7 w-px bg-[#E5DEC9] dark:bg-border/70 shrink-0" aria-hidden="true" />
+
+      <div className="flex items-center gap-1.5 shrink-0">
+        <Star className="w-4 h-4 text-primary fill-primary shrink-0" />
+        <div className="text-[11px] leading-tight">
+          <div className="font-bold text-ink dark:text-foreground">
+            {TRIPADVISOR_SUMMARY.score}/5
+          </div>
+          <div className="text-muted-foreground">{sheetUi.reviewsSub}</div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const heroImageSrc = (
+    galleryPhotos[1]?.url ||
+    galleryPhotos[0]?.url ||
+    rawTour.image
+  )
+    .replace("h=1200", "h=-1")
+    .replace("w=1200", "w=1600");
+
   return (
     <PageShell>
       {/* ======================================================== */}
-      {/* 1. ATMOSPHERIC HERO BANNER (No white bottom shadow)      */}
+      {/* 1. ATMOSPHERIC HERO BANNER (Editorial Sheet Layout)      */}
       {/* ======================================================== */}
-      <section className="relative min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] pt-28 pb-10 sm:pb-12 w-full overflow-hidden bg-ink text-white flex flex-col justify-end">
+      <section className="relative min-h-[410px] sm:min-h-[460px] lg:min-h-[500px] pt-24 pb-16 sm:pb-20 w-full overflow-hidden bg-ink text-white flex flex-col justify-between">
         <img
-          src={(getTourGalleryPhotos(rawTour)[1]?.url || getTourGalleryPhotos(rawTour)[0]?.url || rawTour.image).replace("h=1200", "h=-1").replace("w=1200", "w=1600")}
+          src={heroImageSrc}
           alt={tour.name}
           className="absolute inset-0 h-full w-full object-cover object-center"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/80" />
 
-        <div className="relative z-10 mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8 space-y-5">
-          {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs text-white/75 flex-wrap">
-            <Link to="/" className="hover:text-primary transition-colors">{t.common.home}</Link>
-            <span className="text-white/40">/</span>
-            <Link to="/tours" className="hover:text-primary transition-colors">{t.nav.tours}</Link>
-            <span className="text-white/40">/</span>
-            <span className="text-white/85 font-medium">{tour.category}</span>
-            <span className="text-white/40">/</span>
-            <span className="text-white font-semibold truncate max-w-xs">{tour.name}</span>
-          </nav>
+        {/* Top Bar: Back + Share / Favorite / Print */}
+        <div className="relative z-10 mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 pt-2">
+          <Link
+            to="/tours"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-semibold transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{sheetUi.backToTours}</span>
+          </Link>
 
-          {/* Tour Title, Meta & Action Pills */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
-            <div className="space-y-3 max-w-4xl">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/25 backdrop-blur-md text-amber-200 border border-primary/40 text-xs font-bold uppercase tracking-wider">
-                  <Sun className="w-3.5 h-3.5 text-primary" />
-                  <span>{detailUi.bestSeller}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
-                  <MapPin className="w-3 h-3 text-primary" />
-                  <span>{detailUi.regionTag}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
-                  <Clock className="w-3 h-3 text-primary" />
-                  <span>{tour.duration}</span>
-                </span>
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-emerald-100 text-xs font-semibold">
-                  <TripAdvisorOwlIcon className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>{detailUi.reviewsText}</span>
-                </div>
-              </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => toggleFavorite(rawTour.slug)}
+              className={`w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer backdrop-blur-md ${
+                isFavorite
+                  ? "bg-rose-500/35 border-rose-300/60 text-white"
+                  : "bg-black/30 hover:bg-black/45 border-white/25 text-white"
+              }`}
+              aria-label="Save to favorites"
+            >
+              <Heart className={`w-4 h-4 shrink-0 ${isFavorite ? "fill-rose-400 text-rose-300" : "text-white"}`} />
+              <span className="hidden sm:inline">{isFavorite ? detailUi.saved : detailUi.save}</span>
+            </button>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.12] drop-shadow-sm">
-                {tour.name}
-              </h1>
+            <button
+              type="button"
+              onClick={handleShare}
+              className="w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-full bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/25 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+              aria-label="Share tour"
+            >
+              <Share2 className="w-4 h-4 text-white shrink-0" />
+              <span className="hidden sm:inline">{copiedShare ? detailUi.copied : detailUi.share}</span>
+            </button>
 
-              <p className="text-base sm:text-lg text-white/85 font-light leading-relaxed">
-                {tour.oneLiner || tour.blurb}
-              </p>
-            </div>
-
-            {/* Action Buttons: Share, Save, Print */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 self-start lg:self-end">
-              <button
-                type="button"
-                onClick={handleShare}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-xs"
-                aria-label="Share tour"
-              >
-                <Share2 className="w-3.5 h-3.5 text-white/85 shrink-0" />
-                <span>{copiedShare ? detailUi.copied : detailUi.share}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => toggleFavorite(rawTour.slug)}
-                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-xs backdrop-blur-md ${
-                  isFavorite
-                    ? "bg-rose-500/30 border-rose-300/60 text-white"
-                    : "bg-white/15 hover:bg-white/25 border-white/25 text-white"
-                }`}
-                aria-label="Save to favorites"
-              >
-                <Heart className={`w-3.5 h-3.5 shrink-0 ${isFavorite ? "fill-rose-400 text-rose-300" : "text-white/85"}`} />
-                <span>{isFavorite ? detailUi.saved : detailUi.save}</span>
-              </button>
-
+            <div className="hidden sm:block">
               <PrintItineraryButton variant="hero" tourTitle={tour.name} />
             </div>
           </div>
         </div>
+
+        {/* Hero Copy + Bottom Metadata Strip */}
+        <div className="relative z-10 mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8 space-y-5 mt-8">
+          <div className="max-w-3xl space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3DD] text-ink text-xs font-bold tracking-wide shadow-xs">
+                <Crown className="w-3.5 h-3.5 text-primary-deep" />
+                <span>{sheetUi.privateJourneyBadge}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
+                <TripAdvisorOwlIcon className="w-3.5 h-3.5 text-emerald-300" />
+                <span>{detailUi.reviewsText}</span>
+              </span>
+            </div>
+
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold text-white tracking-tight leading-[1.08] drop-shadow-sm">
+              {tour.name}
+            </h1>
+
+            <p className="text-sm sm:text-lg text-white/90 font-light leading-relaxed max-w-2xl">
+              {tour.duration} {sheetUi.privateJourneyBadge} · {tour.oneLiner || tour.blurb}
+            </p>
+          </div>
+
+          {/* Bottom Metadata Bar (matches screenshot bottom hero strip) */}
+          <div className="pt-3 border-t border-white/20 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90 font-medium">
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-primary" />
+              <span>{t.home.privateLabel}</span>
+            </span>
+            <span className="h-3.5 w-px bg-white/25 hidden sm:inline-block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <Car className="w-3.5 h-3.5 text-primary" />
+              <span>{sheetUi.transportMeta}</span>
+            </span>
+            <span className="h-3.5 w-px bg-white/25 hidden sm:inline-block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-primary" />
+              <span>{tour.category}</span>
+            </span>
+            <span className="h-3.5 w-px bg-white/25 hidden sm:inline-block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-primary" />
+              <span>{tour.duration}</span>
+            </span>
+          </div>
+        </div>
       </section>
 
-      <div className="min-h-screen bg-[#FDFBF7] dark:bg-background pt-8 sm:pt-10 pb-20">
+      {/* ======================================================== */}
+      {/* 2. OVERLAPPING ROUNDED WARM-IVORY SHEET                  */}
+      {/* ======================================================== */}
+      <div className="relative z-20 -mt-7 sm:-mt-9 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-[#FAF8F4] dark:bg-background pt-6 sm:pt-9 pb-20 shadow-[0_-12px_40px_rgba(0,0,0,0.12)] min-h-screen">
         <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 space-y-8">
 
-          {/* ======================================================== */}
-          {/* 2. GRAND HERO GALLERY BENTO                              */}
-          {/* ======================================================== */}
-          <TourGallery tour={tour} />
+          {/* 4-Column Icon Highlight Strip (Warm Sand Card) */}
+          <div className="rounded-2xl bg-[#F2EEE4] dark:bg-card border border-[#E5DEC9] dark:border-border/70 px-3 py-4 sm:px-6 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {sheetUi.pillars.map((pillar) => {
+              const Icon = pillar.Icon;
+              return (
+                <div key={pillar.label} className="flex flex-col items-center gap-1.5">
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-ink dark:text-primary stroke-[1.75]" />
+                  <span className="text-[11px] sm:text-xs font-semibold text-ink/85 dark:text-foreground leading-snug max-w-[140px]">
+                    {pillar.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
 
           {/* ======================================================== */}
           {/* 3. MAIN TWO-COLUMN BODY: CONTENT (8 COLS) + STICKY SIDEBAR */}
           {/* ======================================================== */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
             {/* ------------------------------------------------------ */}
-            {/* LEFT COLUMN: DETAILED TOUR INFORMATION (8 COLS)         */}
+            {/* LEFT COLUMN: TRIP OVERVIEW, GALLERY & DETAILS (8 COLS) */}
             {/* ------------------------------------------------------ */}
-            <div className="lg:col-span-8 space-y-12">
+            <div className="lg:col-span-8 space-y-10">
 
-              {/* Quick Facts Strip (4 Tiles) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
+              {/* Trip Overview — Day-by-Day Photo Thumbnail Timeline */}
+              {tour.itinerary && tour.itinerary.length > 0 && (
+                <section className="space-y-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink dark:text-foreground">
+                      {sheetUi.tripOverviewTitle}
+                    </h2>
+                    <span className="px-3 py-1 rounded-full bg-[#F2EEE4] dark:bg-muted border border-[#E5DEC9] dark:border-border text-xs font-semibold text-ink/80 dark:text-foreground">
+                      {tour.itinerary.length}{" "}
+                      {tour.itinerary.length > 1 ? detailUi.daysLabel : detailUi.stageLabel}
+                    </span>
                   </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
-                      {t.common.duration}
+
+                  <div className="relative pl-5 sm:pl-7 space-y-3.5 before:absolute before:top-7 before:bottom-7 before:left-[7px] sm:before:left-[9px] before:w-px before:bg-[#D8D0C0] dark:before:bg-border">
+                    {tour.itinerary.map((item: any, idx: number) => {
+                      const dayStops = extractStops(item.activity, item.description);
+                      const dayLabel = item.time || `${sheetUi.dayPrefix} ${idx + 1}`;
+                      const thumbUrl =
+                        galleryPhotos[idx % Math.max(1, galleryPhotos.length)]?.url ||
+                        rawTour.image;
+                      const isExpanded = expandedDayIdx === idx;
+
+                      return (
+                        <div key={idx} className="relative">
+                          {/* Timeline Dot */}
+                          <span
+                            className={`absolute -left-5 sm:-left-7 top-7 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 border-[#FAF8F4] dark:border-background transition-colors ${
+                              isExpanded ? "bg-primary ring-4 ring-primary/20" : "bg-ink dark:bg-primary"
+                            }`}
+                          />
+
+                          <div className="bg-white dark:bg-card rounded-2xl border border-[#E7E1D4] dark:border-border/70 shadow-2xs hover:border-primary/60 transition-all overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() => setExpandedDayIdx(isExpanded ? null : idx)}
+                              className="w-full p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 text-start cursor-pointer"
+                            >
+                              <img
+                                src={thumbUrl}
+                                alt={item.activity}
+                                loading="lazy"
+                                className="w-24 h-16 sm:w-32 sm:h-20 rounded-xl object-cover shrink-0 bg-muted"
+                              />
+
+                              <div className="min-w-0 flex-1 space-y-1">
+                                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EFECE3] dark:bg-muted text-ink/85 dark:text-foreground text-[11px] font-bold">
+                                  {dayLabel}
+                                </span>
+                                <h3 className="font-display text-sm sm:text-base font-semibold text-ink dark:text-foreground leading-snug line-clamp-1">
+                                  {item.activity}
+                                </h3>
+                                <p className="text-xs text-muted-foreground truncate">
+                                  {dayStops.length > 0 ? dayStops.join(" · ") : item.description}
+                                </p>
+                              </div>
+
+                              <ChevronRight
+                                className={`w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground shrink-0 transition-transform duration-200 ${
+                                  isExpanded ? "rotate-90 text-ink dark:text-primary" : ""
+                                }`}
+                              />
+                            </button>
+
+                            {isExpanded && (
+                              <div className="px-4 pb-4 pt-1 border-t border-[#EFEAE0] dark:border-border/50 space-y-2.5 animate-fade-in">
+                                <p className="text-xs sm:text-sm text-foreground/85 font-light leading-relaxed">
+                                  {item.description}
+                                </p>
+                                {dayStops.length > 0 && (
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                                      {detailUi.stopsLabel}
+                                    </span>
+                                    {dayStops.map((stop, sIdx) => (
+                                      <span
+                                        key={sIdx}
+                                        className="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary-deep dark:text-primary text-[11px] font-semibold"
+                                      >
+                                        {stop}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {/* Mobile Price & Inclusions + Book This Journey + Social Proof (Matches Mobile Reference) */}
+              <div className="lg:hidden space-y-4">
+                <div className="rounded-2xl bg-[#F2EEE4] dark:bg-card border border-[#E5DEC9] dark:border-border/70 p-4 grid grid-cols-2 gap-3 items-center">
+                  <div className="min-w-0">
+                    <span className="text-[11px] text-muted-foreground block">
+                      {t.common.from}
                     </span>
-                    <span className="font-semibold text-sm text-foreground">
-                      {tour.duration}
-                    </span>
+                    <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
+                      <span className="font-display text-2xl font-bold text-ink dark:text-foreground">
+                        {formatPrice(baseEurPrice)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        / {t.common.perPerson}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="border-l border-[#DDD5C3] dark:border-border/70 pl-3 flex items-start gap-2 text-xs text-ink/80 dark:text-muted-foreground leading-snug">
+                    <Info className="w-4 h-4 text-ink/70 dark:text-primary shrink-0 mt-0.5" />
+                    <span>{sheetUi.includedSummary}</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                    <Users className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
-                      {t.common.category}
-                    </span>
-                    <span className="font-semibold text-sm text-foreground">
-                      {t.home.privateLabel}
-                    </span>
-                  </div>
-                </div>
+                <Link
+                  to="/contact"
+                  search={{ tour: rawTour.slug }}
+                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-ink hover:bg-ink/90 text-white px-6 py-4 text-sm font-semibold shadow-sm transition-all"
+                >
+                  <Calendar className="w-4 h-4 text-primary shrink-0" />
+                  <span>{sheetUi.bookJourneyCta}</span>
+                </Link>
 
-                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
-                    <Compass className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
-                      {t.nav.language}
-                    </span>
-                    <span className="font-semibold text-sm text-foreground">
-                      EN, FR, ES, AR
-                    </span>
-                  </div>
-                </div>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#00AA6C] hover:bg-[#008c58] text-white px-6 py-3.5 text-xs font-semibold transition-all"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white/20 shrink-0" />
+                  <span>{t.tourDetail.bookWhatsapp}</span>
+                </a>
 
-                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
-                  <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
-                      {detailUi.cancellation}
-                    </span>
-                    <span className="font-semibold text-sm text-foreground">
-                      {detailUi.freeCancel}
-                    </span>
-                  </div>
-                </div>
+                {socialProofBar}
               </div>
 
+              {/* Photo Gallery Bento */}
+              <TourGallery tour={tour} />
+
               {/* Journey Highlights (Points forts) */}
-              <section className="bg-card rounded-3xl p-6 sm:p-8 border border-border/70 shadow-2xs space-y-6">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary">
-                  <Sparkles className="w-4 h-4" />
+              <section className="bg-white dark:bg-card rounded-3xl p-6 sm:p-8 border border-[#E7E1D4] dark:border-border/70 shadow-2xs space-y-6">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary-deep">
+                  <Sparkles className="w-4 h-4 text-primary" />
                   <span>{detailUi.highlightsEyebrow}</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
@@ -659,7 +897,7 @@ function TourDetailPage() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   {tour.highlights.map((h: string, idx: number) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-6 h-6 rounded-full bg-primary/15 text-primary-deep flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                       </div>
                       <p className="text-sm sm:text-base text-foreground/90 font-light leading-relaxed">
@@ -672,8 +910,8 @@ function TourDetailPage() {
 
               {/* About This Tour / Overview (À propos) */}
               <section className="space-y-4">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary">
-                  <Info className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary-deep">
+                  <Info className="w-4 h-4 text-primary" />
                   <span>{detailUi.overviewEyebrow}</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
@@ -696,75 +934,6 @@ function TourDetailPage() {
                   </p>
                 </div>
               </section>
-
-              {/* Itinerary Timeline (Itinéraire détaillé) */}
-              {tour.itinerary && tour.itinerary.length > 0 && (
-                <section className="space-y-6 pt-6 border-t border-border/60">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary mb-1">
-                        <Compass className="w-4 h-4" />
-                        <span>{detailUi.dailyProgram}</span>
-                      </div>
-                      <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
-                        {t.tourDetail.itineraryTitle}
-                      </h2>
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-muted text-xs font-semibold text-muted-foreground">
-                      {tour.itinerary.length} {tour.itinerary.length > 1 ? detailUi.daysLabel : detailUi.stageLabel}
-                    </span>
-                  </div>
-
-                  {/* Clean Connected Timeline (Inspired by Vibrant Vistas) */}
-                  <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:top-4 before:bottom-4 before:left-3 sm:before:left-4 before:w-0.5 before:bg-primary/25">
-                    {tour.itinerary.map((item: any, idx: number) => {
-                      const dayStops = extractStops(item.activity, item.description);
-                      const dayLabel = tour.itinerary && tour.itinerary.length > 1 ? `D${idx + 1}` : `${idx + 1}`;
-
-                      return (
-                        <div key={idx} className="relative group">
-                          {/* Day Circle Marker */}
-                          <div className="absolute -left-6 sm:-left-8 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-primary text-white font-bold text-[10px] sm:text-xs flex items-center justify-center shadow-md ring-4 ring-[#FDFBF7] dark:ring-background">
-                            {dayLabel}
-                          </div>
-
-                          {/* Day Content Card */}
-                          <div className="bg-card rounded-2xl p-5 sm:p-6 border border-border/70 shadow-2xs space-y-3">
-                            {item.time && (
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-primary block">
-                                {item.time}
-                              </span>
-                            )}
-                            <h3 className="font-display text-lg sm:text-xl font-semibold text-foreground">
-                              {item.activity}
-                            </h3>
-                            <p className="text-sm text-muted-foreground font-light leading-relaxed">
-                              {item.description}
-                            </p>
-
-                            {/* Route Stops Pills */}
-                            {dayStops.length > 0 && (
-                              <div className="pt-2 flex items-center gap-1.5 flex-wrap">
-                                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mr-1">
-                                  {detailUi.stopsLabel}
-                                </span>
-                                {dayStops.map((stop, sIdx) => (
-                                  <span
-                                    key={sIdx}
-                                    className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary-deep text-xs font-medium"
-                                  >
-                                    {stop}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
 
               {/* What's Included & Excluded (Ce qui est inclus) */}
               <section className="space-y-6 pt-6 border-t border-border/60">
@@ -981,27 +1150,23 @@ function TourDetailPage() {
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
 
               {/* Primary Sticky Booking Box */}
-              <div className="bg-white dark:bg-card rounded-[2rem] border border-border/80 p-6 sm:p-7 shadow-soft space-y-5">
-                {/* Header Price & Availability */}
-                <div className="flex items-start justify-between gap-3 pb-4 border-b border-border/60">
-                  <div>
+              <div className="bg-white dark:bg-card rounded-[2rem] border border-[#E7E1D4] dark:border-border/80 p-6 sm:p-7 shadow-soft space-y-5">
+                {/* Split Price & Inclusions Bar */}
+                <div className="rounded-2xl bg-[#F2EEE4] dark:bg-muted/40 border border-[#E5DEC9] dark:border-border/60 p-4 grid grid-cols-2 gap-3 items-center">
+                  <div className="min-w-0">
                     <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
                       {t.common.from}
                     </span>
-                    <div className="flex items-baseline gap-1.5 mt-0.5">
-                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink dark:text-foreground">
+                    <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
+                      <span className="font-display text-2xl sm:text-3xl font-bold text-ink dark:text-foreground">
                         {formatPrice(baseEurPrice)}
                       </span>
-                      <span className="text-xs text-muted-foreground">/ {t.common.perPerson}</span>
+                      <span className="text-[11px] text-muted-foreground">/ {t.common.perPerson}</span>
                     </div>
                   </div>
-
-                  <div className="text-right shrink-0">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      {t.tourDetail.dailyDepartures}
-                    </span>
-                    <p className="text-[11px] text-muted-foreground mt-1">{t.common.privateTransport}</p>
+                  <div className="border-l border-[#DDD5C3] dark:border-border/70 pl-3 flex items-start gap-2 text-[11px] text-ink/80 dark:text-muted-foreground leading-snug">
+                    <Info className="w-3.5 h-3.5 text-ink/70 dark:text-primary shrink-0 mt-0.5" />
+                    <span>{sheetUi.includedSummary}</span>
                   </div>
                 </div>
 
@@ -1119,9 +1284,10 @@ function TourDetailPage() {
                   <Link
                     to="/contact"
                     search={{ tour: rawTour.slug }}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white px-6 py-4 text-sm font-semibold shadow-sm transition-all group"
+                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-ink hover:bg-ink/90 text-white px-6 py-4 text-sm font-semibold shadow-sm transition-all group"
                   >
-                    <span>{t.tourDetail.sendEnquiry}</span>
+                    <Calendar className="w-4 h-4 text-primary shrink-0" />
+                    <span>{sheetUi.bookJourneyCta}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
                   </Link>
 
@@ -1134,6 +1300,11 @@ function TourDetailPage() {
                     <MessageCircle className="w-4 h-4 fill-white/20 shrink-0" />
                     <span>{t.tourDetail.bookWhatsapp}</span>
                   </a>
+                </div>
+
+                {/* Social Proof Footer */}
+                <div className="pt-3 border-t border-border/60">
+                  {socialProofBar}
                 </div>
 
                 {/* Trust Points */}

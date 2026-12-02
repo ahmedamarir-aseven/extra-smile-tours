@@ -38,6 +38,8 @@ import {
   Wallet,
   Heart,
   HeartHandshake,
+  Zap,
+  Headphones,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { PhoneCountryInput } from "@/components/PhoneCountryInput";
@@ -47,6 +49,7 @@ import { TripRouteMap } from "@/components/TripRouteMap";
 import { CONTACT_WA_BASE_URL } from "@/data/contactInfo";
 import { tours, type Tour } from "@/data/tours";
 import { tripBuilderTranslations } from "@/data/tripBuilderI18n";
+import { verifiedTripAdvisorReviews } from "@/data/tripadvisorReviews";
 import { useTranslation } from "@/services/i18n";
 import { useCurrency } from "@/services/currency";
 import { localizeTour } from "@/services/tourLocalization";
@@ -488,33 +491,61 @@ function BuildTripPage() {
   return (
     <PageShell>
       {/* ──────────────── HERO BANNER ──────────────── */}
-      <section className="relative min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] pt-28 pb-14 sm:pb-16 w-full overflow-hidden bg-ink flex flex-col justify-end">
+      <section className="relative min-h-[370px] sm:min-h-[420px] lg:min-h-[450px] pt-28 pb-16 sm:pb-20 w-full overflow-hidden bg-ink flex flex-col justify-end">
         <img
           src="https://res.cloudinary.com/do9xoilza/image/upload/f_auto,q_auto/2K_Sahara_Hero_Image_fkznmh.png"
           alt="Tailored Morocco Sahara itinerary design"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80" />
 
-        <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 text-center sm:text-start">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-semibold tracking-widest uppercase text-white mb-3 w-fit mx-auto sm:mx-0 shadow-xs">
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 text-center sm:text-start space-y-3">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-semibold tracking-widest uppercase text-white w-fit mx-auto sm:mx-0 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-primary" />
             <span>{copy.heroEyebrow}</span>
           </span>
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-tight">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.06]">
             {topMode === "chat"
               ? copy.heroTitleChat
               : quickStep === 4
               ? copy.heroTitleResults
               : copy.heroTitle}
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-white/85 font-light max-w-2xl mx-auto sm:mx-0">
+          <p className="text-sm sm:text-base text-white/85 font-light max-w-2xl mx-auto sm:mx-0 leading-relaxed">
             {topMode === "chat"
               ? copy.heroSubtitleChat
               : quickStep === 4
               ? copy.heroSubtitleResults
               : copy.heroSubtitle}
           </p>
+
+          {/* Traveler Social Proof Stack */}
+          <div className="flex items-center justify-center sm:justify-start gap-3 pt-1">
+            <div className="flex -space-x-2 shrink-0">
+              {verifiedTripAdvisorReviews.slice(0, 3).map((rev, i) => (
+                <span
+                  key={rev.id}
+                  className={`w-7 h-7 rounded-full border-2 border-white/90 flex items-center justify-center text-[10px] font-bold shadow-xs ${
+                    i === 0
+                      ? "bg-ink text-primary"
+                      : i === 1
+                        ? "bg-primary text-ink"
+                        : "bg-[#EAE3D2] text-ink"
+                  }`}
+                >
+                  {rev.authorInitial}
+                </span>
+              ))}
+            </div>
+            <span className="text-xs font-medium text-white/90">
+              {{
+                EN: "+8,400 travelers traveled with us",
+                FR: "+8 400 voyageurs ont voyagé avec nous",
+                ES: "+8.400 viajeros han viajado con nosotros",
+                AR: "+8,400 مسافر سافروا معنا",
+              }[language]}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -522,10 +553,10 @@ function BuildTripPage() {
       <section
         id="create"
         ref={quickDeckRef}
-        className="relative -mt-10 sm:-mt-12 z-20 pb-14 bg-[#FAF8F5] dark:bg-background scroll-mt-24"
+        className="relative -mt-8 sm:-mt-10 z-20 rounded-t-[2rem] sm:rounded-t-[2.75rem] pt-6 sm:pt-9 pb-14 bg-[#FAF8F4] dark:bg-background scroll-mt-24 shadow-[0_-12px_40px_rgba(0,0,0,0.12)]"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="bg-card border border-[#EBE6DD] dark:border-border/80 rounded-3xl sm:rounded-[2.25rem] shadow-warm p-5 sm:p-9 space-y-7">
+          <div className="bg-white dark:bg-card border border-[#E7E1D4] dark:border-border/80 rounded-[2rem] shadow-soft p-5 sm:p-9 space-y-7">
             {/* Top Switcher */}
             <div className="flex flex-wrap items-center justify-center gap-2">
               <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-stone-100 dark:bg-muted border border-stone-200 dark:border-border gap-1">
@@ -584,46 +615,56 @@ function BuildTripPage() {
               />
             ) : (
               <>
-                {/* 3-Step Indicator (Steps 1-3) */}
+                {/* 3-Step Connected Indicator (Steps 1-3) */}
                 {quickStep <= 3 && (
-                  <div className="grid grid-cols-3 gap-2 sm:gap-6 pb-5 border-b border-border/60">
-                    {[
-                      { s: 1 as const, label: copy.stepDuration },
-                      { s: 2 as const, label: copy.stepTravelers },
-                      { s: 3 as const, label: copy.stepInterests },
-                    ].map((item) => {
-                      const active = quickStep === item.s;
-                      const done = quickStep > item.s;
-                      return (
-                        <button
-                          key={item.s}
-                          type="button"
-                          onClick={() => done && goQuickStep(item.s)}
-                          className={`flex items-center gap-2.5 text-start ${
-                            done ? "cursor-pointer" : "cursor-default"
-                          }`}
-                        >
-                          <div
-                            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition ${
-                              active
-                                ? "bg-primary text-primary-foreground shadow-xs ring-4 ring-primary/15"
-                                : done
-                                ? "bg-emerald-600 text-white"
-                                : "bg-muted text-muted-foreground"
-                            }`}
-                          >
-                            {done ? <Check className="w-3.5 h-3.5" /> : item.s}
+                  <div className="pb-5 border-b border-[#EFEAE0] dark:border-border/60">
+                    <div className="flex items-center justify-between gap-2 max-w-lg mx-auto">
+                      {[
+                        { s: 1 as const, label: copy.stepDuration },
+                        { s: 2 as const, label: copy.stepTravelers },
+                        { s: 3 as const, label: copy.stepInterests },
+                      ].map((item, idx) => {
+                        const active = quickStep === item.s;
+                        const done = quickStep > item.s;
+                        return (
+                          <div key={item.s} className="flex items-center flex-1 last:flex-none">
+                            <button
+                              type="button"
+                              onClick={() => done && goQuickStep(item.s)}
+                              className={`flex flex-col items-center gap-1.5 ${
+                                done ? "cursor-pointer" : "cursor-default"
+                              }`}
+                            >
+                              <div
+                                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all ${
+                                  active
+                                    ? "bg-ink text-primary shadow-xs ring-4 ring-primary/20"
+                                    : done
+                                    ? "bg-ink text-primary"
+                                    : "bg-[#EAE5DA] text-ink/60 dark:bg-muted dark:text-muted-foreground"
+                                }`}
+                              >
+                                {done ? <Check className="w-4 h-4 stroke-[2.5]" /> : item.s}
+                              </div>
+                              <span
+                                className={`text-[11px] sm:text-xs font-semibold whitespace-nowrap ${
+                                  active || done ? "text-foreground" : "text-muted-foreground"
+                                }`}
+                              >
+                                {item.label}
+                              </span>
+                            </button>
+                            {idx < 2 && (
+                              <div
+                                className={`h-[2px] flex-1 mx-2 sm:mx-4 -mt-5 rounded-full transition-colors ${
+                                  quickStep > item.s ? "bg-ink" : "bg-[#E5DFD2] dark:bg-border"
+                                }`}
+                              />
+                            )}
                           </div>
-                          <span
-                            className={`text-xs sm:text-sm font-semibold truncate ${
-                              active || done ? "text-foreground" : "text-muted-foreground"
-                            }`}
-                          >
-                            {item.label}
-                          </span>
-                        </button>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
 
@@ -864,6 +905,44 @@ function BuildTripPage() {
                         <Sparkles className="w-4 h-4" />
                         <span>{copy.createItineraryBtn}</span>
                       </button>
+                    </div>
+                  </div>
+                )}
+
+                {quickStep <= 3 && (
+                  <div className="pt-4 border-t border-[#EFEAE0] dark:border-border/60 grid grid-cols-3 divide-x divide-[#E7E1D4] dark:divide-border/60 text-center">
+                    <div className="px-2 flex flex-col items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-ink/80 dark:text-primary" />
+                      <span className="text-[11px] text-ink/75 dark:text-muted-foreground leading-tight">
+                        {{
+                          EN: "Your information is private & secure",
+                          FR: "Données privées & sécurisées",
+                          ES: "Información privada y segura",
+                          AR: "معلوماتك خاصة وآمنة",
+                        }[language]}
+                      </span>
+                    </div>
+                    <div className="px-2 flex flex-col items-center gap-1.5">
+                      <Zap className="w-4 h-4 text-ink/80 dark:text-primary" />
+                      <span className="text-[11px] text-ink/75 dark:text-muted-foreground leading-tight">
+                        {{
+                          EN: "Quick response (within 24h)",
+                          FR: "Réponse rapide (sous 24h)",
+                          ES: "Respuesta rápida (en 24h)",
+                          AR: "رد سريع خلال 24 ساعة",
+                        }[language]}
+                      </span>
+                    </div>
+                    <div className="px-2 flex flex-col items-center gap-1.5">
+                      <Headphones className="w-4 h-4 text-ink/80 dark:text-primary" />
+                      <span className="text-[11px] text-ink/75 dark:text-muted-foreground leading-tight">
+                        {{
+                          EN: "Travel experts at your service",
+                          FR: "Experts locaux à votre service",
+                          ES: "Expertos locales a tu servicio",
+                          AR: "خبراء سفر في خدمتك",
+                        }[language]}
+                      </span>
                     </div>
                   </div>
                 )}
