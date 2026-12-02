@@ -1,12 +1,7 @@
-import atlas from "@/assets/atlas.jpg";
 import desert from "@/assets/desert.jpg";
-import camel from "@/assets/camel.jpg";
-import balloon from "@/assets/balloon.jpg";
 import essaouira from "@/assets/essaouira.jpg";
 import aitbenhaddou from "@/assets/aitbenhaddou.jpg";
-import experience from "@/assets/experience.jpg";
 import transfer from "@/assets/transfer.jpg";
-import heroSahara from "@/assets/hero-sahara.jpg";
 import tourChefchaouen from "@/assets/tour-chefchaouen.jpg";
 import tourMarrakech from "@/assets/tour-marrakech.jpg";
 import tourAtlas from "@/assets/tour-atlas.jpg";
@@ -25,7 +20,7 @@ export type Tour = {
   name: string;
   oneLiner?: string;
   duration: string;
-  from: string;
+  from?: string;
   category: string;
   image: string;
   blurb: string;
@@ -34,6 +29,7 @@ export type Tour = {
   inclusions?: string[];
   exclusions?: string[];
   faqs?: { question: string; answer: string }[];
+  gallery?: { url: string; caption: string; tag: string }[];
 };
 
 const standardInclusions = [
@@ -60,7 +56,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€20",
     category: "Day Trip",
-    image: atlas,
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/55/8c/b3/caption.jpg?w=1200&h=1200&s=1",
     blurb:
       "Escape the city heat to the cool Ourika Valley. Hike to Setti Fatma waterfalls, visit an authentic Berber village, see an argan oil co-op, and share mint tea with locals.",
     highlights: ["Setti Fatma waterfalls hike", "Traditional argan oil cooperative", "Berber home mint tea visit", "Riverside lunch stop"],
@@ -86,7 +82,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€35",
     category: "Day Trip",
-    image: camel,
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/4b/13/11/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Just an hour from Marrakech, the Agafay stone desert offers camel rides, quad biking, and memorable sunset dinners in a luxury nomadic camp under the stars.",
     highlights: ["Golden hour sunset camel trek", "Traditional Berber dinner show", "Campfire gnawa music under stars", "Optional quad or buggy tour"],
@@ -110,7 +106,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€25",
     category: "Day Trip",
-    image: "https://images.pexels.com/photos/1632259/pexels-photo-1632259.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/e8/f2/3f/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Journey to North Africa's highest cascades. Walk through ancient olive groves, spot wild Barbary macaque monkeys, take a wooden boat trip, and feel the mist of the 110-meter falls.",
     highlights: ["110m towering waterfalls", "Wild Barbary macaque monkey encounters", "Traditional wooden boat ride to the falls", "Panoramic cliffside restaurants"],
@@ -132,7 +128,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€70",
     category: "Day Trip",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/vzr93dro4Rx1OprSUEjB_480_322.png",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/e1/58/1f/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Journey through the Tizi n'Tichka pass to visit the Glaoui Pasha's Telouet Kasbah and the iconic UNESCO clay fortress of Ait Ben Haddou.",
     highlights: ["Pasha Glaoui palace of Telouet", "Tizi n'Tichka mountain pass", "UNESCO Ait Ben Haddou fortress", "High Atlas panoramas"],
@@ -152,7 +148,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€35",
     category: "Day Trip",
-    image: "https://moroccoglobaltours.com/wp-content/uploads/2023/02/escursione_oukaimden_1_m-min.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/66/0b/41/getlstd-property-photo.jpg?w=1200&h=-1&s=1",
     blurb:
       "Experience snow in Africa! Take a chairlift to Oukaimden peaks (2,650m), enjoy panoramic High Atlas vistas, or hike scenic alpine trails in summer.",
     highlights: ["Oukaimden Chairlift ride (2,650m)", "Snow vistas in winter", "Berber mountain culture", "Terraced alpine valley walks"],
@@ -172,7 +168,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€35",
     category: "Day Trip",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/March2026/Vkbflyi9JjvwOY7LFhOB_480_322.png",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/29/a1/63/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Escape medina bustle for a serene day pass at a luxury countryside villa located just 20km from Marrakech. Relax by sun loungers and enjoy lunch.",
     highlights: ["Private villa pool access", "3-course Moroccan lunch", "Sun loungers & towels", "Hotel transfers included"],
@@ -192,10 +188,10 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€160",
     category: "Day Trip",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/April2020/gS0bDYupI3f1woLQw8vD_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/fb/25/a5/caption.jpg?w=1400&h=-1&s=1",
     blurb:
       "A full private day excursion from Agadir to Marrakech. Tour Bahia Palace, Majorelle Gardens, Medina souks, and Jemaa el-Fnaa square.",
-    highlights: ["Agadir ➔ Marrakech transfer", "Bahia Palace & Majorelle Garden", "Jemaa el-Fnaa square", "Official licensed guide"],
+    highlights: ["Agadir to Marrakech transfer", "Bahia Palace & Majorelle Garden", "Jemaa el-Fnaa square", "Official licensed guide"],
     itinerary: [
       { time: "07:00", activity: "Agadir Pick-up", description: "Drive north along highway to Marrakech." },
       { time: "10:00", activity: "Guided Monument Tour", description: "Visit Bahia Palace, Saadian Tombs, and Majorelle." },
@@ -212,10 +208,10 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€160",
     category: "Day Trip",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/hu1SAJFuuVwTB1m6m60O_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/53/ac/dd/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A private day trip from Casablanca to explore Marrakech's historic landmarks, vibrant souks, and bustling Jemaa el-Fnaa square with a guide.",
-    highlights: ["Casablanca ➔ Marrakech transfer", "Bahia Palace & Koutoubia", "Souks & spice markets", "Private luxury transport"],
+    highlights: ["Casablanca to Marrakech transfer", "Bahia Palace & Koutoubia", "Souks & spice markets", "Private luxury transport"],
     itinerary: [
       { time: "07:30", activity: "Casablanca Departure", description: "Private Highway transfer to Marrakech." },
       { time: "10:30", activity: "Guided City Tour", description: "Palaces, gardens, and old medina." },
@@ -232,7 +228,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€90",
     category: "Day Trip",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/May2020/TFcFfjcY09OYP1xwE182_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/97/99/a0/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Journey from Casablanca to Fes — the cultural capital of Morocco. Walk through the labyrinthine streets of Fes el-Bali and Al-Quaraouiyine Mosque.",
     highlights: ["Fes el-Bali UNESCO medina", "Chouara Tanneries", "Bab Boujloud blue gate", "Al-Qarawiyyin University"],
@@ -252,7 +248,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€70",
     category: "Day Trip",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/May2020/7bkRDKBA8P9iR7EFevoG_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/4c/87/e0/kasbahs-ait-ben-haddou.jpg?w=1200&h=-1&s=1",
     blurb:
       "A short private tour from Casablanca to Rabat. Visit Hassan Tower, Mausoleum of Mohammed V, and picturesque Kasbah of the Udayas.",
     highlights: ["Hassan Tower & Esplanade", "Mausoleum of Mohammed V", "Kasbah of the Udayas", "Chellah Roman ruins"],
@@ -272,7 +268,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€35",
     category: "Day Trip",
-    image: "https://images.pexels.com/photos/18487314/pexels-photo-18487314.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/dc/70/4d/chefchaouen-blue-painted.jpg?w=1200&h=-1&s=1",
     blurb:
       "A scenic drive through the Rif Mountains from Fez to the blue city of Chefchaouen. Free time to explore blue medina streets and Outa el-Hammam.",
     highlights: ["Chefchaouen indigo streets", "Outa el-Hammam square", "Spanish Mosque viewpoint", "Rif Mountains scenery"],
@@ -313,10 +309,10 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€40",
     category: "Day Trip",
-    image: "https://images.unsplash.com/photo-1582236979607-3532f811559f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/9b/2c/0b/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A private day trip from Tangier port/hotel into the Rif Mountains to visit Chefchaouen. Walk painted blue lanes and enjoy mountain air.",
-    highlights: ["Tangier ➔ Chefchaouen drive", "Blue medina photo tour", "Kasbah museum", "Ras el-Maa river walk"],
+    highlights: ["Tangier to Chefchaouen drive", "Blue medina photo tour", "Kasbah museum", "Ras el-Maa river walk"],
     itinerary: [
       { time: "08:30", activity: "Tangier Pick-up", description: "Drive south into Rif Mountains." },
       { time: "11:00", activity: "Chefchaouen Tour", description: "Walk indigo lanes and historical Kasbah." },
@@ -378,11 +374,11 @@ export const tours: Tour[] = [
     duration: "3 days",
     from: "€150",
     category: "Desert Tour",
-    image: heroSahara,
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/df/9e/c2/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Connect Morocco's two major imperial capitals via the Sahara. Experience Aït Ben Haddou, Dades Gorges, Erg Chebbi sand dunes, Ziz Valley palm groves, and Middle Atlas cedar forests with wild monkeys before ending in Fes.",
     highlights: [
-      "One-way connection Marrakech ➔ Fes",
+      "One-way connection Marrakech to Fes",
       "Aït Ben Haddou & Dades Gorges",
       "Overnight luxury desert camp in Merzouga",
       "Ziz Valley oasis panorama",
@@ -497,7 +493,7 @@ export const tours: Tour[] = [
     duration: "4 days",
     from: "€180",
     category: "Desert Tour",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/October2021/Sol3Qhyl0YyERnxLTQ9X_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/70/94/da/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A relaxed, unhurried 4-day travel experience connecting Marrakech to Fes with ample time for village walks, photography, and relaxing in luxury desert camps.",
     highlights: ["Extended Dades Gorge stay", "Quiet desert strolls", "Ziz Gorge & Cedar forests", "Fes Medina drop-off"],
@@ -517,7 +513,7 @@ export const tours: Tour[] = [
     duration: "4 days",
     from: "€240",
     category: "Desert Tour",
-    image: "https://images.pexels.com/photos/5614643/pexels-photo-5614643.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/73/58/79/caption.jpg?w=1400&h=-1&s=1",
     blurb:
       "Journey off the paved grid into Erg Chigaga — the largest wild dune field in Morocco. Cross 90km of off-road desert tracks, dry Lake Iriqui, and sleep in remote luxury nomad camps.",
     highlights: ["Wild & secluded Erg Chigaga dunes", "90km off-road 4x4 desert crossing", "Dry Lake Iriqui salt flats", "Tamgroute subterranean Kasbah & pottery", "Pure untouched Saharan silence"],
@@ -537,7 +533,7 @@ export const tours: Tour[] = [
     duration: "2 days",
     from: "€75",
     category: "Desert Tour",
-    image: "https://images.pexels.com/photos/37684084/pexels-photo-37684084.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/5a/74/af/atlas-mountains-agafay.jpg?w=1200&h=1200&s=1",
     blurb:
       "Short on time? This 2-day Zagora tour takes you over High Atlas passes, through Aït Ben Haddou and Draa Valley palm oases to ride camels and sleep in a Berber desert camp.",
     highlights: ["Atlas mountain views", "Aït Ben Haddou visit", "Draa Valley palm grove drive", "Sunset camel trek", "Overnight Berber camp with campfire"],
@@ -555,7 +551,7 @@ export const tours: Tour[] = [
     duration: "2 days",
     from: "€150",
     category: "Desert Tour",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/April2020/s7yYgMkvqiRd90BAgkM8_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/aa/eb/21/desert-family-tour.jpg?w=1200&h=-1&s=1",
     blurb:
       "Explore the gates of the Sahara. Visit UNESCO Ait Ben Haddou, Telouet Kasbah, Atlas Cinema Studios, and walk in the secluded palm oasis of Fint.",
     highlights: ["UNESCO Ait Ben Haddou", "Fint Oasis palm grove walk", "Atlas Film Studios", "Taourirt Kasbah"],
@@ -573,7 +569,7 @@ export const tours: Tour[] = [
     duration: "2 days",
     from: "€150",
     category: "Mountain Escape",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/piAdMPs5oXMZ3DU9G1fX_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/eb/63/75/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "An adventurous two-day mountain escape to see the mighty Ouzoud cascades and the giant natural limestone arch bridge of Imi n’Ifri.",
     highlights: ["Ouzoud 110m cascades", "Imi n'Ifri natural rock bridge", "Demnate Berber town", "Olive grove walks"],
@@ -591,7 +587,7 @@ export const tours: Tour[] = [
     duration: "5 days",
     from: "€390",
     category: "Desert Tour",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/September2024/hGlTbz984UGdSfed08xO_480_322.png",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/4c/87/d8/kasbahs-ait-ben-haddou.jpg?w=1200&h=-1&s=1",
     blurb:
       "An extensive 5-day journey. Uncover dramatic Dades and Todra gorges, ride camel caravans in Erg Chebbi, and visit historical southern kasbahs.",
     highlights: ["High Atlas mountain passes", "Skoura thousand kasbahs valley", "Erg Chebbi luxury dune camp", "Draa Valley palm grove caravan route"],
@@ -610,7 +606,7 @@ export const tours: Tour[] = [
     duration: "4 days",
     from: "€360",
     category: "Desert Tour",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/April2020/wxYuE4HXLl3xawJUZyx4_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/24/91/16/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Depart from the Atlantic shores of Agadir. Travel through walled Taroudant, Taliouine saffron fields, Zagora, and Erg Chebbi dunes.",
     highlights: ["Taroudant red walls", "Taliouine saffron co-op", "Zagora & Merzouga desert camps", "Agadir or Marrakech finish"],
@@ -673,7 +669,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€70",
     category: "Mountain Escape",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/JgFJDNh2dVJOATy6qgzN_480_322.png",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/25/06/02/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A 5-star day excursion to Imlil Valley. Guided walk past Berber villages followed by a 3-course lunch on the panoramic terrace of luxury Kasbah Toubkal.",
     highlights: ["Kasbah Toubkal panoramic terrace", "3-course luxury mountain lunch", "Imlil valley guided walk", "Asni Berber market"],
@@ -711,7 +707,7 @@ export const tours: Tour[] = [
     duration: "3 days",
     from: "€195",
     category: "Adventure",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/5OcIGZ3KFGlJczWga1G0_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/22/7b/13/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A scenic 3-day ascent of Mount Toubkal with superior acclimatization. Hike through remote red-earth villages of Azzaden Valley, cross Aguelzim Pass (3,560m), and summit Toubkal with high success rate.",
     highlights: ["Azzaden Valley red cliffs", "Aguelzim Pass (3,560m)", "Higher summit success rate", "Two nights mountain lodges"],
@@ -730,7 +726,7 @@ export const tours: Tour[] = [
     duration: "3 days",
     from: "€150",
     category: "Adventure",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/J5e9742d6q85saONB1Rl_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/25/06/02/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A beautiful moderate trek through Imlil, Azzaden, and Amizmiz valleys. Walk ancient mule paths, stay in family-run gîtes, and experience pure Berber hospitality.",
     highlights: ["Moderate daily walking (4-5 hrs)", "Authentic village gîte stays", "Freshly cooked organic mountain meals", "Zero technical climbing required"],
@@ -749,7 +745,7 @@ export const tours: Tour[] = [
     duration: "4 days",
     from: "€260",
     category: "Adventure",
-    image: "https://images.pexels.com/photos/35641252/pexels-photo-35641252.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/c4/fe/dc/from-marrakech-atlas.jpg?w=1200&h=1200&s=1",
     blurb:
       "For serious mountain lovers. Hike a complete loop around Jebel Toubkal, exploring turquoise Ifni Lake, remote shepherd camps, and summiting North Africa's highest peak.",
     highlights: ["Lake Ifni high altitude lake", "Complete Toubkal loop", "High mountain passes", "Summit Toubkal (4,167m)"],
@@ -769,7 +765,7 @@ export const tours: Tour[] = [
     duration: "3 days",
     from: "€380",
     category: "Adventure",
-    image: atlas,
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/v2/photo-o/35/50/2a/54/image.jpg?w=1200&h=1200&s=1",
     blurb:
       "Journey deep into the Central High Atlas to Ait Bouguemaz — known as the Happy Valley. Discover ancient dinosaur footprints, green terraced fields, and authentic mud kasbahs.",
     highlights: ["Happy Valley peaceful scenery", "Dinosaur footprint rocks", "Sidi Chamarouch shrine", "Authentic Berber gîte hospitality"],
@@ -871,7 +867,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€150",
     category: "Coastal Escape",
-    image: "https://images.unsplash.com/photo-1710092538995-4af0c11a3f3c?q=80&w=1170&auto=format&fit=crop",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/53/ac/dd/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A private luxury day trip from Marrakech to Agadir. Enjoy golden beaches, fresh seafood, and modern marina boutiques.",
     highlights: ["Private highway transport", "Kasbah views", "Beach leisure", "Marina shopping"],
@@ -893,7 +889,7 @@ export const tours: Tour[] = [
     duration: "6 days",
     from: "€450",
     category: "Circuit Tour",
-    image: "https://moroccoglobaltours.com/wp-content/uploads/2023/06/006.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/4d/c3/07/ii.jpg?w=1200&h=-1&s=1",
     blurb:
       "Start in Casablanca and experience the very best of Morocco in 6 days. Visit Hassan II Mosque, Rabat capital, Fes medina, Sahara dunes in Merzouga, Todra Gorge, and finish in Marrakech.",
     highlights: [
@@ -943,7 +939,7 @@ export const tours: Tour[] = [
     duration: "7 days",
     from: "€750",
     category: "Circuit Tour",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/May2023/MMBnaewNyDuW08q2hvt5_480_322.png",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/73/58/79/caption.jpg?w=1400&h=-1&s=1",
     blurb:
       "Traverse Morocco from south to north in 7 days. Marrakech, Sahara desert, Fes, Meknes, Chefchaouen, and Tangier — covering mountains, deserts, imperial cities, and ocean coasts.",
     highlights: ["Marrakech Red City", "Merzouga Sahara dunes", "Fes UNESCO medina", "Chefchaouen Blue Pearl", "Tangier Hercules Caves & Atlantic/Med coast"],
@@ -986,7 +982,7 @@ export const tours: Tour[] = [
     duration: "10 days",
     from: "€790",
     category: "Circuit Tour",
-    image: "https://moroccoglobaltours.com/wp-content/uploads/2023/04/IMG_1457.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/65/8d/d2/3-days-desert-tour-from.jpg?w=1200&h=-1&s=1",
     blurb:
       "Our most complete itinerary. Experience all four Imperial Cities (Marrakech, Rabat, Meknes, Fes), the Blue Pearl of Chefchaouen, Sahara desert, Draa Valley, and High Atlas Mountains.",
     highlights: ["Four Imperial Cities", "Sahara luxury desert camp", "Chefchaouen Blue Pearl", "Atlas Mountains & kasbahs", "Complete seamless private driver"],
@@ -1007,7 +1003,7 @@ export const tours: Tour[] = [
     duration: "5 days",
     from: "€490",
     category: "Circuit Tour",
-    image: "https://images.pexels.com/photos/5614643/pexels-photo-5614643.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/v2/photo-o/35/50/2a/54/image.jpg?w=1200&h=1200&s=1",
     blurb:
       "The ultimate bucket-list adventure: summit Jebel Toubkal (4,167m) over two days, then descend into the Sahara Desert for camel rides and luxury camp nights.",
     highlights: ["Summit Mount Toubkal (4,167m)", "Atlas mountain refuge stay", "Erg Chebbi luxury sand dunes camp", "Aït Ben Haddou Kasbah"],
@@ -1070,7 +1066,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€25",
     category: "Culture",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/June2020/taqKnngw2OZI8Q2Pn9UA_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/13/ff/a5/chouara-tannery.jpg?w=1200&h=-1&s=1",
     blurb:
       "Explore Fez's most historic sights with a licensed private guide. See Chouara tanneries, Royal Palace Golden Gates, Al-Attarine Madrasa, and artisan leather & ceramic workshops.",
     highlights: ["Chouara Tanneries view", "Royal Palace Golden Gates", "Al-Attarine Madrasa", "Al-Qarawiyyin Library"],
@@ -1090,7 +1086,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€45",
     category: "Culture",
-    image: "https://www.clickexcursions.co.uk/storage/excursions/May2020/zd0J1PfCM1DzqdCQGVFi_480_322.jpg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/a1/82/ab/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "A comprehensive guided private city tour of Casablanca. Visit the oceanfront Hassan II Mosque, Habous Art Deco quarter, Rick's Cafe exterior, and Atlantic Corniche.",
     highlights: ["Hassan II Mosque inside tour", "Habous Art Deco quarter", "Corniche waterfront", "Rick's Cafe photo stop"],
@@ -1110,7 +1106,7 @@ export const tours: Tour[] = [
     duration: "1 day",
     from: "€50",
     category: "Culture",
-    image: "https://images.pexels.com/photos/19615125/pexels-photo-19615125.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/4d/c3/07/ii.jpg?w=1200&h=-1&s=1",
     blurb:
       "Journey to Morocco's ocean metropolis. Guided inside tour of the majestic Hassan II Mosque built over the ocean waves, stroll the Art Deco Habous quarter and Atlantic Corniche.",
     highlights: ["Hassan II Mosque interior tour", "Habous Art Deco quarter", "Atlantic Corniche walk", "Rick's Café photo stop"],
@@ -1174,7 +1170,7 @@ export const tours: Tour[] = [
     duration: "4 hours",
     from: "€165",
     category: "Adventure & Activities",
-    image: balloon,
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/56/fb/15/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Float serenely in a hot air balloon high above the Marrakech countryside and Berber villages, with snowy Atlas peaks glowing in dawn light. Includes Berber tent breakfast & flight certificate.",
     highlights: ["1-hour hot air balloon flight at sunrise", "Bird's-eye views of Palmeraie & Atlas Mountains", "Traditional Berber breakfast after landing", "Commemorative flight certificate"],
@@ -1195,7 +1191,7 @@ export const tours: Tour[] = [
     duration: "3 hours",
     from: "€39",
     category: "Adventure & Activities",
-    image: "https://images.pexels.com/photos/38513972/pexels-photo-38513972.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/24/91/14/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Ride Yamaha 350cc quad bikes across dusty desert trails and palm groves of Marrakech Palmeraie. Includes tea break in a traditional mud-brick village.",
     highlights: ["2 hours Quad Biking", "Palmeraie desert trails", "Berber house mint tea stop", "Hotel transfers included"],
@@ -1215,7 +1211,7 @@ export const tours: Tour[] = [
     duration: "4 hours",
     from: "€65",
     category: "Adventure & Activities",
-    image: "https://images.pexels.com/photos/13252297/pexels-photo-13252297.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/70/94/c0/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Drive powerful 800cc side-by-side buggies across Agafay Desert hills. Great fun for couples and families seeking fast, safe desert exploration.",
     highlights: ["2-person automatic buggy", "Agafay stone desert trails", "High mountain views", "Professional lead guide"],
@@ -1333,7 +1329,7 @@ export const tours: Tour[] = [
     duration: "4 hours",
     from: "€49",
     category: "Experiences & Wellness",
-    image: "https://images.pexels.com/photos/6920322/pexels-photo-6920322.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/6a/d6/10/caption.jpg?w=1200&h=-1&s=1",
     blurb:
       "Experience Morocco's legendary Tbourida (Fantasia) spectacle at Chez Ali complex. Enjoy harira soup, roasted mechoui lamb, belly dancers, belly acrobats, and synchronized cavalry firing vintage rifles.",
     highlights: ["Synchronized Tbourida horsemen show", "Traditional Caidal tent dinner", "Mechoui lamb & pastilla feast", "Belly dancers, Musicians & Flying Carpet show"],
@@ -1353,7 +1349,7 @@ export const tours: Tour[] = [
     duration: "4 hours",
     from: "€25",
     category: "Experiences & Wellness",
-    image: experience,
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/4d/c5/f1/caption.jpg?w=1200&h=1200&s=1",
     blurb:
       "Learn the secrets of Moroccan spice blending and tagine preparation. Shop fresh ingredients in local medina markets, then cook a 3-course lunch in a courtyard riad kitchen.",
     highlights: ["Guided spice market shopping", "Hands-on tagine & pastry preparation", "Riad courtyard dining", "Recipe cards to take home"],
@@ -1372,7 +1368,7 @@ export const tours: Tour[] = [
     duration: "2 hours",
     from: "€35",
     category: "Experiences & Wellness",
-    image: "https://images.pexels.com/photos/7598373/pexels-photo-7598373.jpeg",
+    image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/23/cc/d9/hammam-rosa-bonheur.jpg?w=1400&h=-1&s=1",
     blurb:
       "Indulge in a relaxing 2-hour traditional Hammam spa session inside a serene medina sanctuary. Includes black eucalyptus soap scrub, Kessa glove exfoliation, and a 1-hour full body argan oil massage.",
     highlights: ["Traditional eucalyptus black soap scrub", "Kessa glove exfoliation", "Full body organic argan oil massage", "Mint tea & relaxing lounge"],
@@ -1412,7 +1408,7 @@ export const tours: Tour[] = [
     duration: "Flexible",
     from: "€120",
     category: "Transfers",
-    image: transfer,
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop",
     blurb:
       "Travel comfortably between Moroccan cities with your dedicated professional driver and modern vehicle. Door-to-door pickup from any address in Marrakech, Casablanca, Fes, Agadir, or Tangier.",
     highlights: ["Door-to-door intercity transport", "Clean air-conditioned fleet", "Stop for photo breaks & coffee", "Fixed transparent rates per vehicle"],
@@ -1429,7 +1425,7 @@ export const tours: Tour[] = [
     duration: "Flexible",
     from: "€75",
     category: "Transfers",
-    image: transfer,
+    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1200&auto=format&fit=crop",
     blurb:
       "Travel in executive comfort with a luxury Mercedes-Benz V-Class passenger van. Features plush leather interior, climate control, on-board Wi-Fi, refresh towels, and professional suit chauffeur.",
     highlights: ["Mercedes V-Class luxury MPV", "On-board high speed Wi-Fi & water", "Suit-and-tie professional chauffeur", "Up to 6 guests with heavy luggage"],

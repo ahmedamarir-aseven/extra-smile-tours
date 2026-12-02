@@ -1,23 +1,51 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import {
+  buildWhatsAppUrl,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_WA_BASE_URL,
+} from "@/data/contactInfo";
 import { 
-  ArrowLeft, 
   ArrowRight, 
   Clock, 
-  Tag, 
-  CheckCircle2, 
   MapPin, 
-  Calendar, 
   Users, 
   ChevronRight,
+  CheckCircle2,
   XCircle,
   ChevronDown,
   MessageCircle,
   ShieldCheck,
-  Star
+  Star,
+  Sparkles,
+  Share2,
+  Heart,
+  Camera,
+  Car,
+  Calendar,
+  Compass,
+  Info,
+  HelpCircle,
+  Check,
+  Sun,
+  Shield,
+  PhoneCall,
+  Shirt,
+  Banknote,
+  Smartphone,
+  Minus,
+  Plus
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { tours } from "@/data/tours";
-import { useState } from "react";
+import { tours, type Tour } from "@/data/tours";
+import { useState, useMemo } from "react";
+import { PrintItineraryButton } from "@/components/PrintItineraryButton";
+import { TourGallery, getTourGalleryPhotos } from "@/components/TourGallery";
+import { TripAdvisorOwlIcon } from "@/components/TripAdvisorSection";
+import { toAbsoluteSeoUrl } from "@/components/RouteSeoSync";
+import { useTranslation } from "@/services/i18n";
+import { useCurrency } from "@/services/currency";
+import { useFavorites } from "@/services/favorites";
+import { localizeTour } from "@/services/tourLocalization";
 
 export const Route = createFileRoute("/tours_/$slug")({
   loader: ({ params }) => {
@@ -27,295 +55,1222 @@ export const Route = createFileRoute("/tours_/$slug")({
     }
     return tour;
   },
-  head: ({ loaderData: tour }) => ({
-    meta: [
-      { title: `${tour?.name || 'Tour'} — Extra Smile Tours` },
-      { name: "description", content: tour?.blurb || '' },
-    ],
-  }),
+  head: ({ loaderData: tour }) => {
+    const canonicalUrl = tour?.slug
+      ? `https://extrasmiletravel.com/tours/${tour.slug}`
+      : "https://extrasmiletravel.com/tours";
+    const imageUrl = toAbsoluteSeoUrl(tour?.image);
+    const metaItems: Array<Record<string, unknown>> = [
+      { title: `${tour?.name || "Tour"} — Extra Smile Travel` },
+      { name: "description", content: tour?.blurb || "" },
+      { property: "og:title", content: `${tour?.name || "Tour"} — Extra Smile Travel` },
+      { property: "og:description", content: tour?.blurb || "" },
+      { property: "og:image", content: imageUrl },
+      { property: "og:type", content: "product" },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "TouristTrip",
+          name: tour?.name,
+          description: tour?.blurb,
+          image: imageUrl,
+          url: canonicalUrl,
+          touristType: ["Families", "Couples", "Solo Travelers", "Private Groups"],
+          itinerary: tour?.itinerary
+            ? {
+                "@type": "ItemList",
+                itemListElement: tour.itinerary.map((it, idx) => ({
+                  "@type": "ListItem",
+                  position: idx + 1,
+                  name: `${it.time}: ${it.activity}`,
+                  description: it.description,
+                })),
+              }
+            : undefined,
+          offers: {
+            "@type": "Offer",
+            price: tour?.from?.replace(/[^0-9]/g, "") || "45",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+            url: canonicalUrl,
+          },
+          provider: {
+            "@type": "TravelAgency",
+            name: "Extra Smile Travel",
+            url: "https://extrasmiletravel.com",
+          },
+        },
+      },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://extrasmiletravel.com/",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Tours",
+              item: "https://extrasmiletravel.com/tours",
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: tour?.name || "Tour",
+              item: canonicalUrl,
+            },
+          ],
+        },
+      },
+    ];
+
+    if (tour?.faqs && tour.faqs.length > 0) {
+      metaItems.push({
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: tour.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
+      });
+    }
+
+    return {
+      links: [{ rel: "canonical", href: canonicalUrl }],
+      meta: metaItems,
+    };
+  },
   component: TourDetailPage,
 });
 
+// Helper to extract known scenic stops from itinerary text
+const KNOWN_MOROCCO_STOPS = [
+  "Tizi n'Tichka",
+  "Ait Ben Haddou",
+  "Ouarzazate",
+  "Dades Valley",
+  "Dades Gorges",
+  "Todra Gorge",
+  "Erfoud",
+  "Rissani",
+  "Merzouga",
+  "Erg Chebbi",
+  "Draa Valley",
+  "Agdz",
+  "Zagora",
+  "Erg Chigaga",
+  "Imlil",
+  "Aroumd",
+  "Mount Toubkal",
+  "Toubkal Refuge",
+  "Ourika Valley",
+  "Setti Fatma",
+  "Ouzoud Waterfalls",
+  "Imi n'Ifri",
+  "Essaouira",
+  "Taghazout",
+  "Agadir",
+  "Chefchaouen",
+  "Fes Medina",
+  "Chouara Tannery",
+  "Meknes",
+  "Volubilis",
+  "Casablanca",
+  "Hassan II Mosque",
+  "Rabat",
+  "Kik Plateau",
+  "Lalla Takerkoust",
+  "Agafay Desert",
+  "Palmeraie",
+  "Marrakech Medina",
+  "Koutoubia Mosque",
+  "Bahia Palace",
+  "Saadian Tombs",
+  "Jemaa el-Fnaa",
+];
+
+function extractStops(activity: string, description: string): string[] {
+  const combined = `${activity} ${description}`.toLowerCase();
+  const matched = KNOWN_MOROCCO_STOPS.filter((stop) =>
+    combined.includes(stop.toLowerCase())
+  );
+  if (matched.length > 0) return matched.slice(0, 4);
+
+  // Fallback to words from activity
+  const words = activity.split(/[:—–-]/)[0].trim();
+  return words ? [words] : ["Scenic Route"];
+}
+
 function TourDetailPage() {
-  const tour = Route.useLoaderData();
+  const rawTour = Route.useLoaderData();
+  const { t, language } = useTranslation();
+  const { formatPrice } = useCurrency();
+  const { isFavorite: checkFavorite, toggleFavorite } = useFavorites();
+  const isFavorite = checkFavorite(rawTour.slug);
+  const tour = useMemo(() => localizeTour(rawTour, language), [rawTour, language]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
+  const [adults, setAdults] = useState(2);
+  const [childrenCount, setChildrenCount] = useState(0);
+  const [preferredDate, setPreferredDate] = useState("");
 
-  const whatsappMessage = `Hello Extra Smile Tours! I am interested in booking or inquiring about the tour: "${tour.name}" (${tour.duration}). Please provide details and availability.`;
-  const whatsappUrl = `https://wa.me/212704984943?text=${encodeURIComponent(whatsappMessage)}`;
+  // Handle share click with clipboard fallback
+  const handleShare = () => {
+    if (typeof window !== "undefined") {
+      navigator.clipboard.writeText(window.location.href);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    }
+  };
 
-  // Find related tours in the same category
-  const relatedTours = tours
-    .filter((t) => t.category === tour.category && t.slug !== tour.slug)
-    .slice(0, 3);
+  const baseEurPrice = useMemo(() => {
+    const match = (rawTour.from || "45").match(/\d+/);
+    return match ? parseInt(match[0], 10) : 45;
+  }, [rawTour.from]);
+
+  const totalGuests = adults + childrenCount;
+  const estimatedTotalEur = Math.round(
+    adults * baseEurPrice + childrenCount * (baseEurPrice * 0.5),
+  );
+
+  const bookingPanelCopy = {
+    EN: {
+      preferredDate: "Preferred Date",
+      adultsLabel: "Adults (12+)",
+      childrenLabel: "Children (2–11)",
+      estimatedTotal: "Estimated total",
+      guestsLabel: totalGuests === 1 ? "guest" : "guests",
+      noPaymentNow: "No payment today · Free 24h cancellation",
+      durationLabel: "Duration",
+    },
+    FR: {
+      preferredDate: "Date souhaitée",
+      adultsLabel: "Adultes (12+)",
+      childrenLabel: "Enfants (2–11)",
+      estimatedTotal: "Total estimé",
+      guestsLabel: totalGuests === 1 ? "voyageur" : "voyageurs",
+      noPaymentNow: "Aucun paiement immédiat · Annulation 24h",
+      durationLabel: "Durée",
+    },
+    ES: {
+      preferredDate: "Fecha preferida",
+      adultsLabel: "Adultos (12+)",
+      childrenLabel: "Niños (2–11)",
+      estimatedTotal: "Total estimado",
+      guestsLabel: totalGuests === 1 ? "viajero" : "viajeros",
+      noPaymentNow: "Sin pago hoy · Cancelación gratis 24h",
+      durationLabel: "Duración",
+    },
+    AR: {
+      preferredDate: "التاريخ المفضل",
+      adultsLabel: "البالغون (12+)",
+      childrenLabel: "الأطفال (2–11)",
+      estimatedTotal: "الإجمالي التقديري",
+      guestsLabel: "مسافر",
+      noPaymentNow: "لا يتطلب دفعاً الآن · إلغاء مجاني 24 ساعة",
+      durationLabel: "المدة",
+    },
+  }[language];
+
+  const whatsappMessage = `Hello Extra Smile Travel!\nI would like to book: "${tour.name}" (${tour.duration}).\n• Guests: ${adults} adult(s)${childrenCount > 0 ? `, ${childrenCount} child(ren)` : ""}\n• Preferred Date: ${preferredDate || "Flexible"}\n• Estimated Total: ${formatPrice(estimatedTotalEur)}\nPlease confirm availability and pickup details.`;
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+
+  // Find related tours in the same raw category, localized
+  const relatedTours = useMemo(() => {
+    return tours
+      .filter((item) => item.category === rawTour.category && item.slug !== rawTour.slug)
+      .slice(0, 3)
+      .map((item) => localizeTour(item, language));
+  }, [rawTour.category, rawTour.slug, language]);
+
+  const detailUi = {
+    EN: {
+      bestSeller: "Best Seller",
+      regionTag: "Marrakech & Beyond",
+      reviewsText: "4.9 / 5.0 (340+ Reviews)",
+      share: "Share",
+      copied: "Link Copied!",
+      save: "Save",
+      saved: "Saved",
+      cancellation: "Cancellation",
+      freeCancel: "Free up to 24h",
+      highlightsEyebrow: "Highlights",
+      overviewEyebrow: "Overview",
+      aboutHeading: "About the Experience",
+      aboutExtra:
+        "With Extra Smile Travel, every tour is operated privately with comfortable air-conditioned vehicles, seasoned multilingual driver-guides, and flexible pacing. We craft your itinerary to ensure you witness Morocco's most magnificent landscapes, meet local Berber communities, and enjoy authentic Moroccan hospitality without rushed tourist schedules.",
+      dailyProgram: "Daily Program",
+      daysLabel: "Days",
+      stageLabel: "Stage",
+      stopsLabel: "Stops:",
+      inclusionsEyebrow: "Inclusions",
+      inclusionsHeading: "What's Included & Excluded",
+      logisticsEyebrow: "Logistics",
+      pickupHeading: "Pickup & Meeting Point",
+      hotelPickupTitle: "Hotel / Riad Pickup",
+      hotelPickupBody:
+        "Complimentary pickup directly from your hotel or riad in Marrakech. For riads located in car-free medina alleys, your driver greets you at the closest accessible square. Pickup time is re-confirmed via WhatsApp the evening before.",
+      meetingTitle: "Central Meeting Point",
+      meetingBody:
+        "Prefer to meet directly? Rendez-vous at the Koutoubia Mosque central parking area (Avenue Mohammed V) 15 minutes before your scheduled departure time.",
+      adviceEyebrow: "Practical Advice",
+      adviceHeading: "Good to Know Before You Go",
+      tip1Title: "What to Wear & Pack",
+      tip1Body:
+        "Comfortable footwear for walking, sunglasses, sunscreen, and a light jacket or scarf (temperatures drop significantly in desert camps and mountain altitudes at night).",
+      tip2Title: "Cash & Local Currencies",
+      tip2Body:
+        "We suggest bringing small Moroccan Dirham banknotes (MAD) for roadside cafe refreshments, bathroom tips (2–5 MAD), and artisan village souvenirs.",
+      tip3Title: "Connectivity & Comfort",
+      tip3Body:
+        "All our private vans are equipped with USB charging ports and air-conditioning. Complimentary bottled water is provided throughout your journey.",
+      tip4Title: "Private & Flexible Pacing",
+      tip4Body:
+        "As a 100% private excursion, your driver accommodates your preferences for scenic photo stops, coffee breaks, and relaxed sightseeing at your own pace.",
+      faqEyebrow: "Frequently Asked",
+      faqHeading: "Common Questions",
+    },
+    FR: {
+      bestSeller: "Coup de Cœur",
+      regionTag: "Marrakech & Grand Sud",
+      reviewsText: "4,9 / 5,0 (340+ Avis)",
+      share: "Partager",
+      copied: "Lien Copié !",
+      save: "Favoris",
+      saved: "Enregistré",
+      cancellation: "Annulation",
+      freeCancel: "Gratuite jusqu'à 24h",
+      highlightsEyebrow: "Points Forts",
+      overviewEyebrow: "Aperçu",
+      aboutHeading: "À Propos de l'Expérience",
+      aboutExtra:
+        "Avec Extra Smile Travel, chaque circuit est 100 % privé en véhicule récent climatisé, accompagné d'un chauffeur-guide multilingue expérimenté. Nous adaptons le rythme à vos envies pour vous faire vivre la vraie hospitalité marocaine loin du tourisme de masse.",
+      dailyProgram: "Programme Jour par Jour",
+      daysLabel: "Jours",
+      stageLabel: "Étape",
+      stopsLabel: "Étapes :",
+      inclusionsEyebrow: "Prestations",
+      inclusionsHeading: "Ce Qui Est Inclus & Non Inclus",
+      logisticsEyebrow: "Logistique",
+      pickupHeading: "Prise en Charge & Point de Rencontre",
+      hotelPickupTitle: "Prise en Charge Hôtel / Riad",
+      hotelPickupBody:
+        "Prise en charge gratuite directement à votre hôtel ou riad. Pour les riads au cœur des ruelles piétonnes, votre chauffeur vous rejoint au point d'accès le plus proche. Confirmation par WhatsApp la veille au soir.",
+      meetingTitle: "Point de Rencontre Central",
+      meetingBody:
+        "Vous préférez nous rejoindre ? Rendez-vous sur l'esplanade du parking central de la Koutoubia (Avenue Mohammed V) 15 minutes avant le départ.",
+      adviceEyebrow: "Conseils Pratiques",
+      adviceHeading: "Bon à Savoir Avant de Partir",
+      tip1Title: "Tenue & Préparatifs",
+      tip1Body:
+        "Chaussures confortables pour marcher, lunettes de soleil, crème solaire et veste légère ou chèche (les nuits peuvent être fraîches dans l'Atlas et au désert).",
+      tip2Title: "Espèces & Monnaie Locale",
+      tip2Body:
+        "Prévoyez de petits billets en Dirhams marocains (MAD) pour les pauses café sur la route, pourboires et souvenirs artisanaux dans les villages.",
+      tip3Title: "Connectivité & Confort",
+      tip3Body:
+        "Tous nos véhicules privés disposent de ports USB de recharge, climatisation efficace et eau minérale fraîche offerte tout au long du trajet.",
+      tip4Title: "Rythme Privé & Flexible",
+      tip4Body:
+        "En formule 100 % privée, votre chauffeur s'adapte à vos envies pour les arrêts photo panoramiques, pauses café et visites à votre rythme.",
+      faqEyebrow: "Questions Fréquentes",
+      faqHeading: "Questions Courantes",
+    },
+    ES: {
+      bestSeller: "Más Vendido",
+      regionTag: "Marrakech y Alrededores",
+      reviewsText: "4,9 / 5,0 (340+ Reseñas)",
+      share: "Compartir",
+      copied: "¡Enlace Copiado!",
+      save: "Guardar",
+      saved: "Guardado",
+      cancellation: "Cancelación",
+      freeCancel: "Gratis hasta 24h",
+      highlightsEyebrow: "Lo Más Destacado",
+      overviewEyebrow: "Resumen",
+      aboutHeading: "Sobre la Experiencia",
+      aboutExtra:
+        "Con Extra Smile Travel todos nuestros recorridos son 100 % privados en vehículos modernos climatizados con chóferes-guías expertos. Diseñamos el ritmo para que disfrutes la auténtica hospitalidad marroquí y paisajes memorables sin prisas.",
+      dailyProgram: "Programa Diario",
+      daysLabel: "Días",
+      stageLabel: "Etapa",
+      stopsLabel: "Paradas:",
+      inclusionsEyebrow: "Servicios",
+      inclusionsHeading: "Qué Incluye y Qué No Incluye",
+      logisticsEyebrow: "Logística",
+      pickupHeading: "Recogida y Punto de Encuentro",
+      hotelPickupTitle: "Recogida en Hotel / Riad",
+      hotelPickupBody:
+        "Recogida gratuita en tu hotel o riad en Marrakech. Si tu riad se ubica en calle peatonal, el chófer te espera en la plaza accesible más cercana. Confirmamos hora por WhatsApp la tarde anterior.",
+      meetingTitle: "Punto de Encuentro Central",
+      meetingBody:
+        "¿Prefieres reunirte en un punto céntrico? Encuentro en el aparcamiento central de la Mezquita Koutoubia (Avenue Mohammed V) 15 minutos antes de la salida.",
+      adviceEyebrow: "Consejos Prácticos",
+      adviceHeading: "Qué Conviene Saber Antes de Viajar",
+      tip1Title: "Ropa y Equipaje",
+      tip1Body:
+        "Calzado cómodo para caminar, gafas de sol, protector solar y chaqueta ligera o pañuelo (las noches refrescan bastante en el desierto y la montaña).",
+      tip2Title: "Efectivo y Moneda Local",
+      tip2Body:
+        "Recomendamos llevar billetes pequeños de Dirhams marroquíes (MAD) para cafés en ruta, propinas y compras de artesanía local.",
+      tip3Title: "Conectividad y Comodidad",
+      tip3Body:
+        "Todas nuestras furgonetas privadas disponen de cargadores USB, aire acondicionado y agua mineral embotellada gratuita durante todo el trayecto.",
+      tip4Title: "Ritmo Privado y Flexible",
+      tip4Body:
+        "Al ser una excursión 100 % privada, tu conductor se adapta para paradas fotográficas panorámicas, pausas y visitas a tu ritmo.",
+      faqEyebrow: "Preguntas Frecuentes",
+      faqHeading: "Dudas Habituales",
+    },
+    AR: {
+      bestSeller: "الأكثر طلباً",
+      regionTag: "مراكش ونواحيها",
+      reviewsText: "4.9 / 5.0 (أكثر من 340 تقييماً)",
+      share: "مشاركة",
+      copied: "تم نسخ الرابط!",
+      save: "حفظ",
+      saved: "محفوظ",
+      cancellation: "الإلغاء",
+      freeCancel: "مجاني حتى 24 ساعة",
+      highlightsEyebrow: "أبرز المحطات",
+      overviewEyebrow: "نظرة عامة",
+      aboutHeading: "عن هذه التجربة",
+      aboutExtra:
+        "مع Extra Smile Travel تُنظَّم كل رحلة بشكل خاص 100% بسيارات حديثة ومكيفة مع سائقين مرشدين ذوي خبرة ومتعددي اللغات، لنضمن لك الاستمتاع بجمال المغرب وكرم الضيافة الأصيلة دون أي استعجال.",
+      dailyProgram: "البرنامج اليومي",
+      daysLabel: "أيام",
+      stageLabel: "مرحلة",
+      stopsLabel: "المحطات:",
+      inclusionsEyebrow: "التفاصيل",
+      inclusionsHeading: "ما هو مشمول وغير مشمول",
+      logisticsEyebrow: "التنظيم",
+      pickupHeading: "الاستقبال ونقطة الالتقاء",
+      hotelPickupTitle: "الاستقبال من الفندق أو الرياض",
+      hotelPickupBody:
+        "استقبال مجاني من فندقك أو رياضك في مراكش. للرياضات داخل الأزقة الضيقة، يلتقي بك السائق في أقرب ساحة يمكن للسيارة الوصول إليها مع تأكيد الموعد عبر واتساب مسبقاً.",
+      meetingTitle: "نقطة الالتقاء المركزية",
+      meetingBody:
+        "إذا كنت تفضل الالتقاء في نقطة مركزية، فالموعد في ساحة وقوف السيارات بجانب مسجد الكتبية (شارع محمد الخامس) قبل موعد الانطلاق بـ 15 دقيقة.",
+      adviceEyebrow: "نصائح عملية",
+      adviceHeading: "معلومات مهمة قبل الانطلاق",
+      tip1Title: "الملابس والتجهيزات",
+      tip1Body:
+        "أحذية مشي مريحة، نظارات شمسية، واقي شمس وسترة دافئة أو شال، حيث تنخفض الحرارة ليلاً في الجبال والصحراء.",
+      tip2Title: "النقود والعملة المحلية",
+      tip2Body:
+        "ننصح بحمل أوراق نقدية صغيرة بالدرهم المغربي للمشروبات على الطريق والإكراميات والتذكارات من الحرفيين المحليين.",
+      tip3Title: "الاتصال والراحة",
+      tip3Body:
+        "جميع سياراتنا الخاصة مجهزة بمنافذ شحن USB وتكييف هواء ومياه معدنية مجانية طوال الرحلة.",
+      tip4Title: "مرونة وخصوصية تامة",
+      tip4Body:
+        "لأنها رحلة خاصة بالكامل، يتوقف سائقك أينما أردت لالتقاط الصور أو احتساء القهوة حسب جدولك المريح.",
+      faqEyebrow: "الأسئلة الشائعة",
+      faqHeading: "إجابات عن أكثر التساؤلات",
+    },
+  }[language];
 
   return (
     <PageShell>
-      <div className="min-h-screen bg-sand/10 pt-32 pb-20">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-            
-            {/* Left Column: Sticky Information */}
-            <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-8">
-              <div>
-                <nav className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground mb-8 flex-wrap">
-                  <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-                  <ChevronRight className="h-3 w-3" />
-                  <Link to="/tours" className="hover:text-primary transition-colors">Tours</Link>
-                  <ChevronRight className="h-3 w-3" />
-                  <span className="text-foreground font-medium">{tour.name}</span>
-                </nav>
-                
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="inline-flex px-3.5 py-1 bg-primary/10 border border-primary/20 rounded-full text-[10px] uppercase tracking-widest font-semibold text-primary-deep">
-                    {tour.category}
-                  </span>
-                  <div className="h-px w-8 bg-primary/20" />
-                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-1 font-medium">
-                    <MapPin className="h-3 w-3 text-primary" /> Marrakech Pick-up
-                  </span>
+      {/* ======================================================== */}
+      {/* 1. ATMOSPHERIC HERO BANNER (No white bottom shadow)      */}
+      {/* ======================================================== */}
+      <section className="relative min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] pt-28 pb-10 sm:pb-12 w-full overflow-hidden bg-ink text-white flex flex-col justify-end">
+        <img
+          src={(getTourGalleryPhotos(rawTour)[1]?.url || getTourGalleryPhotos(rawTour)[0]?.url || rawTour.image).replace("h=1200", "h=-1").replace("w=1200", "w=1600")}
+          alt={tour.name}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/75" />
+
+        <div className="relative z-10 mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8 space-y-5">
+          {/* Breadcrumb Navigation */}
+          <nav className="flex items-center gap-2 text-xs text-white/75 flex-wrap">
+            <Link to="/" className="hover:text-primary transition-colors">{t.common.home}</Link>
+            <span className="text-white/40">/</span>
+            <Link to="/tours" className="hover:text-primary transition-colors">{t.nav.tours}</Link>
+            <span className="text-white/40">/</span>
+            <span className="text-white/85 font-medium">{tour.category}</span>
+            <span className="text-white/40">/</span>
+            <span className="text-white font-semibold truncate max-w-xs">{tour.name}</span>
+          </nav>
+
+          {/* Tour Title, Meta & Action Pills */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
+            <div className="space-y-3 max-w-4xl">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/25 backdrop-blur-md text-amber-200 border border-primary/40 text-xs font-bold uppercase tracking-wider">
+                  <Sun className="w-3.5 h-3.5 text-primary" />
+                  <span>{detailUi.bestSeller}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
+                  <MapPin className="w-3 h-3 text-primary" />
+                  <span>{detailUi.regionTag}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
+                  <Clock className="w-3 h-3 text-primary" />
+                  <span>{tour.duration}</span>
+                </span>
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-emerald-100 text-xs font-semibold">
+                  <TripAdvisorOwlIcon className="w-3.5 h-3.5 text-emerald-300" />
+                  <span>{detailUi.reviewsText}</span>
                 </div>
-                
-                <h1 className="font-display text-4xl lg:text-6xl font-light text-ink mb-6 leading-[1.08] tracking-tight">
-                  {tour.name}
-                </h1>
-                
-                <p className="text-lg text-muted-foreground font-light leading-relaxed">
-                  {tour.oneLiner || tour.blurb}
-                </p>
               </div>
 
-              {/* Specs */}
-              <div className="grid grid-cols-2 gap-6 py-6 border-y border-border/50">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground">
-                    <Clock className="h-3.5 w-3.5 text-primary" /> Duration
-                  </div>
-                  <p className="font-medium text-ink text-base">{tour.duration}</p>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground">
-                    <Tag className="h-3.5 w-3.5 text-primary" /> Starting From
-                  </div>
-                  <p className="font-semibold text-primary-deep text-lg">{tour.from}</p>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground">
-                    <Users className="h-3.5 w-3.5 text-primary" /> Tour Type
-                  </div>
-                  <p className="font-medium text-ink text-base">Private & Customized</p>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground">
-                    <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Guarantee
-                  </div>
-                  <p className="font-medium text-ink text-base">Licensed Operator</p>
-                </div>
-              </div>
-              
-              {/* CTAs */}
-              <div className="space-y-4 pt-2">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-between rounded-full bg-emerald-600 px-8 py-4.5 text-sm font-semibold text-white shadow-warm hover:bg-emerald-700 hover:shadow-glow hover:-translate-y-0.5 transition-all group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <MessageCircle className="h-5 w-5 fill-white/20" /> Book via WhatsApp
-                  </span>
-                  <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white/30 transition-colors">
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                </a>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.12] drop-shadow-sm">
+                {tour.name}
+              </h1>
 
-                <Link
-                  to="/contact"
-                  search={{ subject: `Enquiry: ${tour.name}` }}
-                  className="w-full inline-flex items-center justify-between rounded-full bg-ink px-8 py-4 text-sm font-semibold text-white hover:bg-primary-deep transition-all group"
-                >
-                  <span>Send Email Enquiry</span>
-                  <div className="h-8 w-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                </Link>
-
-                <p className="text-center text-[10px] uppercase tracking-widest text-muted-foreground font-medium pt-1">
-                  100% Private • Flexible Cancellation • 24/7 Support
-                </p>
-              </div>
+              <p className="text-base sm:text-lg text-white/85 font-light leading-relaxed">
+                {tour.oneLiner || tour.blurb}
+              </p>
             </div>
 
-            {/* Right Column: Content & Images */}
-            <div className="lg:col-span-7 space-y-20 pb-20">
-              {/* Hero Image */}
-              <div className="relative group rounded-[2.5rem] overflow-hidden shadow-soft aspect-[4/3] md:aspect-[16/10]">
-                 <img 
-                   src={tour.image} 
-                   alt={tour.name} 
-                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[2s] ease-out"
-                 />
-                 <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-60" />
-                 <div className="absolute bottom-8 left-8 right-8 text-white">
-                   <span className="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider mb-2 inline-block">
-                     {tour.duration} Journey
-                   </span>
-                   <p className="font-display text-2xl lg:text-3xl font-light">{tour.name}</p>
-                 </div>
+            {/* Action Buttons: Share, Save, Print */}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 self-start lg:self-end">
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-xs"
+                aria-label="Share tour"
+              >
+                <Share2 className="w-3.5 h-3.5 text-white/85 shrink-0" />
+                <span>{copiedShare ? detailUi.copied : detailUi.share}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => toggleFavorite(rawTour.slug)}
+                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-xs backdrop-blur-md ${
+                  isFavorite
+                    ? "bg-rose-500/30 border-rose-300/60 text-white"
+                    : "bg-white/15 hover:bg-white/25 border-white/25 text-white"
+                }`}
+                aria-label="Save to favorites"
+              >
+                <Heart className={`w-3.5 h-3.5 shrink-0 ${isFavorite ? "fill-rose-400 text-rose-300" : "text-white/85"}`} />
+                <span>{isFavorite ? detailUi.saved : detailUi.save}</span>
+              </button>
+
+              <PrintItineraryButton variant="hero" tourTitle={tour.name} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="min-h-screen bg-[#FDFBF7] dark:bg-background pt-8 sm:pt-10 pb-20">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 space-y-8">
+
+          {/* ======================================================== */}
+          {/* 2. GRAND HERO GALLERY BENTO                              */}
+          {/* ======================================================== */}
+          <TourGallery tour={tour} />
+
+          {/* ======================================================== */}
+          {/* 3. MAIN TWO-COLUMN BODY: CONTENT (8 COLS) + STICKY SIDEBAR */}
+          {/* ======================================================== */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-4">
+
+            {/* ------------------------------------------------------ */}
+            {/* LEFT COLUMN: DETAILED TOUR INFORMATION (8 COLS)         */}
+            {/* ------------------------------------------------------ */}
+            <div className="lg:col-span-8 space-y-12">
+
+              {/* Quick Facts Strip (4 Tiles) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
+                  <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
+                      {t.common.duration}
+                    </span>
+                    <span className="font-semibold text-sm text-foreground">
+                      {tour.duration}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                    <Users className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
+                      {t.common.category}
+                    </span>
+                    <span className="font-semibold text-sm text-foreground">
+                      {t.home.privateLabel}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
+                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+                    <Compass className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
+                      {t.nav.language}
+                    </span>
+                    <span className="font-semibold text-sm text-foreground">
+                      EN, FR, ES, AR
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3 shadow-2xs">
+                  <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
+                      {detailUi.cancellation}
+                    </span>
+                    <span className="font-semibold text-sm text-foreground">
+                      {detailUi.freeCancel}
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              {/* Experience Overview */}
-              <section id="about" className="max-w-3xl space-y-6">
-                <h2 className="text-[10px] uppercase tracking-[0.3em] text-primary font-semibold flex items-center gap-2">
-                  <span className="w-8 h-px bg-primary" /> The Experience
-                </h2>
-                <div className="prose prose-lg text-muted-foreground max-w-none font-light">
-                  <p className="text-2xl leading-relaxed text-ink font-display italic">
-                    "{tour.blurb}"
-                  </p>
-                  <p className="leading-relaxed text-base">
-                    Extra Smile Tours crafts every journey with authentic care. Our professional drivers and local guides ensure you experience Morocco beyond standard tourist stops, connecting with local traditions, panoramic landscapes, and Berber hospitality.
-                  </p>
+              {/* Journey Highlights (Points forts) */}
+              <section className="bg-card rounded-3xl p-6 sm:p-8 border border-border/70 shadow-2xs space-y-6">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary">
+                  <Sparkles className="w-4 h-4" />
+                  <span>{detailUi.highlightsEyebrow}</span>
                 </div>
-              </section>
-
-              {/* Highlights */}
-              <section id="highlights" className="bg-white rounded-3xl p-8 md:p-12 shadow-soft border border-border/40 space-y-8">
-                <h2 className="font-display text-3xl font-light text-ink">Journey Highlights</h2>
-                <div className="grid sm:grid-cols-2 gap-x-10 gap-y-6">
-                  {tour.highlights.map((h: string, i: number) => (
-                    <div key={i} className="flex gap-4 items-start">
-                      <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                        <CheckCircle2 className="h-4 w-4 text-primary" />
+                <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                  {t.tourDetail.highlightsTitle}
+                </h2>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {tour.highlights.map((h: string, idx: number) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                       </div>
-                      <p className="text-foreground/90 font-light leading-relaxed text-sm md:text-base">{h}</p>
+                      <p className="text-sm sm:text-base text-foreground/90 font-light leading-relaxed">
+                        {h}
+                      </p>
                     </div>
                   ))}
                 </div>
               </section>
 
-              {/* Detailed Itinerary */}
-              {tour.itinerary && tour.itinerary.length > 0 && (
-                <section id="itinerary" className="space-y-8">
-                  <h2 className="text-[10px] uppercase tracking-[0.3em] text-primary font-semibold flex items-center gap-2">
-                    <span className="w-8 h-px bg-primary" /> Itinerary Schedule
-                  </h2>
-                  <div className="space-y-0 relative before:absolute before:inset-y-0 before:left-[11px] before:w-px before:bg-border/60">
-                    {tour.itinerary.map((item: any, i: number) => (
-                      <div key={i} className="relative flex gap-8 pb-12 last:pb-0 group">
-                        <div className="relative mt-2 shrink-0">
-                          <div className="h-6 w-6 rounded-full bg-sand border-2 border-white shadow-soft flex items-center justify-center z-10 relative group-hover:scale-125 transition-transform">
-                            <div className="h-2 w-2 rounded-full bg-primary" />
-                          </div>
-                        </div>
-                        <div className="bg-white rounded-2xl p-6 shadow-soft border border-border/30 w-full">
-                          {item.time && (
-                            <span className="text-[10px] uppercase tracking-widest text-primary font-bold mb-1 block">
-                              {item.time}
-                            </span>
-                          )}
-                          <h3 className="text-xl font-display text-ink mb-2">{item.activity}</h3>
-                          <p className="text-muted-foreground font-light leading-relaxed text-sm">{item.description}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* Inclusions & Exclusions */}
-              <section id="inclusions" className="grid sm:grid-cols-2 gap-10 border-t border-border/50 pt-14">
-                <div className="bg-emerald-50/40 rounded-3xl p-8 border border-emerald-100">
-                  <h3 className="font-display text-xl font-medium text-emerald-950 mb-6 flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-700" />
-                    </div>
-                    What's Included
-                  </h3>
-                  <ul className="space-y-3.5">
-                    {(tour.inclusions || ["Private transportation", "Professional driver", "Bottled water"]).map((item: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-emerald-900/80 font-light">
-                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+              {/* About This Tour / Overview (À propos) */}
+              <section className="space-y-4">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary">
+                  <Info className="w-4 h-4" />
+                  <span>{detailUi.overviewEyebrow}</span>
                 </div>
-
-                <div className="bg-rose-50/40 rounded-3xl p-8 border border-rose-100">
-                  <h3 className="font-display text-xl font-medium text-rose-950 mb-6 flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-rose-100 flex items-center justify-center">
-                      <XCircle className="h-4 w-4 text-rose-700" />
-                    </div>
-                    What's Excluded
-                  </h3>
-                  <ul className="space-y-3.5">
-                    {(tour.exclusions || ["Personal expenses", "Tips", "Monuments entrance fees"]).map((item: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-rose-900/80 font-light">
-                        <div className="h-1.5 w-1.5 rounded-full bg-rose-500 mt-2 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                  {detailUi.aboutHeading}
+                </h2>
+                <div className="prose prose-neutral dark:prose-invert max-w-none text-muted-foreground font-light leading-relaxed text-base space-y-4">
+                  <p className="text-lg text-foreground font-normal leading-relaxed">
+                    {tour.blurb}
+                  </p>
+                  <p>
+                    {detailUi.aboutExtra}
+                  </p>
+                  <p>
+                    {{
+                      EN: `Designed as a private ${tour.duration} ${tour.category.toLowerCase()} experience, this itinerary suits couples, families with children, and small private groups seeking direct local rates without intermediary agency markups. Departure timing, scenic rest stops, and dietary accommodations are adjusted to your party's comfort, backed by free cancellation up to 24 hours before travel.`,
+                      FR: `Conçue en formule privée (${tour.duration} · ${tour.category}), cette expérience convient parfaitement aux couples, familles avec enfants et petits groupes recherchant des tarifs directs locaux sans frais d'intermédiaire. L'heure de départ, les arrêts photo et les repas sont adaptés à votre confort avec annulation gratuite jusqu'à 24h.`,
+                      ES: `Diseñado en formato privado (${tour.duration} · ${tour.category}), este viaje es ideal para parejas, familias con niños y grupos reducidos que buscan precios locales directos sin intermediarios. Horarios de salida, paradas panorámicas y menús se adaptan a tu preferencia con cancelación gratuita hasta 24 horas antes.`,
+                      AR: `صُممت هذه الرحلة الخاصة (${tour.duration} · ${tour.category}) لتناسب الأزواج والعائلات والمجموعات الصغيرة الباحثة عن أسعار محلية مباشرة دون وسطاء. نضبط وقت الانطلاق ومحطات التوقف والوجبات حسب راحتكم مع إلغاء مجاني حتى 24 ساعة قبل الموعد.`,
+                    }[language]}
+                  </p>
                 </div>
               </section>
-              
-              {/* FAQs */}
-              {tour.faqs && tour.faqs.length > 0 && (
-                <section id="faq" className="pt-10 border-t border-border/50 space-y-6">
-                  <h2 className="text-[10px] uppercase tracking-[0.3em] text-primary font-semibold flex items-center gap-2">
-                    <span className="w-8 h-px bg-primary" /> Frequently Asked Questions
-                  </h2>
-                  <div className="space-y-3">
-                    {tour.faqs.map((faq: any, i: number) => (
-                      <div key={i} className="bg-white rounded-2xl border border-border/40 overflow-hidden">
-                        <button 
-                          onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                          className="w-full flex items-center justify-between p-6 text-left hover:text-primary transition-colors group"
-                        >
-                          <span className="font-medium text-ink text-base group-hover:text-primary transition-colors">{faq.question}</span>
-                          <ChevronDown className={`h-5 w-5 text-muted-foreground transition-transform duration-300 ${openFaq === i ? 'rotate-180 text-primary' : ''}`} />
-                        </button>
-                        <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-96 opacity-100 px-6 pb-6' : 'max-h-0 opacity-0'}`}>
-                          <p className="text-muted-foreground font-light leading-relaxed text-sm pt-2 border-t border-border/30">
-                            {faq.answer}
-                          </p>
-                        </div>
+
+              {/* Itinerary Timeline (Itinéraire détaillé) */}
+              {tour.itinerary && tour.itinerary.length > 0 && (
+                <section className="space-y-6 pt-6 border-t border-border/60">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary mb-1">
+                        <Compass className="w-4 h-4" />
+                        <span>{detailUi.dailyProgram}</span>
                       </div>
-                    ))}
+                      <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                        {t.tourDetail.itineraryTitle}
+                      </h2>
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-muted text-xs font-semibold text-muted-foreground">
+                      {tour.itinerary.length} {tour.itinerary.length > 1 ? detailUi.daysLabel : detailUi.stageLabel}
+                    </span>
+                  </div>
+
+                  {/* Clean Connected Timeline (Inspired by Vibrant Vistas) */}
+                  <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:top-4 before:bottom-4 before:left-3 sm:before:left-4 before:w-0.5 before:bg-primary/25">
+                    {tour.itinerary.map((item: any, idx: number) => {
+                      const dayStops = extractStops(item.activity, item.description);
+                      const dayLabel = tour.itinerary && tour.itinerary.length > 1 ? `D${idx + 1}` : `${idx + 1}`;
+
+                      return (
+                        <div key={idx} className="relative group">
+                          {/* Day Circle Marker */}
+                          <div className="absolute -left-6 sm:-left-8 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-primary text-white font-bold text-[10px] sm:text-xs flex items-center justify-center shadow-md ring-4 ring-[#FDFBF7] dark:ring-background">
+                            {dayLabel}
+                          </div>
+
+                          {/* Day Content Card */}
+                          <div className="bg-card rounded-2xl p-5 sm:p-6 border border-border/70 shadow-2xs space-y-3">
+                            {item.time && (
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-primary block">
+                                {item.time}
+                              </span>
+                            )}
+                            <h3 className="font-display text-lg sm:text-xl font-semibold text-foreground">
+                              {item.activity}
+                            </h3>
+                            <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                              {item.description}
+                            </p>
+
+                            {/* Route Stops Pills */}
+                            {dayStops.length > 0 && (
+                              <div className="pt-2 flex items-center gap-1.5 flex-wrap">
+                                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mr-1">
+                                  {detailUi.stopsLabel}
+                                </span>
+                                {dayStops.map((stop, sIdx) => (
+                                  <span
+                                    key={sIdx}
+                                    className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary-deep text-xs font-medium"
+                                  >
+                                    {stop}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </section>
               )}
 
-              {/* Related Tours */}
-              {relatedTours.length > 0 && (
-                <section className="pt-14 border-t border-border/50 space-y-8">
-                  <h2 className="font-display text-3xl font-light text-ink">Similar Journeys</h2>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {relatedTours.map((rt) => (
-                      <Link
-                        key={rt.slug}
-                        to="/tours/$slug"
-                        params={{ slug: rt.slug }}
-                        className="group bg-white rounded-2xl overflow-hidden border border-border/30 shadow-soft hover:shadow-warm transition-all flex flex-col justify-between"
+              {/* What's Included & Excluded (Ce qui est inclus) */}
+              <section className="space-y-6 pt-6 border-t border-border/60">
+                <div>
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary mb-1">
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>{detailUi.inclusionsEyebrow}</span>
+                  </div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                    {detailUi.inclusionsHeading}
+                  </h2>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {/* Inclusions */}
+                  <div className="bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/20 rounded-3xl p-6 sm:p-7 space-y-4">
+                    <div className="flex items-center gap-2.5 text-emerald-800 dark:text-emerald-300 font-bold text-base">
+                      <div className="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                        <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[2.5]" />
+                      </div>
+                      <span>{t.tourDetail.inclusionsTitle}</span>
+                    </div>
+                    <ul className="space-y-3">
+                      {(tour.inclusions || [
+                        "Private air-conditioned vehicle",
+                        "Professional English & French speaking driver",
+                        "Hotel & Riad pickup and drop-off",
+                        "Bottled mineral water during transport",
+                        "All road tolls, fuel, and parking fees",
+                      ]).map((inc: string, i: number) => (
+                        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/90 font-light">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Exclusions */}
+                  <div className="bg-rose-500/5 dark:bg-rose-950/20 border border-rose-500/20 rounded-3xl p-6 sm:p-7 space-y-4">
+                    <div className="flex items-center gap-2.5 text-rose-800 dark:text-rose-300 font-bold text-base">
+                      <div className="w-7 h-7 rounded-full bg-rose-500/20 flex items-center justify-center">
+                        <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 stroke-[2.5]" />
+                      </div>
+                      <span>{t.tourDetail.exclusionsTitle}</span>
+                    </div>
+                    <ul className="space-y-3">
+                      {(tour.exclusions || [
+                        "Lunches and personal beverages",
+                        "Monument & museum entrance tickets",
+                        "Personal expenses and tips for guides",
+                      ]).map((exc: string, i: number) => (
+                        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground font-light">
+                          <XCircle className="w-4 h-4 text-rose-500/80 shrink-0 mt-0.5" />
+                          <span>{exc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              {/* Pickup & Meeting Point (Prise en charge & point de rencontre) */}
+              <section className="space-y-6 pt-6 border-t border-border/60">
+                <div>
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary mb-1">
+                    <Car className="w-4 h-4" />
+                    <span>{detailUi.logisticsEyebrow}</span>
+                  </div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                    {detailUi.pickupHeading}
+                  </h2>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border/70 space-y-2.5 shadow-2xs">
+                    <div className="flex items-center gap-2 font-bold text-sm sm:text-base text-foreground">
+                      <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                        <Car className="w-4 h-4" />
+                      </div>
+                      <span>{detailUi.hotelPickupTitle}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-muted-foreground font-light leading-relaxed">
+                      {detailUi.hotelPickupBody}
+                    </p>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border/70 space-y-2.5 shadow-2xs">
+                    <div className="flex items-center gap-2 font-bold text-sm sm:text-base text-foreground">
+                      <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <span>{detailUi.meetingTitle}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-muted-foreground font-light leading-relaxed">
+                      {detailUi.meetingBody}
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Good to Know / Practical Advice (Bon à savoir) */}
+              <section className="space-y-6 pt-6 border-t border-border/60">
+                <div>
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary mb-1">
+                    <Info className="w-4 h-4" />
+                    <span>{detailUi.adviceEyebrow}</span>
+                  </div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                    {detailUi.adviceHeading}
+                  </h2>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                  <div className="p-5 rounded-2xl bg-card border border-border/70 space-y-2.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <Shirt className="w-4 h-4" />
+                      </div>
+                      <span>{detailUi.tip1Title}</span>
+                    </div>
+                    <p className="text-muted-foreground font-light leading-relaxed">
+                      {detailUi.tip1Body}
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-card border border-border/70 space-y-2.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <Banknote className="w-4 h-4" />
+                      </div>
+                      <span>{detailUi.tip2Title}</span>
+                    </div>
+                    <p className="text-muted-foreground font-light leading-relaxed">
+                      {detailUi.tip2Body}
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-card border border-border/70 space-y-2.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <Smartphone className="w-4 h-4" />
+                      </div>
+                      <span>{detailUi.tip3Title}</span>
+                    </div>
+                    <p className="text-muted-foreground font-light leading-relaxed">
+                      {detailUi.tip3Body}
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-card border border-border/70 space-y-2.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <span>{detailUi.tip4Title}</span>
+                    </div>
+                    <p className="text-muted-foreground font-light leading-relaxed">
+                      {detailUi.tip4Body}
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Frequently Asked Questions (FAQ) */}
+              {tour.faqs && tour.faqs.length > 0 && (
+                <section className="space-y-6 pt-6 border-t border-border/60">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary mb-1">
+                      <HelpCircle className="w-4 h-4" />
+                      <span>{detailUi.faqEyebrow}</span>
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                      {detailUi.faqHeading}
+                    </h2>
+                  </div>
+
+                  <div className="space-y-3">
+                    {tour.faqs.map((faq: any, idx: number) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl bg-card border border-border/70 overflow-hidden shadow-2xs"
                       >
-                        <div className="aspect-[4/3] overflow-hidden relative">
-                          <img src={rt.image} alt={rt.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          <div className="absolute top-3 right-3 px-2.5 py-1 bg-ink/70 backdrop-blur-md text-white text-[10px] rounded-full font-medium">
-                            {rt.from}
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                          className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:text-primary transition-colors cursor-pointer group"
+                        >
+                          <span className="font-semibold text-foreground text-sm sm:text-base group-hover:text-primary transition-colors pr-4">
+                            {faq.question}
+                          </span>
+                          <ChevronDown
+                            className={`w-5 h-5 text-muted-foreground transition-transform duration-300 shrink-0 ${
+                              openFaq === idx ? "rotate-180 text-primary" : ""
+                            }`}
+                          />
+                        </button>
+                        {openFaq === idx && (
+                          <div className="px-5 sm:px-6 pb-6 pt-1 text-sm text-muted-foreground font-light leading-relaxed border-t border-border/40 animate-fade-in">
+                            {faq.answer}
                           </div>
-                        </div>
-                        <div className="p-5 space-y-2">
-                          <div className="text-[10px] uppercase tracking-wider text-primary font-semibold">{rt.duration}</div>
-                          <h4 className="font-display text-lg font-medium text-ink group-hover:text-primary transition-colors line-clamp-2">{rt.name}</h4>
-                        </div>
-                      </Link>
+                        )}
+                      </div>
                     ))}
                   </div>
                 </section>
               )}
 
             </div>
+
+            {/* ------------------------------------------------------ */}
+            {/* RIGHT COLUMN: STICKY BOOKING CARD & CALCULATOR (4 COLS) */}
+            {/* ------------------------------------------------------ */}
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+
+              {/* Primary Sticky Booking Box */}
+              <div className="bg-white dark:bg-card rounded-[2rem] border border-border/80 p-6 sm:p-7 shadow-soft space-y-5">
+                {/* Header Price & Availability */}
+                <div className="flex items-start justify-between gap-3 pb-4 border-b border-border/60">
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block">
+                      {t.common.from}
+                    </span>
+                    <div className="flex items-baseline gap-1.5 mt-0.5">
+                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink dark:text-foreground">
+                        {formatPrice(baseEurPrice)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">/ {t.common.perPerson}</span>
+                    </div>
+                  </div>
+
+                  <div className="text-right shrink-0">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      {t.tourDetail.dailyDepartures}
+                    </span>
+                    <p className="text-[11px] text-muted-foreground mt-1">{t.common.privateTransport}</p>
+                  </div>
+                </div>
+
+                {/* Quick Trip Highlights */}
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#FAF8F5] dark:bg-muted/40 border border-border/50">
+                    <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <div className="min-w-0">
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">
+                        {bookingPanelCopy.durationLabel}
+                      </span>
+                      <span className="font-semibold text-foreground truncate block">{tour.duration}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#FAF8F5] dark:bg-muted/40 border border-border/50">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <div className="min-w-0">
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">
+                        {detailUi.cancellation}
+                      </span>
+                      <span className="font-semibold text-foreground truncate block">{detailUi.freeCancel}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Preferred Date & Travelers */}
+                <div className="space-y-3">
+                  <div>
+                    <label
+                      htmlFor="tour-booking-date"
+                      className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 mb-1.5"
+                    >
+                      <Calendar className="w-3.5 h-3.5 text-primary" />
+                      <span>{bookingPanelCopy.preferredDate}</span>
+                    </label>
+                    <input
+                      id="tour-booking-date"
+                      type="date"
+                      value={preferredDate}
+                      onChange={(e) => setPreferredDate(e.target.value)}
+                      className="w-full rounded-2xl border border-border/70 bg-[#FAF8F5] dark:bg-muted/40 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="rounded-2xl border border-border/70 bg-[#FAF8F5] dark:bg-muted/40 p-2.5 flex flex-col gap-2">
+                      <span className="text-[11px] font-semibold text-foreground leading-tight whitespace-nowrap">
+                        {bookingPanelCopy.adultsLabel}
+                      </span>
+                      <div className="flex items-center justify-between gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setAdults((prev) => Math.max(1, prev - 1))}
+                          aria-label="Decrease adults"
+                          className="w-7 h-7 rounded-lg bg-white dark:bg-card border border-border/70 hover:bg-muted flex items-center justify-center cursor-pointer"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-bold tabular-nums">{adults}</span>
+                        <button
+                          type="button"
+                          onClick={() => setAdults((prev) => Math.min(20, prev + 1))}
+                          aria-label="Increase adults"
+                          className="w-7 h-7 rounded-lg bg-white dark:bg-card border border-border/70 hover:bg-muted flex items-center justify-center cursor-pointer"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl border border-border/70 bg-[#FAF8F5] dark:bg-muted/40 p-2.5 flex flex-col gap-2">
+                      <span className="text-[11px] font-semibold text-foreground leading-tight whitespace-nowrap">
+                        {bookingPanelCopy.childrenLabel}
+                      </span>
+                      <div className="flex items-center justify-between gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setChildrenCount((prev) => Math.max(0, prev - 1))}
+                          aria-label="Decrease children"
+                          className="w-7 h-7 rounded-lg bg-white dark:bg-card border border-border/70 hover:bg-muted flex items-center justify-center cursor-pointer"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-bold tabular-nums">{childrenCount}</span>
+                        <button
+                          type="button"
+                          onClick={() => setChildrenCount((prev) => Math.min(10, prev + 1))}
+                          aria-label="Increase children"
+                          className="w-7 h-7 rounded-lg bg-white dark:bg-card border border-border/70 hover:bg-muted flex items-center justify-center cursor-pointer"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Total Summary Bar */}
+                <div className="rounded-2xl bg-[#F6F1E3] dark:bg-amber-950/30 border border-[#ECE2CA] dark:border-amber-800/40 px-4 py-3 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-ink dark:text-foreground">
+                      {bookingPanelCopy.estimatedTotal} ({totalGuests} {bookingPanelCopy.guestsLabel})
+                    </div>
+                    <div className="text-[10px] text-amber-900/75 dark:text-amber-200/80 mt-0.5">
+                      {bookingPanelCopy.noPaymentNow}
+                    </div>
+                  </div>
+                  <div className="font-display text-2xl font-bold text-ink dark:text-foreground shrink-0">
+                    {formatPrice(estimatedTotalEur)}
+                  </div>
+                </div>
+
+                {/* Direct Action Buttons */}
+                <div className="space-y-2.5 pt-1">
+                  <Link
+                    to="/contact"
+                    search={{ tour: rawTour.slug }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white px-6 py-4 text-sm font-semibold shadow-sm transition-all group"
+                  >
+                    <span>{t.tourDetail.sendEnquiry}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
+                  </Link>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#00AA6C] hover:bg-[#008c58] text-white px-6 py-3.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-white/20 shrink-0" />
+                    <span>{t.tourDetail.bookWhatsapp}</span>
+                  </a>
+                </div>
+
+                {/* Trust Points */}
+                <div className="pt-4 border-t border-border/60 space-y-2 text-xs text-muted-foreground font-light">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{t.tourDetail.trust1}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{t.tourDetail.trust2}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{t.tourDetail.trust3}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Direct Concierge Support Card */}
+              <div className="p-5 rounded-2xl bg-amber-500/5 dark:bg-amber-950/20 border border-amber-500/20 flex items-center gap-3.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0">
+                  <PhoneCall className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-xs text-foreground">
+                    {t.tourDetail.questionsTitle}
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground">
+                    {t.tourDetail.questionsSubtitle}
+                  </p>
+                  <a
+                    href={CONTACT_WA_BASE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-primary-deep hover:underline inline-flex items-center gap-1 mt-1"
+                  >
+                    {CONTACT_PHONE_DISPLAY}
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
           </div>
+
+          {/* ======================================================== */}
+          {/* 4. CUSTOM TRIP BANNER (WITH SMILY)                       */}
+          {/* ======================================================== */}
+          <div className="pt-10">
+            <div className="bg-card rounded-3xl border border-border/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xs">
+              <div className="space-y-2 text-center md:text-left">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary-deep text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{t.tourDetail.customBannerBadge}</span>
+                </div>
+                <h3 className="font-display text-2xl font-medium text-ink dark:text-foreground">
+                  {t.tourDetail.customBannerTitle}
+                </h3>
+                <p className="text-sm text-muted-foreground font-light max-w-xl leading-relaxed">
+                  {t.tourDetail.customBannerDesc}
+                </p>
+              </div>
+              <Link
+                to="/build-your-trip"
+                className="inline-flex items-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white px-7 py-3.5 text-xs font-semibold whitespace-nowrap shadow-warm hover:-translate-y-0.5 transition-all shrink-0"
+              >
+                <Sparkles className="w-4 h-4 text-primary" />
+                <span>{t.tourDetail.customBannerBtn}</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* ======================================================== */}
+          {/* 5. SIMILAR EXPERIENCES (Expériences similaires)           */}
+          {/* ======================================================== */}
+          {relatedTours.length > 0 && (
+            <section className="pt-10 border-t border-border/60 space-y-6">
+              <div className="flex items-end justify-between">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary block mb-1">
+                    {t.tourDetail.similarEyebrow}
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink dark:text-foreground">
+                    {t.tourDetail.similarTitle}
+                  </h2>
+                </div>
+                <Link
+                  to="/tours"
+                  className="text-xs font-semibold text-primary hover:text-primary-deep inline-flex items-center gap-1 transition"
+                >
+                  <span>{t.tourDetail.viewAllTours}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {relatedTours.map((rt) => (
+                  <Link
+                    key={rt.slug}
+                    to="/tours/$slug"
+                    params={{ slug: rt.slug }}
+                    className="group bg-card rounded-3xl overflow-hidden border border-border/70 shadow-2xs hover:shadow-soft transition-all flex flex-col justify-between"
+                  >
+                    <div className="aspect-[16/10] overflow-hidden relative">
+                      <img
+                        src={rt.image}
+                        alt={rt.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute top-3 right-3 px-3 py-1 bg-black/60 backdrop-blur-md text-white text-xs rounded-full font-semibold">
+                        {rt.from}
+                      </div>
+                      <div className="absolute bottom-3 left-3 px-2.5 py-0.5 bg-white/20 backdrop-blur-md text-white text-[10px] uppercase font-bold tracking-wider rounded-md">
+                        {rt.category}
+                      </div>
+                    </div>
+
+                    <div className="p-5 space-y-2">
+                      <div className="text-[10px] uppercase font-bold tracking-wider text-primary flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        <span>{rt.duration}</span>
+                      </div>
+                      <h3 className="font-display text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                        {rt.name}
+                      </h3>
+                      <p className="text-xs text-muted-foreground font-light line-clamp-2">
+                        {rt.blurb}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
         </div>
       </div>
     </PageShell>

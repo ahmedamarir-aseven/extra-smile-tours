@@ -1,5 +1,13 @@
-import { createRouter, useRouter } from "@tanstack/react-router";
+import { createRouter, useRouter, type RouterHistory } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import {
+  getActiveUrlLocale,
+  getLanguageFromPathname,
+  localizePathname,
+  setActiveUrlLocale,
+  stripLocalePrefix,
+} from "./services/localeUrl";
+import type { LanguageCode } from "./services/translations";
 
 function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
@@ -54,13 +62,51 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
   );
 }
 
-export const getRouter = () => {
+export interface CreateAppRouterOptions {
+  history?: RouterHistory;
+  ssrLocale?: LanguageCode;
+}
+
+export const getRouter = (options?: CreateAppRouterOptions) => {
+  const resolveLocale = () => {
+    if (options?.ssrLocale) return options.ssrLocale;
+    if (typeof window !== "undefined") {
+      // Keep active locale synchronized with external URL path when available
+      const pathLang = getLanguageFromPathname(window.location.pathname);
+      const active = getActiveUrlLocale();
+      // During explicit language navigation, activeUrlLocale may already hold target before pushState
+      return active || pathLang;
+    }
+    return getActiveUrlLocale();
+  };
+
   const router = createRouter({
     routeTree,
+    history: options?.history,
     context: {},
-    scrollRestoration: true,
+    scrollRestoration: false,
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: DefaultErrorComponent,
+    rewrite: {
+      input: ({ url }) => {
+        if (!options?.ssrLocale) {
+          setActiveUrlLocale(getLanguageFromPathname(url.pathname));
+        }
+        const stripped = stripLocalePrefix(url.pathname);
+        if (stripped === url.pathname) return url;
+        const next = new URL(url.href);
+        next.pathname = stripped;
+        return next;
+      },
+      output: ({ url }) => {
+        const lang = resolveLocale();
+        const localized = localizePathname(url.pathname, lang);
+        if (localized === url.pathname) return url;
+        const next = new URL(url.href);
+        next.pathname = localized;
+        return next;
+      },
+    },
   });
 
   return router;

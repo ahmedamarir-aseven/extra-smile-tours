@@ -1,0 +1,3 @@
+# Redirect removed Italian locale routes to default English equivalents
+/it / 301
+/it/* /:splat 301

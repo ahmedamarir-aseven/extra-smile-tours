@@ -11,12 +11,21 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToursRouteImport } from './routes/tours'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as MerzougaLuxuryCampRouteImport } from './routes/merzouga-luxury-camp'
+import { Route as MarrakechDesertToursRouteImport } from './routes/marrakech-desert-tours'
+import { Route as MarrakechAirportTransfersRouteImport } from './routes/marrakech-airport-transfers'
+import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as BuildYourTripRouteImport } from './routes/build-your-trip'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AtlasMountainsDayTripsRouteImport } from './routes/atlas-mountains-day-trips'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ToursSlugRouteImport } from './routes/tours_.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 
 const ToursRoute = ToursRouteImport.update({
   id: '/tours',
@@ -26,6 +35,37 @@ const ToursRoute = ToursRouteImport.update({
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerzougaLuxuryCampRoute = MerzougaLuxuryCampRouteImport.update({
+  id: '/merzouga-luxury-camp',
+  path: '/merzouga-luxury-camp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarrakechDesertToursRoute = MarrakechDesertToursRouteImport.update({
+  id: '/marrakech-desert-tours',
+  path: '/marrakech-desert-tours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarrakechAirportTransfersRoute =
+  MarrakechAirportTransfersRouteImport.update({
+    id: '/marrakech-airport-transfers',
+    path: '/marrakech-airport-transfers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsRoute = DestinationsRouteImport.update({
@@ -38,9 +78,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuildYourTripRoute = BuildYourTripRouteImport.update({
+  id: '/build-your-trip',
+  path: '/build-your-trip',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtlasMountainsDayTripsRoute = AtlasMountainsDayTripsRouteImport.update({
+  id: '/atlas-mountains-day-trips',
+  path: '/atlas-mountains-day-trips',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -58,36 +108,68 @@ const ToursSlugRoute = ToursSlugRouteImport.update({
   path: '/tours/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/atlas-mountains-day-trips': typeof AtlasMountainsDayTripsRoute
   '/blog': typeof BlogRoute
+  '/build-your-trip': typeof BuildYourTripRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
+  '/favorites': typeof FavoritesRoute
+  '/marrakech-airport-transfers': typeof MarrakechAirportTransfersRoute
+  '/marrakech-desert-tours': typeof MarrakechDesertToursRoute
+  '/merzouga-luxury-camp': typeof MerzougaLuxuryCampRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
   '/tours': typeof ToursRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/atlas-mountains-day-trips': typeof AtlasMountainsDayTripsRoute
   '/blog': typeof BlogRoute
+  '/build-your-trip': typeof BuildYourTripRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
+  '/favorites': typeof FavoritesRoute
+  '/marrakech-airport-transfers': typeof MarrakechAirportTransfersRoute
+  '/marrakech-desert-tours': typeof MarrakechDesertToursRoute
+  '/merzouga-luxury-camp': typeof MerzougaLuxuryCampRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
   '/tours': typeof ToursRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/atlas-mountains-day-trips': typeof AtlasMountainsDayTripsRoute
   '/blog': typeof BlogRoute
+  '/build-your-trip': typeof BuildYourTripRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
+  '/favorites': typeof FavoritesRoute
+  '/marrakech-airport-transfers': typeof MarrakechAirportTransfersRoute
+  '/marrakech-desert-tours': typeof MarrakechDesertToursRoute
+  '/merzouga-luxury-camp': typeof MerzougaLuxuryCampRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
   '/tours': typeof ToursRoute
+  '/blog_/$slug': typeof BlogSlugRoute
   '/tours_/$slug': typeof ToursSlugRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +177,78 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/atlas-mountains-day-trips'
     | '/blog'
+    | '/build-your-trip'
     | '/contact'
     | '/destinations'
+    | '/favorites'
+    | '/marrakech-airport-transfers'
+    | '/marrakech-desert-tours'
+    | '/merzouga-luxury-camp'
+    | '/privacy-policy'
+    | '/terms'
     | '/testimonials'
     | '/tours'
+    | '/blog/$slug'
     | '/tours/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/atlas-mountains-day-trips'
     | '/blog'
+    | '/build-your-trip'
     | '/contact'
     | '/destinations'
+    | '/favorites'
+    | '/marrakech-airport-transfers'
+    | '/marrakech-desert-tours'
+    | '/merzouga-luxury-camp'
+    | '/privacy-policy'
+    | '/terms'
     | '/testimonials'
     | '/tours'
+    | '/blog/$slug'
     | '/tours/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/atlas-mountains-day-trips'
     | '/blog'
+    | '/build-your-trip'
     | '/contact'
     | '/destinations'
+    | '/favorites'
+    | '/marrakech-airport-transfers'
+    | '/marrakech-desert-tours'
+    | '/merzouga-luxury-camp'
+    | '/privacy-policy'
+    | '/terms'
     | '/testimonials'
     | '/tours'
+    | '/blog_/$slug'
     | '/tours_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AtlasMountainsDayTripsRoute: typeof AtlasMountainsDayTripsRoute
   BlogRoute: typeof BlogRoute
+  BuildYourTripRoute: typeof BuildYourTripRoute
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRoute
+  FavoritesRoute: typeof FavoritesRoute
+  MarrakechAirportTransfersRoute: typeof MarrakechAirportTransfersRoute
+  MarrakechDesertToursRoute: typeof MarrakechDesertToursRoute
+  MerzougaLuxuryCampRoute: typeof MerzougaLuxuryCampRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  TermsRoute: typeof TermsRoute
   TestimonialsRoute: typeof TestimonialsRoute
   ToursRoute: typeof ToursRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   ToursSlugRoute: typeof ToursSlugRoute
 }
 
@@ -150,6 +268,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merzouga-luxury-camp': {
+      id: '/merzouga-luxury-camp'
+      path: '/merzouga-luxury-camp'
+      fullPath: '/merzouga-luxury-camp'
+      preLoaderRoute: typeof MerzougaLuxuryCampRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marrakech-desert-tours': {
+      id: '/marrakech-desert-tours'
+      path: '/marrakech-desert-tours'
+      fullPath: '/marrakech-desert-tours'
+      preLoaderRoute: typeof MarrakechDesertToursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marrakech-airport-transfers': {
+      id: '/marrakech-airport-transfers'
+      path: '/marrakech-airport-transfers'
+      fullPath: '/marrakech-airport-transfers'
+      preLoaderRoute: typeof MarrakechAirportTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations': {
       id: '/destinations'
       path: '/destinations'
@@ -164,11 +324,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/build-your-trip': {
+      id: '/build-your-trip'
+      path: '/build-your-trip'
+      fullPath: '/build-your-trip'
+      preLoaderRoute: typeof BuildYourTripRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atlas-mountains-day-trips': {
+      id: '/atlas-mountains-day-trips'
+      path: '/atlas-mountains-day-trips'
+      fullPath: '/atlas-mountains-day-trips'
+      preLoaderRoute: typeof AtlasMountainsDayTripsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -192,17 +366,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToursSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AtlasMountainsDayTripsRoute: AtlasMountainsDayTripsRoute,
   BlogRoute: BlogRoute,
+  BuildYourTripRoute: BuildYourTripRoute,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRoute,
+  FavoritesRoute: FavoritesRoute,
+  MarrakechAirportTransfersRoute: MarrakechAirportTransfersRoute,
+  MarrakechDesertToursRoute: MarrakechDesertToursRoute,
+  MerzougaLuxuryCampRoute: MerzougaLuxuryCampRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  TermsRoute: TermsRoute,
   TestimonialsRoute: TestimonialsRoute,
   ToursRoute: ToursRoute,
+  BlogSlugRoute: BlogSlugRoute,
   ToursSlugRoute: ToursSlugRoute,
 }
 export const routeTree = rootRouteImport

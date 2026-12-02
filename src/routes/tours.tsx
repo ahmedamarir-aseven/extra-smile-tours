@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useRef, useEffect } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   Clock,
-  Tag,
   Compass,
   Search,
   LayoutGrid,
@@ -17,11 +17,16 @@ import {
   MapPin,
   Users,
   Sparkles,
+  ShieldCheck,
   Plus,
   Minus,
+  Heart,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { tours } from "@/data/tours";
+import { useFavorites } from "@/services/favorites";
+import { useTranslation } from "@/services/i18n";
+import { localizeTour, localizeCategory } from "@/services/tourLocalization";
 
 const durationFilters = [
   { label: "All", min: 0, max: Infinity },
@@ -33,8 +38,6 @@ const durationFilters = [
 
 const sortOptions = [
   { label: "Featured", value: "featured" },
-  { label: "Price: Low to High", value: "price-asc" },
-  { label: "Price: High to Low", value: "price-desc" },
   { label: "Duration: Shortest", value: "duration-asc" },
   { label: "Duration: Longest", value: "duration-desc" },
 ];
@@ -96,21 +99,18 @@ function getDurationDays(duration: string): number {
   return match ? parseInt(match[1]) : 0;
 }
 
-function getPriceValue(from: string): number {
-  const match = from.match(/[\d,]+/);
-  return match ? parseInt(match[0].replace(",", "")) : 0;
-}
-
 export const Route = createFileRoute("/tours")({
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    typeof search.q === "string" && search.q.trim() ? { q: search.q } : {},
   head: () => ({
     meta: [
-      { title: "Tours — Extra Smile Tours" },
+      { title: "Tours — Extra Smile Travel" },
       {
         name: "description",
         content:
           "Browse hand-crafted Morocco tours: Sahara caravans, imperial cities, Atlas treks and slow riad escapes.",
       },
-      { property: "og:title", content: "Morocco Tours — Extra Smile Tours" },
+      { property: "og:title", content: "Morocco Tours — Extra Smile Travel" },
       { property: "og:description", content: "Slow, boutique journeys across Morocco." },
     ],
   }),
@@ -130,14 +130,23 @@ function useClickOutside(ref: React.RefObject<HTMLElement | null>, handler: () =
 }
 
 function ToursPage() {
+  const { t, language } = useTranslation();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const search = Route.useSearch();
   const [selectedDuration, setSelectedDuration] = useState(durationFilters[0]);
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => search.q || "");
   const [sortBy, setSortBy] = useState(sortOptions[0]);
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
   const [isGridView, setIsGridView] = useState(true);
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (typeof search.q === "string") {
+      setSearchQuery(search.q);
+    }
+  }, [search.q]);
 
   const filterRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
@@ -147,12 +156,6 @@ function ToursPage() {
   const sortTourList = (list: typeof tours) => {
     const result = [...list];
     switch (sortBy.value) {
-      case "price-asc":
-        result.sort((a, b) => getPriceValue(a.from) - getPriceValue(b.from));
-        break;
-      case "price-desc":
-        result.sort((a, b) => getPriceValue(b.from) - getPriceValue(a.from));
-        break;
       case "duration-asc":
         result.sort((a, b) => getDurationDays(a.duration) - getDurationDays(b.duration));
         break;
@@ -164,19 +167,24 @@ function ToursPage() {
   };
 
   const filteredTours = useMemo(() => {
-    let result = tours.filter((t) => {
-      const days = getDurationDays(t.duration);
+    const q = searchQuery.trim().toLowerCase();
+    let result = tours.filter((raw) => {
+      const localized = localizeTour(raw, language);
+      const days = getDurationDays(raw.duration);
       const matchesDuration = days >= selectedDuration.min && days <= selectedDuration.max;
-      const matchesCategory = selectedCategory === "All" || t.category === selectedCategory;
+      const matchesCategory = selectedCategory === "All" || raw.category === selectedCategory;
       const matchesSearch =
-        searchQuery === "" ||
-        t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        t.blurb.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        t.category.toLowerCase().includes(searchQuery.toLowerCase());
+        q === "" ||
+        raw.name.toLowerCase().includes(q) ||
+        raw.blurb.toLowerCase().includes(q) ||
+        raw.category.toLowerCase().includes(q) ||
+        localized.name.toLowerCase().includes(q) ||
+        localized.blurb.toLowerCase().includes(q) ||
+        localized.category.toLowerCase().includes(q);
       return matchesDuration && matchesCategory && matchesSearch;
     });
     return sortTourList(result);
-  }, [selectedDuration, selectedCategory, searchQuery, sortBy]);
+  }, [selectedDuration, selectedCategory, searchQuery, sortBy, language]);
 
   const hasActiveFilters =
     selectedDuration.label !== "All" || selectedCategory !== "All" || searchQuery !== "";
@@ -198,12 +206,15 @@ function ToursPage() {
     });
   };
 
-  const TourCard = ({ tour, index }: { tour: (typeof tours)[0]; index: number }) => (
+  const TourCard = ({ tour: rawTour, index }: { tour: (typeof tours)[0]; index: number }) => {
+    const tour = localizeTour(rawTour, language);
+    const saved = isFavorite(tour.slug);
+    return (
     <Link
       key={tour.slug}
       to="/tours/$slug"
       params={{ slug: tour.slug }}
-      className="group flex flex-col bg-background rounded-3xl overflow-hidden border border-border/50 shadow-soft hover:shadow-warm hover:-translate-y-1 transition-all duration-500 animate-fade-up"
+      className="group flex flex-col bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-1 transition-all duration-500 animate-fade-up"
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
@@ -219,33 +230,49 @@ function ToursPage() {
             <MapPin className="h-10 w-10 text-muted-foreground/30" />
           </div>
         )}
-        <div className="absolute top-4 left-4 flex items-center gap-2">
-          <span className="text-[10px] uppercase tracking-[0.2em] bg-background/95 text-foreground px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm shadow-sm">
+        <div className="absolute top-4 left-4 right-14 flex items-center gap-2 flex-wrap">
+          <span className="text-[10px] uppercase tracking-[0.2em] bg-white/95 text-foreground px-3.5 py-1.5 rounded-full font-semibold backdrop-blur-sm shadow-xs">
             {tour.category}
           </span>
           {popularSlugs.includes(tour.slug) && (
-            <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] bg-amber-500 text-white px-3 py-1.5 rounded-full font-semibold shadow-sm">
-              <Star className="h-3 w-3 fill-current" /> Popular
+            <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] bg-primary text-primary-foreground px-3.5 py-1.5 rounded-full font-bold shadow-xs">
+              <Star className="h-3 w-3 fill-current" /> {t.toursPage.popularBadge}
             </span>
           )}
         </div>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleFavorite(tour.slug);
+          }}
+          aria-label={saved ? "Remove from favorites" : "Save to favorites"}
+          className={`absolute top-4 right-4 w-9 h-9 rounded-full border backdrop-blur-sm flex items-center justify-center transition shadow-xs cursor-pointer ${
+            saved
+              ? "bg-rose-50/95 border-rose-200 text-rose-500"
+              : "bg-white/90 border-white/60 text-ink/70 hover:text-rose-500"
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${saved ? "fill-rose-500" : ""}`} />
+        </button>
       </div>
 
-      <div className="flex flex-col flex-1 p-6">
-        <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
+      <div className="flex flex-col flex-1 p-6 lg:p-7">
+        <div className="flex items-center gap-4 text-xs text-ink/75 font-medium mb-3">
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary" /> {tour.duration}
+            <Clock className="h-3.5 w-3.5 text-primary-deep" /> {tour.duration}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Tag className="h-3.5 w-3.5 text-primary" /> {tour.from}
+            <ShieldCheck className="h-3.5 w-3.5 text-primary-deep" /> {t.home.privateLabel}
           </span>
         </div>
 
-        <h3 className="font-display text-xl font-medium leading-snug mb-2 group-hover:text-primary transition-colors">
+        <h3 className="font-display text-2xl font-semibold leading-snug mb-2 group-hover:text-primary transition-colors text-ink">
           {tour.name}
         </h3>
 
-        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-4 flex-1">
+        <p className="text-sm text-ink/70 font-light leading-relaxed line-clamp-2 mb-4 flex-1">
           {tour.blurb}
         </p>
 
@@ -254,38 +281,41 @@ function ToursPage() {
             {tour.highlights.slice(0, 2).map((h) => (
               <span
                 key={h}
-                className="inline-flex items-center gap-1 text-[11px] text-foreground/70 bg-sand/40 px-2.5 py-1 rounded-full"
+                className="inline-flex items-center gap-1 text-[11px] text-foreground/75 bg-white px-2.5 py-1 rounded-full border border-border/40"
               >
                 <CheckCircle2 className="h-3 w-3 text-primary-deep" /> {h}
               </span>
             ))}
             {tour.highlights.length > 2 && (
-              <span className="text-[11px] text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
-                +{tour.highlights.length - 2} more
+              <span className="text-[11px] text-muted-foreground bg-sand/30 px-2.5 py-1 rounded-full border border-border/30">
+                +{tour.highlights.length - 2}
               </span>
             )}
           </div>
         )}
 
         <div className="flex items-center justify-between pt-4 border-t border-border/40">
-          <span className="text-sm font-semibold text-foreground">
-            {tour.from}
-            <span className="text-muted-foreground font-normal text-xs ml-1">/ person</span>
+          <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium bg-white px-3.5 py-1 rounded-full border border-border/40">
+            {t.common.tailorMade}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
-            Explore <ArrowRight className="h-4 w-4" />
+          <span className="h-10 w-10 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-primary-foreground flex items-center justify-center transition-all shadow-xs">
+            <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
       </div>
     </Link>
   );
+  };
 
-  const TourCardList = ({ tour, index }: { tour: (typeof tours)[0]; index: number }) => (
+  const TourCardList = ({ tour: rawTour, index }: { tour: (typeof tours)[0]; index: number }) => {
+    const tour = localizeTour(rawTour, language);
+    const saved = isFavorite(tour.slug);
+    return (
     <Link
       key={tour.slug}
       to="/tours/$slug"
       params={{ slug: tour.slug }}
-      className="group flex flex-col sm:flex-row bg-background rounded-3xl overflow-hidden border border-border/50 shadow-soft hover:shadow-warm hover:-translate-y-0.5 transition-all duration-500 animate-fade-up"
+      className="group flex flex-col sm:flex-row bg-[#F8F7F4] rounded-[2rem] overflow-hidden border border-border/50 shadow-xs hover:shadow-warm hover:-translate-y-0.5 transition-all duration-500 animate-fade-up"
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <div className="relative sm:w-72 lg:w-80 shrink-0 aspect-[16/10] sm:aspect-auto overflow-hidden bg-muted">
@@ -301,33 +331,49 @@ function ToursPage() {
             <MapPin className="h-10 w-10 text-muted-foreground/30" />
           </div>
         )}
-        <div className="absolute top-4 left-4 flex items-center gap-2">
-          <span className="text-[10px] uppercase tracking-[0.2em] bg-background/95 text-foreground px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm shadow-sm">
+        <div className="absolute top-4 left-4 right-14 flex items-center gap-2 flex-wrap">
+          <span className="text-[10px] uppercase tracking-[0.2em] bg-white/95 text-foreground px-3.5 py-1.5 rounded-full font-semibold backdrop-blur-sm shadow-xs">
             {tour.category}
           </span>
           {popularSlugs.includes(tour.slug) && (
-            <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] bg-amber-500 text-white px-3 py-1.5 rounded-full font-semibold shadow-sm">
-              <Star className="h-3 w-3 fill-current" /> Popular
+            <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] bg-primary text-primary-foreground px-3.5 py-1.5 rounded-full font-bold shadow-xs">
+              <Star className="h-3 w-3 fill-current" /> {t.toursPage.popularBadge}
             </span>
           )}
         </div>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleFavorite(tour.slug);
+          }}
+          aria-label={saved ? "Remove from favorites" : "Save to favorites"}
+          className={`absolute top-4 right-4 w-9 h-9 rounded-full border backdrop-blur-sm flex items-center justify-center transition shadow-xs cursor-pointer ${
+            saved
+              ? "bg-rose-50/95 border-rose-200 text-rose-500"
+              : "bg-white/90 border-white/60 text-ink/70 hover:text-rose-500"
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${saved ? "fill-rose-500" : ""}`} />
+        </button>
       </div>
 
       <div className="flex flex-col flex-1 p-6 lg:p-8">
-        <div className="flex items-center gap-4 text-xs text-muted-foreground mb-2">
+        <div className="flex items-center gap-4 text-xs text-ink/75 font-medium mb-2">
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary" /> {tour.duration}
+            <Clock className="h-3.5 w-3.5 text-primary-deep" /> {tour.duration}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Tag className="h-3.5 w-3.5 text-primary" /> {tour.from}
+            <ShieldCheck className="h-3.5 w-3.5 text-primary-deep" /> {t.home.privateLabel}
           </span>
         </div>
 
-        <h3 className="font-display text-2xl lg:text-3xl font-medium leading-snug mb-3 group-hover:text-primary transition-colors">
+        <h3 className="font-display text-2xl lg:text-3xl font-semibold leading-snug mb-3 group-hover:text-primary transition-colors text-ink">
           {tour.name}
         </h3>
 
-        <p className="text-sm lg:text-base text-muted-foreground leading-relaxed line-clamp-2 mb-4 max-w-2xl">
+        <p className="text-sm lg:text-base text-ink/70 font-light leading-relaxed line-clamp-2 mb-4 max-w-2xl">
           {tour.blurb}
         </p>
 
@@ -336,7 +382,7 @@ function ToursPage() {
             {tour.highlights.slice(0, 3).map((h) => (
               <span
                 key={h}
-                className="inline-flex items-center gap-1 text-xs text-foreground/70 bg-sand/40 px-3 py-1.5 rounded-full"
+                className="inline-flex items-center gap-1 text-xs text-foreground/75 bg-white px-3 py-1.5 rounded-full border border-border/40"
               >
                 <CheckCircle2 className="h-3 w-3 text-primary-deep" /> {h}
               </span>
@@ -345,34 +391,35 @@ function ToursPage() {
         )}
 
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/40">
-          <span className="text-base font-semibold text-foreground">
-            {tour.from}
-            <span className="text-muted-foreground font-normal text-sm ml-1">/ person</span>
+          <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium bg-white px-3.5 py-1 rounded-full border border-border/40">
+            {t.common.tailorMade}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold group-hover:border-primary group-hover:text-primary group-hover:bg-primary/5 transition-all">
-            View Details <ArrowRight className="h-4 w-4" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink group-hover:bg-primary text-white group-hover:text-primary-foreground px-5 py-2.5 text-xs font-semibold transition-all shadow-xs">
+            <span>{t.common.viewDetails}</span>
+            <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
       </div>
     </Link>
   );
+  };
 
   return (
-    <PageShell>
-      {/* Clean Header Hero */}
-      <section className="relative pt-28 pb-12 lg:pt-36 lg:pb-16 bg-gradient-warm border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-6">
+    <PageShell solidHeader>
+      {/* Clean Page Header (no hero background image) */}
+      <section className="pt-28 pb-10 sm:pb-12 w-full bg-[#FAF8F5] dark:bg-background border-b border-border/40">
+        <div className="mx-auto max-w-7xl w-full px-6">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[11px] uppercase tracking-[0.2em] font-semibold">
-                <Sparkles className="h-3 w-3" />
-                {tours.length} Hand-crafted Experiences
-              </div>
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.05] tracking-tight">
-                Find your <span className="italic text-primary">perfect</span> journey
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-primary-deep bg-primary/10 px-4 py-1.5 rounded-full inline-flex items-center gap-2 border border-primary/20 mb-4">
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+                {tours.length} {t.toursPage.badgeSuffix}
+              </span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-ink dark:text-foreground tracking-tight">
+                {t.toursPage.title}
               </h1>
-              <p className="mt-5 text-lg text-muted-foreground max-w-xl leading-relaxed">
-                From day trips to the Atlas Mountains to week-long desert adventures — every tour is designed around you.
+              <p className="mt-4 text-base sm:text-lg text-muted-foreground font-light max-w-xl leading-relaxed">
+                {t.toursPage.subtitle}
               </p>
             </div>
 
@@ -382,10 +429,10 @@ function ToursPage() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Search destinations, tours..."
+                  placeholder={t.toursPage.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-background border border-border shadow-soft text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all placeholder:text-muted-foreground"
+                  className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white dark:bg-card text-foreground border border-border shadow-xs text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground"
                 />
                 {searchQuery && (
                   <button
@@ -402,27 +449,25 @@ function ToursPage() {
       </section>
 
       {/* Sticky Filter Bar */}
-      <div className="sticky top-[72px] z-30 bg-background/80 backdrop-blur-xl border-b border-border/40">
+      <div className="sticky top-[72px] z-30 bg-background/85 backdrop-blur-xl border-b border-border/40">
         <div className="mx-auto max-w-7xl px-6 py-3">
-          <div className="flex items-center gap-3 overflow-x-auto scrollbar-hide pb-1">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Category Pills */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${
                     selectedCategory === cat
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+                      ? "bg-ink text-white shadow-sm"
+                      : "bg-[#F8F7F4] text-ink/75 hover:bg-[#EFECE6] hover:text-ink border border-border/40"
                   }`}
                 >
-                  {cat}
+                  {cat === "All" ? t.toursPage.allCategories : localizeCategory(cat, language)}
                 </button>
               ))}
             </div>
-
-            <div className="h-5 w-px bg-border shrink-0" />
 
             {/* Duration Filter */}
             <div className="relative shrink-0" ref={filterRef}>
@@ -435,7 +480,7 @@ function ToursPage() {
                 }`}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span>Duration</span>
+                <span>{t.common.duration}</span>
                 {selectedDuration.label !== "All" && (
                   <span className="ml-0.5 text-[10px] uppercase tracking-wider bg-primary text-white px-1.5 py-0.5 rounded-full">{selectedDuration.label}</span>
                 )}
@@ -572,16 +617,16 @@ function ToursPage() {
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">We couldn&apos;t find any tours matching your criteria. Try adjusting your filters or search query.</p>
             <button
               onClick={clearFilters}
-              className="inline-flex items-center gap-2 rounded-full gradient-sunset px-8 py-4 text-sm font-semibold text-primary-foreground shadow-warm hover:shadow-glow hover:-translate-y-1 transition-all"
+              className="inline-flex items-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white px-8 py-4 text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all"
             >
-              Clear all filters
+              {t.toursPage.clearFilters}
             </button>
           </div>
         ) : hasActiveFilters ? (
           <>
             <div className="flex items-center justify-between mb-8">
               <p className="text-sm text-muted-foreground">
-                Showing <span className="font-semibold text-foreground">{filteredTours.length}</span> {filteredTours.length === 1 ? "tour" : "tours"}
+                {t.toursPage.showingCount} <span className="font-semibold text-foreground">{filteredTours.length}</span>
               </p>
             </div>
             {isGridView ? (
@@ -616,20 +661,20 @@ function ToursPage() {
                   {/* Section Header */}
                   <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
                     <div>
-                      <h2 className="font-display text-3xl lg:text-4xl font-light tracking-tight">
+                      <h2 className="font-display text-3xl lg:text-4xl font-medium text-ink tracking-tight">
                         {group.title}
                       </h2>
-                      <p className="mt-2 text-muted-foreground max-w-2xl leading-relaxed">
+                      <p className="mt-2 text-muted-foreground text-sm sm:text-base font-light max-w-2xl leading-relaxed">
                         {group.description}
                       </p>
                     </div>
-                    <span className="text-sm text-muted-foreground shrink-0">
-                      <span className="font-semibold text-foreground">{groupTours.length}</span> {groupTours.length === 1 ? "tour" : "tours"}
+                    <span className="text-xs uppercase tracking-wider text-muted-foreground bg-[#F8F7F4] px-3.5 py-1.5 rounded-full border border-border/40 shrink-0 font-medium">
+                      <span className="font-semibold text-foreground">{groupTours.length}</span> {groupTours.length === 1 ? "journey" : "journeys"}
                     </span>
                   </div>
 
                   {/* Cards Grid */}
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     {visibleTours.map((t, i) => (
                       <TourCard key={t.slug} tour={t} index={i} />
                     ))}
@@ -640,19 +685,27 @@ function ToursPage() {
                     <div className="mt-8 text-center">
                       <button
                         onClick={() => toggleGroup(group.id)}
-                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all ${
+                        className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all shadow-xs cursor-pointer ${
                           isExpanded
                             ? "bg-muted text-foreground hover:bg-muted/80"
-                            : "bg-primary text-primary-foreground shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                            : "bg-ink text-white hover:bg-ink/90 hover:-translate-y-0.5"
                         }`}
                       >
                         {isExpanded ? (
                           <>
-                            Show Less <Minus className="h-4 w-4" />
+                            <span>{t.home.showLess}</span> <Minus className="h-4 w-4 shrink-0" />
                           </>
                         ) : (
                           <>
-                            View {remainingCount} More <Plus className="h-4 w-4" />
+                            <span>
+                              {{
+                                EN: `View ${remainingCount} More`,
+                                FR: `Voir ${remainingCount} de Plus`,
+                                ES: `Ver ${remainingCount} Más`,
+                                AR: `عرض ${remainingCount} أكثر`,
+                              }[language]}
+                            </span>{" "}
+                            <Plus className="h-4 w-4 shrink-0" />
                           </>
                         )}
                       </button>
@@ -664,23 +717,36 @@ function ToursPage() {
           </div>
         )}
 
-        {/* Bottom CTA */}
+        {/* Bottom CTA — AI Trip Architect & Custom Tours */}
         {filteredTours.length > 0 && (
-          <div className="mt-20 text-center">
-            <div className="max-w-2xl mx-auto bg-gradient-to-b from-sand/30 to-background rounded-3xl border border-border/50 p-10 lg:p-12 shadow-soft">
-              <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl gradient-sunset mb-6 shadow-warm">
-                <Users className="h-6 w-6 text-primary-foreground" />
+          <div className="mt-20">
+            <div className="max-w-4xl mx-auto bg-[#F8F7F4] rounded-[2.5rem] border border-border/60 p-8 sm:p-12 text-center shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-border/60 text-xs font-semibold uppercase tracking-wider text-ink mb-6 shadow-2xs">
+                <Sparkles className="h-3.5 w-3.5 text-primary-deep" />
+                <span>{t.home.builderEyebrow}</span>
               </div>
-              <h3 className="font-display text-2xl lg:text-3xl font-medium mb-3">Can&apos;t decide which tour?</h3>
-              <p className="text-muted-foreground mb-8 max-w-lg mx-auto leading-relaxed">
-                Let us help you find the perfect journey. Every tour can be customized to your pace, interests, and travel style.
+              <h3 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight mb-4">
+                {t.home.builderTitleLine1} {t.home.builderTitleLine2}
+              </h3>
+              <p className="text-ink/75 max-w-xl mx-auto text-base font-light leading-relaxed mb-8">
+                {t.home.builderBody}
               </p>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full gradient-sunset px-8 py-4 text-sm font-semibold text-primary-foreground shadow-warm hover:shadow-glow hover:-translate-y-0.5 transition-all"
-              >
-                Get Personalized Advice <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
+                <Link
+                  to="/build-your-trip"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white px-7 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap text-center shadow-xs hover:-translate-y-0.5 transition-all"
+                >
+                  <Sparkles className="h-4 w-4 text-primary shrink-0" />
+                  <span>{t.destinationsPage.aiPrimaryCta}</span>
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#F2EFE9] text-ink border border-border/70 px-6 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap text-center shadow-2xs hover:-translate-y-0.5 transition-all"
+                >
+                  <span>{t.nav.contact}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
             </div>
           </div>
         )}

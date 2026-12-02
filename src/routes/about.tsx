@@ -1,19 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { PageShell, PageHero } from "@/components/PageShell";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { PageShell, PageHeader } from "@/components/PageShell";
 import tea from "@/assets/about-tea.jpg";
-import atlas from "@/assets/dest-atlas.jpg";
+import { useTranslation } from "@/services/i18n";
+
+import tourRiad from "@/assets/tour-riad.jpg";
+
+const ABOUT_HERO_BG = tourRiad;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://extrasmiletravel.com/about" }],
     meta: [
-      { title: "About — Extra Smile Tours" },
+      { title: "About — Extra Smile Travel" },
       {
         name: "description",
         content:
           "We are a small Moroccan team designing slow, soulful journeys since 2012.",
       },
-      { property: "og:title", content: "Our Story — Extra Smile Tours" },
+      { property: "og:title", content: "Our Story — Extra Smile Travel" },
       { property: "og:description", content: "Born from a cup of mint tea." },
     ],
   }),
@@ -21,56 +26,75 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const { t } = useTranslation();
+
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Our story"
-        title="A family at the edge of the desert."
-        subtitle="Twelve years, one promise: travel that makes you smile from the inside out."
-        image={atlas}
+      <PageHeader
+        eyebrow={t.aboutPage.eyebrow}
+        title={t.aboutPage.title}
+        subtitle={t.aboutPage.subtitle}
+        backgroundImage={ABOUT_HERO_BG}
       />
 
-      <section className="mx-auto max-w-4xl px-6 py-24">
-        <p className="font-display text-3xl md:text-4xl font-light leading-relaxed text-foreground">
-          Extra Smile Tours began in 2012 in a tiny riad off Derb Sidi Bouloukat in
-          Marrakech. Our founder Hassan welcomed two lost backpackers, brewed mint tea,
-          and ended up driving them across the country in his old Land Cruiser.
-        </p>
-        <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
-          Today the Land Cruiser is gone but the spirit isn't. We're now a team of
-          fourteen — guides, drivers, cooks and storytellers from Marrakech, Merzouga,
-          Fes and the Atlas. Every trip you book pays a real Moroccan family,
-          stays in a real Moroccan home, and supports the artisans whose work
-          makes this country what it is.
+      <section className="mx-auto max-w-4xl px-6 py-20 lg:py-28 text-center">
+        <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-block border border-border/40 mb-6">
+          {t.aboutPage.rootsEyebrow}
+        </span>
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.2] text-ink tracking-tight mb-8">
+          {t.aboutPage.rootsTitle}
+        </h2>
+        <p className="text-base sm:text-lg text-ink/75 font-light leading-relaxed max-w-2xl mx-auto">
+          {t.aboutPage.rootsBody}
         </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 grid lg:grid-cols-2 gap-16 items-center">
-        <img src={tea} alt="" loading="lazy" className="rounded-3xl shadow-warm aspect-[4/3] object-cover w-full" />
+      <section className="mx-auto max-w-7xl px-6 pb-28 lg:pb-36 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="rounded-[2.5rem] overflow-hidden shadow-soft aspect-[4/3] relative group">
+          <img
+            src={tea}
+            alt="Pouring Moroccan mint tea"
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]"
+          />
+        </div>
         <div>
-          <div className="text-xs uppercase tracking-[0.3em] text-primary mb-4">Our promise</div>
-          <h2 className="font-display text-4xl md:text-5xl font-light leading-tight">
-            Small group, <span className="italic">big heart.</span>
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-foreground/80 bg-[#F4F1EA] px-4 py-1.5 rounded-full inline-block border border-border/40 mb-4">
+            {t.aboutPage.promiseEyebrow}
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-tight tracking-tight mb-8">
+            {t.aboutPage.promiseTitleLine1}<br />
+            {t.aboutPage.promiseTitleLine2}
           </h2>
-          <ul className="mt-8 space-y-5">
-            {[
-              ["Locally owned, locally led", "100% Moroccan team, paid fair wages, all year round."],
-              ["Carbon-aware itineraries", "We offset every kilometer and favor trains over flights wherever we can."],
-              ["No commission tourist traps", "We never push you into a carpet shop. Promise."],
-              ["Designed around you", "Every itinerary is a draft until you say it's perfect."],
-            ].map(([t, d]) => (
-              <li key={t} className="border-l-2 border-primary pl-5">
-                <div className="font-display text-xl">{t}</div>
-                <div className="text-sm text-muted-foreground mt-1">{d}</div>
-              </li>
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-8">
+            {t.aboutPage.values.map((val) => (
+              <div key={val.title} className="rounded-2xl bg-[#F8F7F4] border border-border/50 p-5 shadow-xs">
+                <div className="flex items-center gap-2 mb-1.5 font-display text-lg font-semibold text-ink">
+                  <CheckCircle2 className="h-4 w-4 text-primary-deep shrink-0" />
+                  <span>{val.title}</span>
+                </div>
+                <div className="text-xs sm:text-sm text-ink/70 font-light leading-relaxed">{val.desc}</div>
+              </div>
             ))}
-          </ul>
-          <Link
-            to="/contact"
-            className="mt-10 inline-flex items-center gap-2 rounded-full gradient-sunset px-6 py-3 text-sm font-semibold text-primary-foreground shadow-warm hover:shadow-glow transition-all"
-          >
-            Meet the team in Marrakech <ArrowRight className="h-4 w-4" />
-          </Link>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <Link
+              to="/build-your-trip"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-ink/90 text-white text-xs font-semibold px-6 py-3.5 whitespace-nowrap text-center transition-all hover:-translate-y-0.5 shadow-sm"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
+              <span>{t.aboutPage.ctaAi}</span>
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F4F1EA] hover:bg-[#EAE6DD] text-ink border border-border/60 text-xs font-semibold px-6 py-3.5 whitespace-nowrap text-center transition-all hover:-translate-y-0.5 shadow-2xs"
+            >
+              <span>{t.aboutPage.ctaTeam}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
+            </Link>
+          </div>
         </div>
       </section>
     </PageShell>

@@ -1,14 +1,81 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { useScrollAnimations } from "@/hooks/useScrollAnimations";
 
-export function PageShell({ children }: { children: ReactNode }) {
+const DEFAULT_HERO_BG =
+  "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/65/8d/d2/3-days-desert-tour-from.jpg?w=1600&h=-1&s=1";
+
+export function PageShell({
+  children,
+  solidHeader = false,
+}: {
+  children: ReactNode;
+  solidHeader?: boolean;
+}) {
+  useScrollAnimations();
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <SiteHeader />
+      <SiteHeader solidHeader={solidHeader} />
       <main className="flex-1">{children}</main>
       <SiteFooter />
     </div>
+  );
+}
+
+export function PageHeader({
+  eyebrow,
+  title,
+  subtitle,
+  badge,
+  backgroundImage,
+  children,
+}: {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  badge?: ReactNode;
+  backgroundImage?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="relative min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] pt-28 pb-10 sm:pb-12 w-full overflow-hidden bg-ink text-white flex flex-col justify-end">
+      <img
+        src={backgroundImage || DEFAULT_HERO_BG}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        loading="eager"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/75" />
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-6">
+        <div className="max-w-3xl">
+          {(eyebrow || badge) && (
+            <div className="flex flex-wrap items-center gap-3 mb-4 animate-fade-up">
+              {eyebrow && (
+                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-white bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full inline-block border border-white/20 shadow-xs">
+                  {eyebrow}
+                </span>
+              )}
+              {badge}
+            </div>
+          )}
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-white leading-[1.12] tracking-tight drop-shadow-sm animate-fade-up [animation-delay:100ms]">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-4 text-base sm:text-lg text-white/85 font-light leading-relaxed max-w-2xl animate-fade-up [animation-delay:200ms]">
+              {subtitle}
+            </p>
+          )}
+          {children && (
+            <div className="mt-6 animate-fade-up [animation-delay:250ms]">
+              {children}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -33,14 +100,16 @@ export function PageHero({
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/30 to-ink/80" />
       <div className="relative z-10 h-full mx-auto max-w-7xl px-6 flex flex-col justify-end pb-16">
-        <div className="text-xs uppercase tracking-[0.3em] text-primary-glow mb-4 animate-fade-up">
-          {eyebrow}
+        <div>
+          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-white/90 bg-white/15 backdrop-blur-md px-4 py-1.5 rounded-full inline-block border border-white/20 mb-4 animate-fade-up">
+            {eyebrow}
+          </span>
         </div>
-        <h1 className="font-display text-5xl md:text-7xl font-light text-background max-w-3xl animate-fade-up [animation-delay:120ms]">
+        <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium text-white max-w-3xl leading-[1.08] tracking-tight animate-fade-up [animation-delay:120ms]">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-5 text-lg text-background/80 max-w-2xl animate-fade-up [animation-delay:240ms]">
+          <p className="mt-5 text-base sm:text-lg text-white/85 font-light max-w-2xl leading-relaxed animate-fade-up [animation-delay:240ms]">
             {subtitle}
           </p>
         )}
