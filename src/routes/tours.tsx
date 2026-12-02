@@ -22,6 +22,7 @@ import {
   Heart,
   Mountain,
   Zap,
+  Filter,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { tours } from "@/data/tours";
@@ -144,6 +145,7 @@ function ToursPage() {
   const [sortBy, setSortBy] = useState(sortOptions[0]);
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
+  const [showCategoryBar, setShowCategoryBar] = useState(false);
   const [isGridView, setIsGridView] = useState(true);
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
 
@@ -563,24 +565,38 @@ function ToursPage() {
 
         {/* Sticky Filter Bar */}
         <div className="sticky top-[72px] z-30 bg-[#FAF8F4]/95 backdrop-blur-xl border-y border-[#E7E1D4]">
-        <div className="mx-auto max-w-7xl px-6 py-3">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            {/* Category Pills */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${
-                    selectedCategory === cat
-                      ? "bg-ink text-white shadow-sm"
-                      : "bg-[#F8F7F4] text-ink/75 hover:bg-[#EFECE6] hover:text-ink border border-border/40"
-                  }`}
-                >
-                  {cat === "All" ? t.toursPage.allCategories : localizeCategory(cat, language)}
-                </button>
-              ))}
-            </div>
+            {/* Compact Toggleable Category Bar Trigger */}
+            <button
+              type="button"
+              onClick={() => setShowCategoryBar((prev) => !prev)}
+              aria-expanded={showCategoryBar}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer shrink-0 ${
+                showCategoryBar || selectedCategory !== "All"
+                  ? "bg-ink text-white border-ink shadow-xs"
+                  : "bg-white text-ink border-[#E7E1D4] hover:bg-[#F2EEE4]"
+              }`}
+            >
+              <Filter className="h-3.5 w-3.5 text-primary shrink-0" />
+              <span>
+                {selectedCategory === "All"
+                  ? t.toursPage.allCategories
+                  : localizeCategory(selectedCategory, language)}
+              </span>
+              <span
+                className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums ${
+                  showCategoryBar || selectedCategory !== "All"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#F2EEE4] text-ink"
+                }`}
+              >
+                {filteredTours.length}
+              </span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${showCategoryBar ? "rotate-180" : ""}`}
+              />
+            </button>
 
             {/* Duration Filter */}
             <div className="relative shrink-0" ref={filterRef}>
@@ -679,6 +695,29 @@ function ToursPage() {
               </button>
             </div>
           </div>
+
+          {/* Expandable Category Toggle Bar */}
+          {showCategoryBar && (
+            <div className="mt-3 pt-3 border-t border-[#E7E1D4] flex flex-wrap items-center gap-1.5 animate-fade-up">
+              {categories.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
+                      active
+                        ? "bg-ink text-white shadow-xs"
+                        : "bg-white text-ink/80 hover:bg-[#F2EEE4] hover:text-ink border border-[#E7E1D4]"
+                    }`}
+                  >
+                    {cat === "All" ? t.toursPage.allCategories : localizeCategory(cat, language)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Active Filter Tags */}
           {hasActiveFilters && (

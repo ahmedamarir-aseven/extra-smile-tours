@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Filter,
   Headphones,
   Loader2,
   Mail,
@@ -297,6 +298,7 @@ function ContactPage() {
   });
 
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [showCategoryBar, setShowCategoryBar] = useState<boolean>(false);
 
   const categorizedGroups = useMemo(() => {
     const grouped = new Map<string, ReturnType<typeof localizeTour>[]>();
@@ -672,44 +674,75 @@ function ContactPage() {
                             {ui.whereLabel}
                           </label>
 
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setActiveCategory("all")}
-                              className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
-                                activeCategory === "all"
-                                  ? "bg-ink text-white border-ink"
-                                  : "bg-[#FAF8F4] text-ink/80 border-[#E5DFD2] hover:bg-[#F2EEE4]"
+                          {/* Toggleable Compact Tour Category Bar */}
+                          <button
+                            type="button"
+                            onClick={() => setShowCategoryBar((prev) => !prev)}
+                            aria-expanded={showCategoryBar}
+                            className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                              showCategoryBar || activeCategory !== "all"
+                                ? "bg-[#F2EEE4] border-[#E5DEC9] text-ink"
+                                : "bg-[#FAF8F4] border-[#E5DFD2] text-ink/85 hover:bg-[#F2EEE4]/70"
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-2 min-w-0">
+                              <Filter className="w-3.5 h-3.5 text-primary-deep shrink-0" />
+                              <span className="truncate">
+                                {activeCategory === "all"
+                                  ? `${ui.allCategories} (${tours.length})`
+                                  : (() => {
+                                      const found = categorizedGroups.find((g) => g.rawCategory === activeCategory);
+                                      return found ? `${found.label} (${found.tours.length})` : ui.allCategories;
+                                    })()}
+                              </span>
+                            </span>
+                            <ChevronDown
+                              className={`w-4 h-4 text-muted-foreground transition-transform shrink-0 ${
+                                showCategoryBar ? "rotate-180" : ""
                               }`}
-                            >
-                              {ui.allCategories} ({tours.length})
-                            </button>
-                            {categorizedGroups.map((group) => {
-                              const isActive = activeCategory === group.rawCategory;
-                              return (
-                                <button
-                                  key={group.rawCategory}
-                                  type="button"
-                                  onClick={() => {
-                                    setActiveCategory(group.rawCategory);
-                                    if (
-                                      selectedTourRaw &&
-                                      normalizeBookingCategory(selectedTourRaw.category) !== group.rawCategory
-                                    ) {
-                                      setSelectedTour("");
-                                    }
-                                  }}
-                                  className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
-                                    isActive
-                                      ? "bg-primary text-ink border-primary shadow-2xs"
-                                      : "bg-[#FAF8F4] text-ink/80 border-[#E5DFD2] hover:bg-[#F2EEE4]"
-                                  }`}
-                                >
-                                  {group.label} ({group.tours.length})
-                                </button>
-                              );
-                            })}
-                          </div>
+                            />
+                          </button>
+
+                          {showCategoryBar && (
+                            <div className="p-2.5 rounded-xl bg-[#F2EEE4]/80 border border-[#E5DEC9] flex flex-wrap items-center gap-1.5 animate-fade-up">
+                              <button
+                                type="button"
+                                onClick={() => setActiveCategory("all")}
+                                className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                                  activeCategory === "all"
+                                    ? "bg-ink text-white border-ink"
+                                    : "bg-white text-ink/80 border-[#E5DFD2] hover:bg-[#FAF8F4]"
+                                }`}
+                              >
+                                {ui.allCategories} ({tours.length})
+                              </button>
+                              {categorizedGroups.map((group) => {
+                                const isActive = activeCategory === group.rawCategory;
+                                return (
+                                  <button
+                                    key={group.rawCategory}
+                                    type="button"
+                                    onClick={() => {
+                                      setActiveCategory(group.rawCategory);
+                                      if (
+                                        selectedTourRaw &&
+                                        normalizeBookingCategory(selectedTourRaw.category) !== group.rawCategory
+                                      ) {
+                                        setSelectedTour("");
+                                      }
+                                    }}
+                                    className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                                      isActive
+                                        ? "bg-primary text-ink border-primary shadow-2xs"
+                                        : "bg-white text-ink/80 border-[#E5DFD2] hover:bg-[#FAF8F4]"
+                                    }`}
+                                  >
+                                    {group.label} ({group.tours.length})
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
 
                           <div className="relative">
                             <MapPin className="w-4 h-4 text-ink/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
