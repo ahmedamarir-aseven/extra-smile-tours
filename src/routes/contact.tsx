@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { scrollToElementTop } from "@/lib/scroll";
 import {
   AlertCircle,
   ArrowLeft,
@@ -282,6 +283,16 @@ function ContactPage() {
   const [sent, setSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const bookingCardRef = useRef<HTMLDivElement>(null);
+  const hasMountedBookingRef = useRef(false);
+
+  useEffect(() => {
+    if (!hasMountedBookingRef.current) {
+      hasMountedBookingRef.current = true;
+      return;
+    }
+    scrollToElementTop(bookingCardRef.current);
+  }, [step, sent, stepError, submitError]);
 
   const [selectedTour, setSelectedTour] = useState<string>(() => {
     if (search.tour) {
@@ -520,7 +531,7 @@ function ContactPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-8 space-y-14">
 
           {/* ──────────────── CENTERED 3-STEP BOOKING SHEET ──────────────── */}
-          <div className="max-w-3xl mx-auto w-full">
+          <div ref={bookingCardRef} className="max-w-3xl mx-auto w-full scroll-mt-24">
             <form
               onSubmit={handleFormSubmit}
               className="bg-white border border-[#E7E1D4] rounded-[2rem] p-5 sm:p-8 lg:p-10 shadow-soft space-y-6"

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useRef, useMemo } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
+import { scrollToElementTop } from "@/lib/scroll";
 import {
   Sparkles,
   MapPin,
@@ -167,18 +168,10 @@ function BuildTripPage() {
   const [topMode, setTopMode] = useState<"wizard" | "chat">("wizard");
   const quickDeckRef = useRef<HTMLElement>(null);
   const plannerSectionRef = useRef<HTMLElement>(null);
+  const bookingModalRef = useRef<HTMLDivElement>(null);
 
   const scrollToRefTop = (ref: React.RefObject<HTMLElement | null>) => {
-    if (typeof window === "undefined") return;
-    requestAnimationFrame(() => {
-      if (ref.current) {
-        const rect = ref.current.getBoundingClientRect();
-        const top = Math.max(rect.top + window.scrollY - 82, 0);
-        window.scrollTo({ top, left: 0, behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-      }
-    });
+    scrollToElementTop(ref.current, 88);
   };
 
   /* ──────────────── PART 1: QUICK 3-STEP WIZARD STATE ──────────────── */
@@ -231,6 +224,8 @@ function BuildTripPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const hasMountedQuickRef = useRef(false);
+  const hasMountedPlannerRef = useRef(false);
 
   /* ──────────────── COMPUTED INTERACTIVE ITINERARY (#planner) ──────────────── */
   const availableExperiences = useMemo(
@@ -273,17 +268,39 @@ function BuildTripPage() {
 
   const goQuickStep = (next: 1 | 2 | 3 | 4) => {
     setQuickStep(next);
-    if (next === 4) {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    } else {
-      scrollToRefTop(quickDeckRef);
-    }
   };
 
   const switchPlannerTab = (tab: PlannerTabKey) => {
     setPlannerTab(tab);
-    scrollToRefTop(plannerSectionRef);
   };
+
+  useEffect(() => {
+    if (!hasMountedQuickRef.current) {
+      hasMountedQuickRef.current = true;
+      return;
+    }
+    if (quickStep === 4) {
+      scrollToRefTop(quickDeckRef);
+    } else {
+      scrollToRefTop(quickDeckRef);
+    }
+  }, [quickStep]);
+
+  useEffect(() => {
+    if (!hasMountedPlannerRef.current) {
+      hasMountedPlannerRef.current = true;
+      return;
+    }
+    scrollToRefTop(plannerSectionRef);
+  }, [plannerTab]);
+
+  useEffect(() => {
+    if (showBookingModal && bookingModalRef.current) {
+      bookingModalRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (plannerTab === 5 && (submitSuccess || submitError)) {
+      scrollToRefTop(plannerSectionRef);
+    }
+  }, [submitSuccess, submitError, showBookingModal, plannerTab]);
 
   const handleSelectQuickDuration = (choice: QuickDurationChoice) => {
     setDurationChoice(choice);
@@ -328,7 +345,7 @@ function BuildTripPage() {
         setCustomDays(quickDays);
         setCustomTravelers(quickTravelersCount);
       }
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      scrollToRefTop(quickDeckRef);
     } finally {
       setIsGenerating(false);
     }
@@ -2321,7 +2338,10 @@ function BuildTripPage() {
       {/* ──────────────── QUICK WIZARD BOOKING INQUIRY MODAL ──────────────── */}
       {showBookingModal && (
         <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white dark:bg-card border border-[#E7E1D4] dark:border-border rounded-[2rem] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-5">
+          <div
+            ref={bookingModalRef}
+            className="bg-white dark:bg-card border border-[#E7E1D4] dark:border-border rounded-[2rem] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-5"
+          >
             <button
               type="button"
               onClick={() => setShowBookingModal(false)}
