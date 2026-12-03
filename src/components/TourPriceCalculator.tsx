@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Calculator, Users, Sparkles, MessageCircle, ShieldCheck, Check } from "lucide-react";
 import { useTranslation } from "@/services/i18n";
+import { useCurrency } from "@/services/currency";
 import type { Tour } from "@/data/tours";
+import { calculateTourEstimate, getTourPricingRule } from "@/data/tourPricing";
 import { buildWhatsAppUrl } from "@/data/contactInfo";
 
 interface TourPriceCalculatorProps {
@@ -10,32 +12,28 @@ interface TourPriceCalculatorProps {
 
 export function TourPriceCalculator({ tour }: TourPriceCalculatorProps) {
   const { t, language } = useTranslation();
+  const { formatPrice } = useCurrency();
+  const rule = getTourPricingRule(tour.slug, tour.from);
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(0);
   const [comfortTier, setComfortTier] = useState<"standard" | "deluxe" | "luxury">("standard");
+  const [mode, setMode] = useState<"private" | "shared">(() =>
+    rule.groupTiers ? "private" : rule.privateCarTotal || rule.privatePerPerson ? "shared" : "private",
+  );
 
-  // Extract base numerical price (default to 45 if unparsed)
-  const basePriceMatch = tour.from ? tour.from.match(/\d+/) : null;
-  const basePrice = basePriceMatch ? parseInt(basePriceMatch[0], 10) : 45;
-
-  // Group discounts for private transport: larger groups pay significantly less per person
-  let groupMultiplier = 1.0;
   const totalGuests = adults + children;
-  if (totalGuests === 1) groupMultiplier = 1.6;
-  else if (totalGuests === 2) groupMultiplier = 1.0;
-  else if (totalGuests >= 3 && totalGuests <= 4) groupMultiplier = 0.85;
-  else if (totalGuests >= 5 && totalGuests <= 7) groupMultiplier = 0.72;
-  else if (totalGuests >= 8) groupMultiplier = 0.60;
+  const estimate = calculateTourEstimate({
+    slug: tour.slug,
+    fallbackFrom: tour.from,
+    adults,
+    children,
+    mode,
+    comfortTier,
+    durationStr: tour.duration,
+  });
 
-  // Accommodation Tier Addon
-  let tierMultiplier = 1.0;
-  if (comfortTier === "deluxe") tierMultiplier = 1.35;
-  if (comfortTier === "luxury") tierMultiplier = 1.85;
-
-  const adultPrice = Math.round(basePrice * groupMultiplier * tierMultiplier);
-  const childPrice = Math.round(adultPrice * 0.6); // 40% discount for children
-
-  const totalPrice = Math.round(adults * adultPrice + children * childPrice);
+  const adultPrice = estimate.unitDisplayEur;
+  const totalPrice = estimate.totalEur;
 
   const calcUi = {
     EN: {
@@ -164,6 +162,64 @@ export function TourPriceCalculator({ tour }: TourPriceCalculatorProps) {
       </div>
 
       {/* Experience / Accommodation Tier */}
+      {(rule.groupTiers || rule.sharedPrice || rule.privateCarTotal || rule.privatePerPerson) && (
+        <div className="space-y-2">
+          {(rule.sharedPrice || rule.privateCarTotal || rule.privatePerPerson) && (
+            <div className="grid grid-cols-2 gap-2 text-xs pb-1">
+              <button
+                type="button"
+                onClick={() => setMode("shared")}
+                className={`p-2 rounded-xl border font-semibold transition cursor-pointer ${
+                  mode === "shared"
+                    ? "bg-ink text-white border-ink"
+                    : "border-border/60 text-muted-foreground hover:bg-muted/40"
+                }`}
+              >
+                Shared ({formatPrice(rule.sharedPrice || rule.baseEur)} pp)
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("private")}
+                className={`p-2 rounded-xl border font-semibold transition cursor-pointer ${
+                  mode === "private"
+                    ? "bg-ink text-white border-ink"
+                    : "border-border/60 text-muted-foreground hover:bg-muted/40"
+                }`}
+              >
+                Private (
+                {rule.privateCarTotal
+                  ? `${formatPrice(rule.privateCarTotal)} / car`
+                  : `${formatPrice(rule.privatePerPerson || rule.baseEur)} pp`}
+                )
+              </button>
+            </div>
+          )}
+
+          {rule.groupTiers && mode === "private" && (
+            <div className="grid grid-cols-4 gap-1.5 text-[11px]">
+              {[
+                { label: "Solo", val: rule.groupTiers.solo, active: totalGuests <= 1 },
+                { label: "2 pax", val: rule.groupTiers.two, active: totalGuests === 2 },
+                { label: "3–4 pax", val: rule.groupTiers.threeFour, active: totalGuests >= 3 && totalGuests <= 4 },
+                { label: "5–6 pax", val: rule.groupTiers.fiveSix, active: totalGuests >= 5 },
+              ].map((tier) => (
+                <div
+                  key={tier.label}
+                  className={`p-2 rounded-xl border text-center ${
+                    tier.active
+                      ? "bg-primary/15 border-primary font-bold text-ink"
+                      : "border-border/60 text-muted-foreground bg-muted/20"
+                  }`}
+                >
+                  <div className="opacity-75">{tier.label}</div>
+                  <div className="font-bold">{formatPrice(tier.val)}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="space-y-2">
         <label className="text-xs font-semibold text-foreground block">
           {t.calculator.comfortOption}
@@ -194,10 +250,12 @@ export function TourPriceCalculator({ tour }: TourPriceCalculatorProps) {
             {t.common.totalEstimated} ({totalGuests} {t.common.guests})
           </span>
           <div className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-            €{totalPrice}
+            {formatPrice(totalPrice)}
           </div>
           <span className="text-[10px] text-muted-foreground font-light">
-            {calcUi.approx} €{adultPrice} {t.common.perPerson}
+            {estimate.isCarRate
+              ? `${formatPrice(adultPrice)} / car (1–4 pax)`
+              : `${calcUi.approx} ${formatPrice(adultPrice)} ${t.common.perPerson}`}
           </span>
         </div>
 

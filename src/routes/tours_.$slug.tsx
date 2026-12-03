@@ -39,8 +39,13 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { tours } from "@/data/tours";
+import {
+  calculateTourEstimate,
+  getTourPricingRule,
+  getUnitLabel,
+} from "@/data/tourPricing";
 import { TRIPADVISOR_SUMMARY, verifiedTripAdvisorReviews } from "@/data/tripadvisorReviews";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { PrintItineraryButton } from "@/components/PrintItineraryButton";
 import { TourGallery, getTourGalleryPhotos } from "@/components/TourGallery";
 import { TripAdvisorOwlIcon } from "@/components/TripAdvisorSection";
@@ -240,15 +245,44 @@ function TourDetailPage() {
     }
   };
 
-  const baseEurPrice = useMemo(() => {
-    const match = (rawTour.from || "45").match(/\d+/);
-    return match ? parseInt(match[0], 10) : 45;
-  }, [rawTour.from]);
+  const pricingRule = useMemo(
+    () => getTourPricingRule(rawTour.slug, rawTour.from),
+    [rawTour.slug, rawTour.from],
+  );
+  const [bookingMode, setBookingMode] = useState<"private" | "shared">(() =>
+    pricingRule.groupTiers
+      ? "private"
+      : pricingRule.privateCarTotal || pricingRule.privatePerPerson
+        ? "shared"
+        : "private",
+  );
+
+  useEffect(() => {
+    setBookingMode(
+      pricingRule.groupTiers
+        ? "private"
+        : pricingRule.privateCarTotal || pricingRule.privatePerPerson
+          ? "shared"
+          : "private",
+    );
+  }, [rawTour.slug, pricingRule]);
 
   const totalGuests = adults + childrenCount;
-  const estimatedTotalEur = Math.round(
-    adults * baseEurPrice + childrenCount * (baseEurPrice * 0.5),
+  const estimate = useMemo(
+    () =>
+      calculateTourEstimate({
+        slug: rawTour.slug,
+        fallbackFrom: rawTour.from,
+        adults,
+        children: childrenCount,
+        mode: bookingMode,
+        durationStr: rawTour.duration,
+      }),
+    [rawTour.slug, rawTour.from, adults, childrenCount, bookingMode, rawTour.duration],
   );
+  const baseEurPrice = pricingRule.baseEur;
+  const estimatedTotalEur = estimate.totalEur;
+  const headerUnitLabel = getUnitLabel(pricingRule, language);
 
   const bookingPanelCopy = {
     EN: {
@@ -847,10 +881,10 @@ function TourDetailPage() {
                     </span>
                     <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
                       <span className="font-display text-2xl font-bold text-ink dark:text-foreground">
-                        {formatPrice(baseEurPrice)}
+                        {formatPrice(estimate.unitDisplayEur)}
                       </span>
                       <span className="text-xs text-muted-foreground">
-                        / {t.common.perPerson}
+                        {estimate.isCarRate ? getUnitLabel({ ...pricingRule, unit: "car" }, language) : headerUnitLabel}
                       </span>
                     </div>
                   </div>
@@ -1159,9 +1193,11 @@ function TourDetailPage() {
                     </span>
                     <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
                       <span className="font-display text-2xl sm:text-3xl font-bold text-ink dark:text-foreground">
-                        {formatPrice(baseEurPrice)}
+                        {formatPrice(estimate.unitDisplayEur)}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">/ {t.common.perPerson}</span>
+                      <span className="text-[11px] text-muted-foreground">
+                        {estimate.isCarRate ? getUnitLabel({ ...pricingRule, unit: "car" }, language) : headerUnitLabel}
+                      </span>
                     </div>
                   </div>
                   <div className="border-l border-[#DDD5C3] dark:border-border/70 pl-3 flex items-start gap-2 text-[11px] text-ink/80 dark:text-muted-foreground leading-snug">
@@ -1169,6 +1205,76 @@ function TourDetailPage() {
                     <span>{sheetUi.includedSummary}</span>
                   </div>
                 </div>
+
+                {/* Shared vs Private / Group Tier Reduction Rules from PDF */}
+                {(pricingRule.groupTiers ||
+                  pricingRule.sharedPrice ||
+                  pricingRule.privateCarTotal ||
+                  pricingRule.privatePerPerson ||
+                  pricingRule.unit === "car") && (
+                  <div className="space-y-2.5">
+                    {(pricingRule.sharedPrice || pricingRule.privateCarTotal || pricingRule.privatePerPerson) && (
+                      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FAF8F4] border border-[#E5DEC9] text-[11px] font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => setBookingMode("shared")}
+                          className={`py-2 px-2 rounded-lg transition cursor-pointer ${
+                            bookingMode === "shared"
+                              ? "bg-ink text-white shadow-2xs"
+                              : "text-ink/75 hover:bg-[#F2EEE4]"
+                          }`}
+                        >
+                          Shared · {formatPrice(pricingRule.sharedPrice || pricingRule.baseEur)} pp
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setBookingMode("private")}
+                          className={`py-2 px-2 rounded-lg transition cursor-pointer ${
+                            bookingMode === "private"
+                              ? "bg-ink text-white shadow-2xs"
+                              : "text-ink/75 hover:bg-[#F2EEE4]"
+                          }`}
+                        >
+                          Private ·{" "}
+                          {pricingRule.privateCarTotal
+                            ? `${formatPrice(pricingRule.privateCarTotal)} / car`
+                            : `${formatPrice(pricingRule.privatePerPerson || pricingRule.baseEur)} pp`}
+                        </button>
+                      </div>
+                    )}
+
+                    {pricingRule.groupTiers && bookingMode === "private" && (
+                      <div className="grid grid-cols-4 gap-1.5 text-[10px]">
+                        {[
+                          { label: "Solo", price: pricingRule.groupTiers.solo, active: totalGuests <= 1 },
+                          { label: "2 pax", price: pricingRule.groupTiers.two, active: totalGuests === 2 },
+                          {
+                            label: "3–4 pax",
+                            price: pricingRule.groupTiers.threeFour,
+                            active: totalGuests >= 3 && totalGuests <= 4,
+                          },
+                          { label: "5–6 pax", price: pricingRule.groupTiers.fiveSix, active: totalGuests >= 5 },
+                        ].map((tier) => (
+                          <div
+                            key={tier.label}
+                            className={`px-1.5 py-2 rounded-xl border text-center transition ${
+                              tier.active
+                                ? "bg-primary/20 border-primary text-ink font-bold"
+                                : "bg-[#FAF8F4] border-[#E7E1D4] text-muted-foreground"
+                            }`}
+                          >
+                            <div className="uppercase tracking-tight">{tier.label}</div>
+                            <div className="font-bold text-ink mt-0.5">{formatPrice(tier.price)}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <p className="text-[11px] text-muted-foreground leading-snug">
+                      {pricingRule.rateNote}
+                    </p>
+                  </div>
+                )}
 
                 {/* Quick Trip Highlights */}
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -1417,7 +1523,10 @@ function TourDetailPage() {
                         loading="lazy"
                       />
                       <div className="absolute top-3 right-3 px-3 py-1 bg-black/60 backdrop-blur-md text-white text-xs rounded-full font-semibold">
-                        {rt.from}
+                        {formatPrice(rt.from || "35")}
+                        {getTourPricingRule(rt.slug, rt.from).unit === "car"
+                          ? ` ${getUnitLabel(getTourPricingRule(rt.slug, rt.from), language)}`
+                          : ""}
                       </div>
                       <div className="absolute bottom-3 left-3 px-2.5 py-0.5 bg-white/20 backdrop-blur-md text-white text-[10px] uppercase font-bold tracking-wider rounded-md">
                         {rt.category}

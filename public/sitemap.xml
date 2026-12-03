@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://extrasmiletravel.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/" />
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/" />
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/" />
@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/" />
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours" />
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours" />
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours" />
@@ -81,7 +81,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours" />
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/destinations</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/destinations" />
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/destinations</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/destinations" />
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/destinations</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/destinations" />
@@ -125,7 +125,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/destinations</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/destinations" />
@@ -136,7 +136,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/build-your-trip</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/build-your-trip" />
@@ -147,7 +147,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/build-your-trip</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/build-your-trip" />
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/build-your-trip</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/build-your-trip" />
@@ -169,7 +169,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/build-your-trip</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/build-your-trip" />
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/about</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/about" />
@@ -191,7 +191,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/about</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/about" />
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/about</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/about" />
@@ -213,7 +213,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/about</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/about" />
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/testimonials</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/testimonials" />
@@ -235,7 +235,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/testimonials</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/testimonials" />
@@ -246,7 +246,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/testimonials</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/testimonials" />
@@ -257,7 +257,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/testimonials</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/testimonials" />
@@ -268,7 +268,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog" />
@@ -279,7 +279,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog" />
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog" />
@@ -301,7 +301,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog" />
@@ -312,7 +312,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/contact</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/contact" />
@@ -323,7 +323,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/contact</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/contact" />
@@ -334,7 +334,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/contact</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/contact" />
@@ -345,7 +345,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/contact</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/contact" />
@@ -356,7 +356,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/privacy-policy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/privacy-policy" />
@@ -367,7 +367,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/privacy-policy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/privacy-policy" />
@@ -378,7 +378,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/privacy-policy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/privacy-policy" />
@@ -389,7 +389,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/privacy-policy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/privacy-policy" />
@@ -400,7 +400,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/terms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/terms" />
@@ -411,7 +411,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/terms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/terms" />
@@ -422,7 +422,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/terms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/terms" />
@@ -433,7 +433,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/terms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/terms" />
@@ -444,7 +444,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/marrakech-desert-tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-desert-tours" />
@@ -459,7 +459,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/marrakech-desert-tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-desert-tours" />
@@ -474,7 +474,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/marrakech-desert-tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-desert-tours" />
@@ -489,7 +489,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/marrakech-desert-tours</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-desert-tours" />
@@ -504,7 +504,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/merzouga-luxury-camp</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/merzouga-luxury-camp" />
@@ -519,7 +519,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/merzouga-luxury-camp</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/merzouga-luxury-camp" />
@@ -534,7 +534,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/merzouga-luxury-camp</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/merzouga-luxury-camp" />
@@ -549,7 +549,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/merzouga-luxury-camp</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/merzouga-luxury-camp" />
@@ -564,7 +564,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/atlas-mountains-day-trips</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/atlas-mountains-day-trips" />
@@ -579,7 +579,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/atlas-mountains-day-trips</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/atlas-mountains-day-trips" />
@@ -594,7 +594,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/atlas-mountains-day-trips</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/atlas-mountains-day-trips" />
@@ -609,7 +609,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/atlas-mountains-day-trips</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/atlas-mountains-day-trips" />
@@ -624,7 +624,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/marrakech-airport-transfers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-airport-transfers" />
@@ -639,7 +639,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/marrakech-airport-transfers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-airport-transfers" />
@@ -654,7 +654,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/marrakech-airport-transfers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-airport-transfers" />
@@ -669,7 +669,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/marrakech-airport-transfers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/marrakech-airport-transfers" />
@@ -684,7 +684,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-ourika</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ourika" />
@@ -699,7 +699,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-ourika</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ourika" />
@@ -714,7 +714,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-ourika</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ourika" />
@@ -729,7 +729,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-ourika</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ourika" />
@@ -744,7 +744,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agafay" />
@@ -759,7 +759,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agafay" />
@@ -774,7 +774,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agafay" />
@@ -789,7 +789,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agafay" />
@@ -804,7 +804,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-ozoud</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ozoud" />
@@ -819,7 +819,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-ozoud</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ozoud" />
@@ -834,7 +834,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-ozoud</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ozoud" />
@@ -849,7 +849,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-ozoud</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ozoud" />
@@ -864,7 +864,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/telouet-aitbenhaddou</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/telouet-aitbenhaddou" />
@@ -879,7 +879,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/telouet-aitbenhaddou</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/telouet-aitbenhaddou" />
@@ -894,7 +894,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/telouet-aitbenhaddou</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/telouet-aitbenhaddou" />
@@ -909,7 +909,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/telouet-aitbenhaddou</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/telouet-aitbenhaddou" />
@@ -924,7 +924,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/oukaimden-ski-atlas</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/oukaimden-ski-atlas" />
@@ -939,7 +939,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/oukaimden-ski-atlas</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/oukaimden-ski-atlas" />
@@ -954,7 +954,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/oukaimden-ski-atlas</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/oukaimden-ski-atlas" />
@@ -969,7 +969,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/oukaimden-ski-atlas</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/oukaimden-ski-atlas" />
@@ -984,7 +984,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/villa-pool-day-pass</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/villa-pool-day-pass" />
@@ -999,7 +999,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/villa-pool-day-pass</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/villa-pool-day-pass" />
@@ -1014,7 +1014,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/villa-pool-day-pass</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/villa-pool-day-pass" />
@@ -1029,7 +1029,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/villa-pool-day-pass</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/villa-pool-day-pass" />
@@ -1044,7 +1044,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/agadir-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-marrakech-day" />
@@ -1059,7 +1059,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/agadir-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-marrakech-day" />
@@ -1074,7 +1074,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/agadir-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-marrakech-day" />
@@ -1089,7 +1089,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/agadir-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-marrakech-day" />
@@ -1104,7 +1104,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/casablanca-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-marrakech-day" />
@@ -1119,7 +1119,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/casablanca-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-marrakech-day" />
@@ -1134,7 +1134,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/casablanca-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-marrakech-day" />
@@ -1149,7 +1149,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/casablanca-marrakech-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-marrakech-day" />
@@ -1164,7 +1164,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/casablanca-fez-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-fez-day" />
@@ -1179,7 +1179,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/casablanca-fez-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-fez-day" />
@@ -1194,7 +1194,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/casablanca-fez-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-fez-day" />
@@ -1209,7 +1209,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/casablanca-fez-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-fez-day" />
@@ -1224,7 +1224,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/casablanca-rabat-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-rabat-day" />
@@ -1239,7 +1239,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/casablanca-rabat-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-rabat-day" />
@@ -1254,7 +1254,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/casablanca-rabat-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-rabat-day" />
@@ -1269,7 +1269,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/casablanca-rabat-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-rabat-day" />
@@ -1284,7 +1284,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/fez-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-chefchaouen-day" />
@@ -1299,7 +1299,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/fez-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-chefchaouen-day" />
@@ -1314,7 +1314,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/fez-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-chefchaouen-day" />
@@ -1329,7 +1329,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/fez-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-chefchaouen-day" />
@@ -1344,7 +1344,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/fez-volubilis-meknes</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-volubilis-meknes" />
@@ -1359,7 +1359,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/fez-volubilis-meknes</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-volubilis-meknes" />
@@ -1374,7 +1374,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/fez-volubilis-meknes</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-volubilis-meknes" />
@@ -1389,7 +1389,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/fez-volubilis-meknes</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-volubilis-meknes" />
@@ -1404,7 +1404,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/tangier-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/tangier-chefchaouen-day" />
@@ -1419,7 +1419,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/tangier-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/tangier-chefchaouen-day" />
@@ -1434,7 +1434,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/tangier-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/tangier-chefchaouen-day" />
@@ -1449,7 +1449,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/tangier-chefchaouen-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/tangier-chefchaouen-day" />
@@ -1464,7 +1464,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/merzouga-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-3day" />
@@ -1479,7 +1479,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/merzouga-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-3day" />
@@ -1494,7 +1494,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/merzouga-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-3day" />
@@ -1509,7 +1509,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/merzouga-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-3day" />
@@ -1524,7 +1524,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-fes-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-3day" />
@@ -1539,7 +1539,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-fes-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-3day" />
@@ -1554,7 +1554,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-fes-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-3day" />
@@ -1569,7 +1569,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-fes-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-3day" />
@@ -1584,7 +1584,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/fes-marrakech-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fes-marrakech-3day" />
@@ -1599,7 +1599,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/fes-marrakech-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fes-marrakech-3day" />
@@ -1614,7 +1614,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/fes-marrakech-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fes-marrakech-3day" />
@@ -1629,7 +1629,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/fes-marrakech-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fes-marrakech-3day" />
@@ -1644,7 +1644,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-4day" />
@@ -1659,7 +1659,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-4day" />
@@ -1674,7 +1674,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-4day" />
@@ -1689,7 +1689,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/merzouga-4day" />
@@ -1704,7 +1704,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/zagora-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-merzouga-4day" />
@@ -1719,7 +1719,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/zagora-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-merzouga-4day" />
@@ -1734,7 +1734,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/zagora-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-merzouga-4day" />
@@ -1749,7 +1749,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/zagora-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-merzouga-4day" />
@@ -1764,7 +1764,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-fes-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-4day" />
@@ -1779,7 +1779,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-fes-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-4day" />
@@ -1794,7 +1794,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-fes-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-4day" />
@@ -1809,7 +1809,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-fes-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-fes-4day" />
@@ -1824,7 +1824,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/erg-chigaga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/erg-chigaga-4day" />
@@ -1839,7 +1839,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/erg-chigaga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/erg-chigaga-4day" />
@@ -1854,7 +1854,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/erg-chigaga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/erg-chigaga-4day" />
@@ -1869,7 +1869,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/erg-chigaga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/erg-chigaga-4day" />
@@ -1884,7 +1884,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/zagora-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-2day" />
@@ -1899,7 +1899,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/zagora-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-2day" />
@@ -1914,7 +1914,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/zagora-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-2day" />
@@ -1929,7 +1929,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/zagora-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zagora-2day" />
@@ -1944,7 +1944,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/ouarzazate-fint-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-fint-2day" />
@@ -1959,7 +1959,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/ouarzazate-fint-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-fint-2day" />
@@ -1974,7 +1974,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/ouarzazate-fint-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-fint-2day" />
@@ -1989,7 +1989,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/ouarzazate-fint-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-fint-2day" />
@@ -2004,7 +2004,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/ouzoud-iminifri-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouzoud-iminifri-2day" />
@@ -2019,7 +2019,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/ouzoud-iminifri-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouzoud-iminifri-2day" />
@@ -2034,7 +2034,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/ouzoud-iminifri-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouzoud-iminifri-2day" />
@@ -2049,7 +2049,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/ouzoud-iminifri-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouzoud-iminifri-2day" />
@@ -2064,7 +2064,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/morocco-kasbah-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-kasbah-5day" />
@@ -2079,7 +2079,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/morocco-kasbah-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-kasbah-5day" />
@@ -2094,7 +2094,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/morocco-kasbah-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-kasbah-5day" />
@@ -2109,7 +2109,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/morocco-kasbah-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-kasbah-5day" />
@@ -2124,7 +2124,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/agadir-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-merzouga-4day" />
@@ -2139,7 +2139,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/agadir-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-merzouga-4day" />
@@ -2154,7 +2154,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/agadir-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-merzouga-4day" />
@@ -2169,7 +2169,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/agadir-merzouga-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-merzouga-4day" />
@@ -2184,7 +2184,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-imlil</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-imlil" />
@@ -2199,7 +2199,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-imlil</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-imlil" />
@@ -2214,7 +2214,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-imlil</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-imlil" />
@@ -2229,7 +2229,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-imlil</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-imlil" />
@@ -2244,7 +2244,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/atlas-mountains-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-mountains-day" />
@@ -2259,7 +2259,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/atlas-mountains-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-mountains-day" />
@@ -2274,7 +2274,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/atlas-mountains-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-mountains-day" />
@@ -2289,7 +2289,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/atlas-mountains-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-mountains-day" />
@@ -2304,7 +2304,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/imlil-kasbah-toubkal</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imlil-kasbah-toubkal" />
@@ -2319,7 +2319,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/imlil-kasbah-toubkal</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imlil-kasbah-toubkal" />
@@ -2334,7 +2334,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/imlil-kasbah-toubkal</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imlil-kasbah-toubkal" />
@@ -2349,7 +2349,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/imlil-kasbah-toubkal</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imlil-kasbah-toubkal" />
@@ -2364,7 +2364,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/toubkal-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-2day" />
@@ -2379,7 +2379,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/toubkal-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-2day" />
@@ -2394,7 +2394,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/toubkal-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-2day" />
@@ -2409,7 +2409,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/toubkal-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-2day" />
@@ -2424,7 +2424,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/toubkal-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-3day" />
@@ -2439,7 +2439,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/toubkal-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-3day" />
@@ -2454,7 +2454,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/toubkal-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-3day" />
@@ -2469,7 +2469,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/toubkal-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-3day" />
@@ -2484,7 +2484,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/atlas-trek-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-trek-3day" />
@@ -2499,7 +2499,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/atlas-trek-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-trek-3day" />
@@ -2514,7 +2514,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/atlas-trek-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-trek-3day" />
@@ -2529,7 +2529,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/atlas-trek-3day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/atlas-trek-3day" />
@@ -2544,7 +2544,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/toubkal-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-4day" />
@@ -2559,7 +2559,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/toubkal-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-4day" />
@@ -2574,7 +2574,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/toubkal-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-4day" />
@@ -2589,7 +2589,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/toubkal-4day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-4day" />
@@ -2604,7 +2604,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-ait-bouguemaz</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ait-bouguemaz" />
@@ -2619,7 +2619,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-ait-bouguemaz</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ait-bouguemaz" />
@@ -2634,7 +2634,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-ait-bouguemaz</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ait-bouguemaz" />
@@ -2649,7 +2649,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-ait-bouguemaz</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-ait-bouguemaz" />
@@ -2664,7 +2664,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-essaouira</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira" />
@@ -2679,7 +2679,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-essaouira</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira" />
@@ -2694,7 +2694,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-essaouira</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira" />
@@ -2709,7 +2709,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-essaouira</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira" />
@@ -2724,7 +2724,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-essaouira-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira-2day" />
@@ -2739,7 +2739,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-essaouira-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira-2day" />
@@ -2754,7 +2754,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-essaouira-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira-2day" />
@@ -2769,7 +2769,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-essaouira-2day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-essaouira-2day" />
@@ -2784,7 +2784,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-agadir</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agadir" />
@@ -2799,7 +2799,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-agadir</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agadir" />
@@ -2814,7 +2814,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-agadir</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agadir" />
@@ -2829,7 +2829,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-agadir</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-agadir" />
@@ -2844,7 +2844,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/essaouira-private</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/essaouira-private" />
@@ -2859,7 +2859,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/essaouira-private</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/essaouira-private" />
@@ -2874,7 +2874,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/essaouira-private</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/essaouira-private" />
@@ -2889,7 +2889,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/essaouira-private</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/essaouira-private" />
@@ -2904,7 +2904,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/agadir-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-day" />
@@ -2919,7 +2919,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/agadir-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-day" />
@@ -2934,7 +2934,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/agadir-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-day" />
@@ -2949,7 +2949,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/agadir-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agadir-day" />
@@ -2964,7 +2964,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/casablanca-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-6day" />
@@ -2979,7 +2979,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/casablanca-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-6day" />
@@ -2994,7 +2994,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/casablanca-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-6day" />
@@ -3009,7 +3009,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/casablanca-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-6day" />
@@ -3024,7 +3024,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/chefchaouen-sahara-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/chefchaouen-sahara-6day" />
@@ -3039,7 +3039,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/chefchaouen-sahara-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/chefchaouen-sahara-6day" />
@@ -3054,7 +3054,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/chefchaouen-sahara-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/chefchaouen-sahara-6day" />
@@ -3069,7 +3069,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/chefchaouen-sahara-6day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/chefchaouen-sahara-6day" />
@@ -3084,7 +3084,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-tangier-7day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-tangier-7day" />
@@ -3099,7 +3099,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-tangier-7day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-tangier-7day" />
@@ -3114,7 +3114,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-tangier-7day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-tangier-7day" />
@@ -3129,7 +3129,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-tangier-7day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-tangier-7day" />
@@ -3144,7 +3144,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/imperial-cities-chefchaouen-8day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imperial-cities-chefchaouen-8day" />
@@ -3159,7 +3159,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/imperial-cities-chefchaouen-8day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imperial-cities-chefchaouen-8day" />
@@ -3174,7 +3174,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/imperial-cities-chefchaouen-8day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imperial-cities-chefchaouen-8day" />
@@ -3189,7 +3189,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/imperial-cities-chefchaouen-8day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/imperial-cities-chefchaouen-8day" />
@@ -3204,7 +3204,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/morocco-discovery-10day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-discovery-10day" />
@@ -3219,7 +3219,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/morocco-discovery-10day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-discovery-10day" />
@@ -3234,7 +3234,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/morocco-discovery-10day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-discovery-10day" />
@@ -3249,7 +3249,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/morocco-discovery-10day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/morocco-discovery-10day" />
@@ -3264,7 +3264,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/toubkal-sahara-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-sahara-5day" />
@@ -3279,7 +3279,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/toubkal-sahara-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-sahara-5day" />
@@ -3294,7 +3294,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/toubkal-sahara-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-sahara-5day" />
@@ -3309,7 +3309,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/toubkal-sahara-5day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/toubkal-sahara-5day" />
@@ -3324,7 +3324,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/blue-pearl</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/blue-pearl" />
@@ -3339,7 +3339,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/blue-pearl</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/blue-pearl" />
@@ -3354,7 +3354,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/blue-pearl</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/blue-pearl" />
@@ -3369,7 +3369,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/blue-pearl</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/blue-pearl" />
@@ -3384,7 +3384,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-walking</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-walking" />
@@ -3399,7 +3399,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-walking</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-walking" />
@@ -3414,7 +3414,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-walking</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-walking" />
@@ -3429,7 +3429,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-walking</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-walking" />
@@ -3444,7 +3444,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/fez-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-city-tour" />
@@ -3459,7 +3459,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/fez-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-city-tour" />
@@ -3474,7 +3474,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/fez-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-city-tour" />
@@ -3489,7 +3489,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/fez-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fez-city-tour" />
@@ -3504,7 +3504,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/casablanca-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-city-tour" />
@@ -3519,7 +3519,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/casablanca-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-city-tour" />
@@ -3534,7 +3534,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/casablanca-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-city-tour" />
@@ -3549,7 +3549,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/casablanca-city-tour</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-city-tour" />
@@ -3564,7 +3564,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/casablanca-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-day" />
@@ -3579,7 +3579,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/casablanca-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-day" />
@@ -3594,7 +3594,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/casablanca-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-day" />
@@ -3609,7 +3609,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/casablanca-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/casablanca-day" />
@@ -3624,7 +3624,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/ouarzazate-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-day" />
@@ -3639,7 +3639,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/ouarzazate-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-day" />
@@ -3654,7 +3654,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/ouarzazate-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-day" />
@@ -3669,7 +3669,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/ouarzazate-day</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/ouarzazate-day" />
@@ -3684,7 +3684,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/royal-riad</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/royal-riad" />
@@ -3699,7 +3699,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/royal-riad</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/royal-riad" />
@@ -3714,7 +3714,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/royal-riad</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/royal-riad" />
@@ -3729,7 +3729,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/royal-riad</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/royal-riad" />
@@ -3744,7 +3744,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/hot-air-balloon</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/hot-air-balloon" />
@@ -3759,7 +3759,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/hot-air-balloon</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/hot-air-balloon" />
@@ -3774,7 +3774,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/hot-air-balloon</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/hot-air-balloon" />
@@ -3789,7 +3789,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/hot-air-balloon</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/hot-air-balloon" />
@@ -3804,7 +3804,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/quad-palmeraie</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/quad-palmeraie" />
@@ -3819,7 +3819,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/quad-palmeraie</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/quad-palmeraie" />
@@ -3834,7 +3834,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/quad-palmeraie</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/quad-palmeraie" />
@@ -3849,7 +3849,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/quad-palmeraie</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/quad-palmeraie" />
@@ -3864,7 +3864,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/agafay-buggy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agafay-buggy" />
@@ -3879,7 +3879,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/agafay-buggy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agafay-buggy" />
@@ -3894,7 +3894,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/agafay-buggy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agafay-buggy" />
@@ -3909,7 +3909,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/agafay-buggy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/agafay-buggy" />
@@ -3924,7 +3924,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/paragliding-kik</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/paragliding-kik" />
@@ -3939,7 +3939,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/paragliding-kik</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/paragliding-kik" />
@@ -3954,7 +3954,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/paragliding-kik</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/paragliding-kik" />
@@ -3969,7 +3969,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/paragliding-kik</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/paragliding-kik" />
@@ -3984,7 +3984,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/zipline-terres-amanar</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zipline-terres-amanar" />
@@ -3999,7 +3999,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/zipline-terres-amanar</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zipline-terres-amanar" />
@@ -4014,7 +4014,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/zipline-terres-amanar</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zipline-terres-amanar" />
@@ -4029,7 +4029,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/zipline-terres-amanar</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/zipline-terres-amanar" />
@@ -4044,7 +4044,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/jet-ski-lalla</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/jet-ski-lalla" />
@@ -4059,7 +4059,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/jet-ski-lalla</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/jet-ski-lalla" />
@@ -4074,7 +4074,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/jet-ski-lalla</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/jet-ski-lalla" />
@@ -4089,7 +4089,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/jet-ski-lalla</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/jet-ski-lalla" />
@@ -4104,7 +4104,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/taghazout-surf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/taghazout-surf" />
@@ -4119,7 +4119,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/taghazout-surf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/taghazout-surf" />
@@ -4134,7 +4134,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/taghazout-surf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/taghazout-surf" />
@@ -4149,7 +4149,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/taghazout-surf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/taghazout-surf" />
@@ -4164,7 +4164,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/sandboarding-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/sandboarding-agafay" />
@@ -4179,7 +4179,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/sandboarding-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/sandboarding-agafay" />
@@ -4194,7 +4194,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/sandboarding-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/sandboarding-agafay" />
@@ -4209,7 +4209,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/sandboarding-agafay</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/sandboarding-agafay" />
@@ -4224,7 +4224,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/fantasia-chez-ali</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fantasia-chez-ali" />
@@ -4239,7 +4239,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/fantasia-chez-ali</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fantasia-chez-ali" />
@@ -4254,7 +4254,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/fantasia-chez-ali</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fantasia-chez-ali" />
@@ -4269,7 +4269,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/fantasia-chez-ali</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/fantasia-chez-ali" />
@@ -4284,7 +4284,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/moroccan-cooking-class</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/moroccan-cooking-class" />
@@ -4299,7 +4299,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/moroccan-cooking-class</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/moroccan-cooking-class" />
@@ -4314,7 +4314,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/moroccan-cooking-class</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/moroccan-cooking-class" />
@@ -4329,7 +4329,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/moroccan-cooking-class</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/moroccan-cooking-class" />
@@ -4344,7 +4344,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-hammam-spa</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-hammam-spa" />
@@ -4359,7 +4359,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-hammam-spa</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-hammam-spa" />
@@ -4374,7 +4374,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-hammam-spa</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-hammam-spa" />
@@ -4389,7 +4389,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-hammam-spa</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-hammam-spa" />
@@ -4404,7 +4404,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/marrakech-airport-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-airport-transfer" />
@@ -4419,7 +4419,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/marrakech-airport-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-airport-transfer" />
@@ -4434,7 +4434,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/marrakech-airport-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-airport-transfer" />
@@ -4449,7 +4449,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/marrakech-airport-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/marrakech-airport-transfer" />
@@ -4464,7 +4464,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/intercity-private-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/intercity-private-transfer" />
@@ -4479,7 +4479,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/intercity-private-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/intercity-private-transfer" />
@@ -4494,7 +4494,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/intercity-private-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/intercity-private-transfer" />
@@ -4509,7 +4509,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/intercity-private-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/intercity-private-transfer" />
@@ -4524,7 +4524,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/tours/vip-mercedes-vclass-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/vip-mercedes-vclass-transfer" />
@@ -4539,7 +4539,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/tours/vip-mercedes-vclass-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/vip-mercedes-vclass-transfer" />
@@ -4554,7 +4554,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/tours/vip-mercedes-vclass-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/vip-mercedes-vclass-transfer" />
@@ -4569,7 +4569,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/tours/vip-mercedes-vclass-transfer</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/tours/vip-mercedes-vclass-transfer" />
@@ -4584,7 +4584,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog/high-atlas-hiking-survival-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/high-atlas-hiking-survival-guide" />
@@ -4599,7 +4599,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog/high-atlas-hiking-survival-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/high-atlas-hiking-survival-guide" />
@@ -4614,7 +4614,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog/high-atlas-hiking-survival-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/high-atlas-hiking-survival-guide" />
@@ -4629,7 +4629,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog/high-atlas-hiking-survival-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/high-atlas-hiking-survival-guide" />
@@ -4644,7 +4644,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog/sahara-desert-packing-survival</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/sahara-desert-packing-survival" />
@@ -4659,7 +4659,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog/sahara-desert-packing-survival</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/sahara-desert-packing-survival" />
@@ -4674,7 +4674,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog/sahara-desert-packing-survival</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/sahara-desert-packing-survival" />
@@ -4689,7 +4689,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog/sahara-desert-packing-survival</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/sahara-desert-packing-survival" />
@@ -4704,7 +4704,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog/medina-souk-bargaining-etiquette</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/medina-souk-bargaining-etiquette" />
@@ -4719,7 +4719,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog/medina-souk-bargaining-etiquette</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/medina-souk-bargaining-etiquette" />
@@ -4734,7 +4734,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog/medina-souk-bargaining-etiquette</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/medina-souk-bargaining-etiquette" />
@@ -4749,7 +4749,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog/medina-souk-bargaining-etiquette</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/medina-souk-bargaining-etiquette" />
@@ -4764,7 +4764,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog/morocco-culinary-street-food-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-culinary-street-food-guide" />
@@ -4779,7 +4779,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog/morocco-culinary-street-food-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-culinary-street-food-guide" />
@@ -4794,7 +4794,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog/morocco-culinary-street-food-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-culinary-street-food-guide" />
@@ -4809,7 +4809,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog/morocco-culinary-street-food-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-culinary-street-food-guide" />
@@ -4824,7 +4824,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog/morocco-family-travel-safety</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-family-travel-safety" />
@@ -4839,7 +4839,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog/morocco-family-travel-safety</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-family-travel-safety" />
@@ -4854,7 +4854,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog/morocco-family-travel-safety</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-family-travel-safety" />
@@ -4869,7 +4869,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog/morocco-family-travel-safety</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/morocco-family-travel-safety" />
@@ -4884,7 +4884,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/blog/when-to-visit-morocco-weather-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/when-to-visit-morocco-weather-guide" />
@@ -4899,7 +4899,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/fr/blog/when-to-visit-morocco-weather-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/when-to-visit-morocco-weather-guide" />
@@ -4914,7 +4914,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/es/blog/when-to-visit-morocco-weather-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/when-to-visit-morocco-weather-guide" />
@@ -4929,7 +4929,7 @@
   </url>
   <url>
     <loc>https://extrasmiletravel.com/ar/blog/when-to-visit-morocco-weather-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://extrasmiletravel.com/blog/when-to-visit-morocco-weather-guide" />

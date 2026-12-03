@@ -14,6 +14,7 @@ import { buildWhatsAppUrl } from "@/data/contactInfo";
 const FAVORITES_HERO_BG =
   "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/4d/c3/07/ii.jpg?w=1600&h=-1&s=1";
 import { tours } from "@/data/tours";
+import { formatTourPriceTag } from "@/data/tourPricing";
 import { useCurrency } from "@/services/currency";
 import { useFavorites } from "@/services/favorites";
 import { useTranslation, type LanguageCode } from "@/services/i18n";
@@ -272,7 +273,7 @@ function FavoritesPage() {
                           </span>
                           {raw.from && (
                             <span className="font-bold text-ink text-sm">
-                              {copy.fromPrefix} {formatPrice(raw.from)}
+                              {copy.fromPrefix} {formatTourPriceTag(raw.slug, raw.from, formatPrice, language)}
                             </span>
                           )}
                         </div>

@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { tours } from "@/data/tours";
+import { formatTourPriceTag } from "@/data/tourPricing";
 import { TRIPADVISOR_SUMMARY, verifiedTripAdvisorReviews } from "@/data/tripadvisorReviews";
 import { useFavorites } from "@/services/favorites";
 import { useTranslation } from "@/services/i18n";
@@ -277,7 +278,7 @@ function ToursPage() {
           </div>
           {rawTour.from && (
             <span className="font-display text-sm font-bold text-ink shrink-0">
-              {t.common.from} {formatPrice(rawTour.from)}
+              {t.common.from} {formatTourPriceTag(rawTour.slug, rawTour.from, formatPrice, language)}
             </span>
           )}
         </div>
@@ -385,7 +386,7 @@ function ToursPage() {
           </div>
           {rawTour.from && (
             <span className="font-display text-base font-bold text-ink">
-              {t.common.from} {formatPrice(rawTour.from)}
+              {t.common.from} {formatTourPriceTag(rawTour.slug, rawTour.from, formatPrice, language)}
             </span>
           )}
         </div>

@@ -31,7 +31,9 @@ import heroSaharaImg from "@/assets/hero-sahara.jpg";
 const CONTACT_HERO_BG = heroSaharaImg;
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, buildWhatsAppUrl } from "@/data/contactInfo";
 import { tours } from "@/data/tours";
+import { formatTourPriceTag, getTourPricingRule } from "@/data/tourPricing";
 import { verifiedTripAdvisorReviews } from "@/data/tripadvisorReviews";
+import { useCurrency } from "@/services/currency";
 import { useTranslation, type LanguageCode } from "@/services/i18n";
 import { localizeCategory, localizeTour } from "@/services/tourLocalization";
 
@@ -276,6 +278,7 @@ const extraCopy: Record<
 
 function ContactPage() {
   const { t, language } = useTranslation();
+  const { formatPrice } = useCurrency();
   const ui = extraCopy[language] || extraCopy.EN;
   const search = Route.useSearch();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -441,7 +444,20 @@ function ContactPage() {
             <Users className="w-3 h-3 text-ink/70" />
             <span>{formData.travelers}</span>
           </span>
+          {selectedTourData && selectedTourData.from && (
+            <>
+              <span>•</span>
+              <span className="font-semibold text-ink">
+                {ui.fromPrefix} {formatTourPriceTag(selectedTourData.slug, selectedTourData.from, formatPrice, language)}
+              </span>
+            </>
+          )}
         </div>
+        {selectedTourData && (
+          <div className="text-[11px] text-ink/70 mt-1 line-clamp-1">
+            {getTourPricingRule(selectedTourData.slug, selectedTourData.from).rateNote}
+          </div>
+        )}
       </div>
       {selectedTourData && (
         <button
@@ -769,7 +785,8 @@ function ContactPage() {
                                 <optgroup key={group.rawCategory} label={`${group.label} (${group.tours.length})`}>
                                   {group.tours.map((localized) => (
                                     <option key={localized.slug} value={localized.slug}>
-                                      {localized.name} ({localized.duration} • {localized.from})
+                                      {localized.name} ({localized.duration} •{" "}
+                                      {formatTourPriceTag(localized.slug, localized.from, formatPrice, language)})
                                     </option>
                                   ))}
                                 </optgroup>

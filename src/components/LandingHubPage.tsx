@@ -23,6 +23,7 @@ import { PageShell } from "@/components/PageShell";
 import { seoHubs, type SeoHubId } from "@/data/seoHubs";
 import { CONTACT_WA_BASE_URL } from "@/data/contactInfo";
 import { tours } from "@/data/tours";
+import { formatTourPriceTag } from "@/data/tourPricing";
 import { useTranslation } from "@/services/i18n";
 import { useCurrency } from "@/services/currency";
 import { useFavorites } from "@/services/favorites";
@@ -277,7 +278,7 @@ export function LandingHubPage({ hubId }: { hubId: SeoHubId }) {
                   </div>
                   {tourItem.from && (
                     <div className="absolute top-4 right-4 px-3 py-1 bg-ink/85 text-white text-[11px] font-semibold rounded-full shadow-xs">
-                      {t.common.from} {formatPrice(tourItem.from)}
+                      {t.common.from} {formatTourPriceTag(tourItem.slug, tourItem.from, formatPrice, language)}
                     </div>
                   )}
                   <button

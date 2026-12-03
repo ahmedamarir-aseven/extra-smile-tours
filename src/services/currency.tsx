@@ -59,16 +59,18 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
 
   const formatPrice = (rawAmount: number | string): string => {
     if (typeof rawAmount === "string") {
-      const numMatch = rawAmount.match(/\d+/);
+      const numMatch = rawAmount.replace(/,/g, "").match(/\d+/);
       if (!numMatch) return rawAmount;
       const eurNum = parseInt(numMatch[0], 10);
       const converted = convertPrice(eurNum);
+      const formatted = converted.toLocaleString("en-US");
       const cfg = currencies[currency];
-      return currency === "MAD" ? `${converted} DH` : `${cfg.symbol}${converted}`;
+      return currency === "MAD" ? `${formatted} DH` : `${cfg.symbol}${formatted}`;
     }
     const converted = convertPrice(rawAmount);
+    const formatted = converted.toLocaleString("en-US");
     const cfg = currencies[currency];
-    return currency === "MAD" ? `${converted} DH` : `${cfg.symbol}${converted}`;
+    return currency === "MAD" ? `${formatted} DH` : `${cfg.symbol}${formatted}`;
   };
 
   return (

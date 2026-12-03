@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { tours } from "@/data/tours";
+import { formatTourPriceTag } from "@/data/tourPricing";
 import { destinations } from "@/data/destinations";
 import { guidebooks } from "@/data/guidebooks";
 import { TripAdvisorSection } from "@/components/TripAdvisorSection";
@@ -363,7 +364,7 @@ function Home() {
                     </div>
                     {tourItem.from && (
                       <div className="absolute top-4 right-4 px-3 py-1 bg-ink/90 backdrop-blur-sm text-white text-[11px] font-semibold rounded-full shadow-xs">
-                        {t.common.from} {formatPrice(tourItem.from)}
+                        {t.common.from} {formatTourPriceTag(tourItem.slug, tourItem.from, formatPrice, language)}
                       </div>
                     )}
                   </div>

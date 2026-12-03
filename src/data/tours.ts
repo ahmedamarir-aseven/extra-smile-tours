@@ -126,7 +126,7 @@ export const tours: Tour[] = [
     name: "Kasbah Telouet & UNESCO Ait Ben Haddou Day Trip",
     oneLiner: "Cross the High Atlas to explore two famous fortified kasbahs.",
     duration: "1 day",
-    from: "€70",
+    from: "€160",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/e1/58/1f/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -146,7 +146,7 @@ export const tours: Tour[] = [
     name: "Oukaimden Ski Resort & High Atlas Snow Peaks Day Trip",
     oneLiner: "Journey to North Africa's highest ski resort (2,650m).",
     duration: "1 day",
-    from: "€35",
+    from: "€30",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/66/0b/41/getlstd-property-photo.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -186,7 +186,7 @@ export const tours: Tour[] = [
     name: "Agadir to Marrakech Guided Day Trip",
     oneLiner: "Travel from coastal Agadir to explore the Imperial Red City.",
     duration: "1 day",
-    from: "€160",
+    from: "€200",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/fb/25/a5/caption.jpg?w=1400&h=-1&s=1",
     blurb:
@@ -206,7 +206,7 @@ export const tours: Tour[] = [
     name: "Casablanca to Marrakech Private Day Trip",
     oneLiner: "Discover the magic of Marrakech on a day trip from Casablanca.",
     duration: "1 day",
-    from: "€160",
+    from: "€220",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/53/ac/dd/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -226,7 +226,7 @@ export const tours: Tour[] = [
     name: "Casablanca to Fez Imperial City Day Trip",
     oneLiner: "Explore Fes el-Bali medina & tanneries on a day trip from Casablanca.",
     duration: "1 day",
-    from: "€90",
+    from: "€220",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/97/99/a0/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -246,7 +246,7 @@ export const tours: Tour[] = [
     name: "Casablanca to Rabat Capital Day Trip",
     oneLiner: "Hassan Tower, Royal Mausoleum & Kasbah of the Udayas.",
     duration: "1 day",
-    from: "€70",
+    from: "€110",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/4c/87/e0/kasbahs-ait-ben-haddou.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -266,7 +266,7 @@ export const tours: Tour[] = [
     name: "Fez to Chefchaouen Blue Pearl Day Trip",
     oneLiner: "Wander the dreamy blue streets of Chefchaouen from Fez.",
     duration: "1 day",
-    from: "€35",
+    from: "€40",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/dc/70/4d/chefchaouen-blue-painted.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -286,7 +286,7 @@ export const tours: Tour[] = [
     name: "Fez to Volubilis, Moulay Idriss & Meknes Day Trip",
     oneLiner: "Roman ruins, holy pilgrimage town, and Bab Mansour imperial gate.",
     duration: "1 day",
-    from: "€40",
+    from: "€35",
     category: "Day Trip",
     image: "https://images.unsplash.com/photo-1549944850-84e00be42151?q=80&w=1200&auto=format&fit=crop",
     blurb:
@@ -307,7 +307,7 @@ export const tours: Tour[] = [
     name: "Tangier to Chefchaouen Blue City Day Trip",
     oneLiner: "Rif Mountain drive from Tangier port to Chefchaouen.",
     duration: "1 day",
-    from: "€40",
+    from: "€45",
     category: "Day Trip",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/9b/2c/0b/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -329,7 +329,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Merzouga Desert 3-Day Tour",
     oneLiner: "The iconic Sahara journey across Atlas passes to Erg Chebbi dunes.",
     duration: "3 days",
-    from: "€125",
+    from: "€360",
     category: "Desert Tour",
     image: desert,
     blurb:
@@ -372,7 +372,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Fes 3-Day Desert Tour",
     oneLiner: "The seamless Sahara traverse connecting Marrakech and Fes.",
     duration: "3 days",
-    from: "€150",
+    from: "€390",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/df/9e/c2/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -415,7 +415,7 @@ export const tours: Tour[] = [
     name: "Fes to Marrakech 3-Day Desert Tour",
     oneLiner: "Reverse Sahara adventure starting in Fes and ending in Marrakech.",
     duration: "3 days",
-    from: "€130",
+    from: "€390",
     category: "Desert Tour",
     image: tourFes,
     blurb:
@@ -451,7 +451,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Merzouga 4-Day Extended Desert Tour",
     oneLiner: "Unrushed 4-day Sahara journey with extra dune & oasis time.",
     duration: "4 days",
-    from: "€240",
+    from: "€470",
     category: "Desert Tour",
     image: destMerzouga,
     blurb:
@@ -471,7 +471,7 @@ export const tours: Tour[] = [
     name: "Zagora & Merzouga 4-Day Double Desert Circuit",
     oneLiner: "Explore both Draa Valley Zagora & golden Erg Chebbi dunes.",
     duration: "4 days",
-    from: "€360",
+    from: "€490",
     category: "Desert Tour",
     image: "https://images.pexels.com/photos/37684084/pexels-photo-37684084.jpeg",
     blurb:
@@ -491,7 +491,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Fes 4-Day Relaxed Desert Journey",
     oneLiner: "A leisurely 4-day traverse from Marrakech to Fes via Sahara.",
     duration: "4 days",
-    from: "€180",
+    from: "€490",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/70/94/da/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -511,7 +511,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Erg Chigaga Wild Desert 4-Day",
     oneLiner: "Off-road 4x4 expedition into Morocco's wildest and highest dunes.",
     duration: "4 days",
-    from: "€240",
+    from: "€650",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/73/58/79/caption.jpg?w=1400&h=-1&s=1",
     blurb:
@@ -531,7 +531,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Zagora 2-Day Desert Tour",
     oneLiner: "The classic short Sahara getaway with sunset camel ride.",
     duration: "2 days",
-    from: "€75",
+    from: "€220",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/5a/74/af/atlas-mountains-agafay.jpg?w=1200&h=1200&s=1",
     blurb:
@@ -549,7 +549,7 @@ export const tours: Tour[] = [
     name: "Ouarzazate, Ait Ben Haddou & Fint Oasis 2-Day Tour",
     oneLiner: "Desert cinema gate, film-set kasbahs, and lush palm oasis.",
     duration: "2 days",
-    from: "€150",
+    from: "€230",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/aa/eb/21/desert-family-tour.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -567,7 +567,7 @@ export const tours: Tour[] = [
     name: "Ouzoud Waterfalls & Imi n'Ifri Natural Bridge 2-Day",
     oneLiner: "Mighty 110m cascades and natural rock bridge adventure.",
     duration: "2 days",
-    from: "€150",
+    from: "€220",
     category: "Mountain Escape",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/eb/63/75/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -585,7 +585,7 @@ export const tours: Tour[] = [
     name: "Moroccan Desert & Southern Kasbahs 5-Day Experience",
     oneLiner: "Deep exploration of Todra canyon, Merzouga sand dunes & Draa oases.",
     duration: "5 days",
-    from: "€390",
+    from: "€590",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/4c/87/d8/kasbahs-ait-ben-haddou.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -604,7 +604,7 @@ export const tours: Tour[] = [
     name: "Agadir to Merzouga Sahara Desert Circuit 4-Day",
     oneLiner: "Depart Atlantic Agadir to Taroudant, saffron fields & Erg Chebbi.",
     duration: "4 days",
-    from: "€360",
+    from: "€520",
     category: "Desert Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/24/91/16/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -667,7 +667,7 @@ export const tours: Tour[] = [
     name: "Imlil & Kasbah Toubkal Luxury Lunch Day Trip",
     oneLiner: "Guided walk through Imlil villages with gourmet lunch at Kasbah Toubkal.",
     duration: "1 day",
-    from: "€70",
+    from: "€90",
     category: "Mountain Escape",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/25/06/02/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -687,7 +687,7 @@ export const tours: Tour[] = [
     name: "Mount Toubkal Summit Climb 2 Days",
     oneLiner: "Conquer North Africa's highest summit (4,167m) with mountain guides.",
     duration: "2 days",
-    from: "€110",
+    from: "€210",
     category: "Adventure",
     image: "https://images.pexels.com/photos/35641252/pexels-photo-35641252.jpeg",
     blurb:
@@ -705,7 +705,7 @@ export const tours: Tour[] = [
     name: "Mount Toubkal Ascent 3 Days (Acclimatization Route)",
     oneLiner: "A gradual, acclimatized summit climb via Azzaden Valley.",
     duration: "3 days",
-    from: "€195",
+    from: "€290",
     category: "Adventure",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/22/7b/13/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -724,7 +724,7 @@ export const tours: Tour[] = [
     name: "Atlas Three Valleys 3-Day Trekking Loop",
     oneLiner: "Immerse in Berber mountain culture without extreme high summits.",
     duration: "3 days",
-    from: "€150",
+    from: "€260",
     category: "Adventure",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/25/06/02/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -743,7 +743,7 @@ export const tours: Tour[] = [
     name: "Mount Toubkal Circuit 4-Day Trek",
     oneLiner: "The complete High Atlas circumnavigation & summit challenge.",
     duration: "4 days",
-    from: "€260",
+    from: "€360",
     category: "Adventure",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/c4/fe/dc/from-marrakech-atlas.jpg?w=1200&h=1200&s=1",
     blurb:
@@ -784,7 +784,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Essaouira Coastal Escape",
     oneLiner: "Ramparts, fresh seafood, argan trees, and blue port waters.",
     duration: "1 day",
-    from: "€25",
+    from: "€22",
     category: "Coastal Escape",
     image: essaouira,
     blurb:
@@ -806,7 +806,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Essaouira 2-Day Relaxing Retreat",
     oneLiner: "Overnight coastal riad stay with sunset rampart views.",
     duration: "2 days",
-    from: "€150",
+    from: "€220",
     category: "Coastal Escape",
     image: tourEssaouira,
     blurb:
@@ -845,7 +845,7 @@ export const tours: Tour[] = [
     name: "Private Essaouira Coastal Escapade",
     oneLiner: "Dedicated private transfer & tailored coastal day trip.",
     duration: "1 day",
-    from: "€140",
+    from: "€130",
     category: "Coastal Escape",
     image: destEssaouira,
     blurb:
@@ -865,7 +865,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Agadir Day Trip",
     oneLiner: "Sunshine resort, ocean breeze, and souk shopping.",
     duration: "1 day",
-    from: "€150",
+    from: "€200",
     category: "Coastal Escape",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/53/ac/dd/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -887,7 +887,7 @@ export const tours: Tour[] = [
     name: "Casablanca to Sahara Desert & Imperial Cities 6-Day",
     oneLiner: "The grand circuit connecting Casablanca, Fes, Merzouga & Marrakech.",
     duration: "6 days",
-    from: "€450",
+    from: "€790",
     category: "Circuit Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/4d/c3/07/ii.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -915,7 +915,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Blue Pearl Chefchaouen & Sahara 6-Day",
     oneLiner: "From the golden sand dunes to the famous blue mountain city.",
     duration: "6 days",
-    from: "€550",
+    from: "€820",
     category: "Circuit Tour",
     image: destChefchaouen,
     blurb:
@@ -937,7 +937,7 @@ export const tours: Tour[] = [
     name: "Marrakech to Tangier Grand Moroccan Circuit 7-Day",
     oneLiner: "The ultimate cross-country circuit from South to North.",
     duration: "7 days",
-    from: "€750",
+    from: "€990",
     category: "Circuit Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/73/58/79/caption.jpg?w=1400&h=-1&s=1",
     blurb:
@@ -960,7 +960,7 @@ export const tours: Tour[] = [
     name: "Imperial Cities & Chefchaouen Grand Tour 8-Day",
     oneLiner: "Four imperial capitals, Roman ruins & the Blue Pearl.",
     duration: "8 days",
-    from: "€490",
+    from: "€1,090",
     category: "Circuit Tour",
     image: "https://images.pexels.com/photos/35891424/pexels-photo-35891424.jpeg",
     blurb:
@@ -980,7 +980,7 @@ export const tours: Tour[] = [
     name: "Morocco Discovery Grand Loop 10-Day",
     oneLiner: "The ultimate 10-day immersive exploration of the Kingdom.",
     duration: "10 days",
-    from: "€790",
+    from: "€1,390",
     category: "Circuit Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/65/8d/d2/3-days-desert-tour-from.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -1001,7 +1001,7 @@ export const tours: Tour[] = [
     name: "Toubkal Summit & Sahara Desert 5-Day Combo",
     oneLiner: "Climb North Africa's highest peak and sleep in Sahara dunes.",
     duration: "5 days",
-    from: "€490",
+    from: "€620",
     category: "Circuit Tour",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/v2/photo-o/35/50/2a/54/image.jpg?w=1200&h=1200&s=1",
     blurb:
@@ -1023,7 +1023,7 @@ export const tours: Tour[] = [
     name: "Chefchaouen & Northern Highlights 4-Day",
     oneLiner: "Indigo alleyways, Rif mountains, and Roman ruins.",
     duration: "4 days",
-    from: "€380",
+    from: "€520",
     category: "Culture",
     image: tourChefchaouen,
     blurb:
@@ -1043,7 +1043,7 @@ export const tours: Tour[] = [
     name: "Guided Marrakech Medina & Secret Souks Walk",
     oneLiner: "Licensed local guide uncovering hidden palaces & artisan alleys.",
     duration: "1 day",
-    from: "€20",
+    from: "€30",
     category: "Culture",
     image: tourMarrakech,
     blurb:
@@ -1064,7 +1064,7 @@ export const tours: Tour[] = [
     name: "Guided Fez Medina & Tanneries Private Walking Tour",
     oneLiner: "Tanneries, madrasas, and master artisans in Fes el-Bali.",
     duration: "1 day",
-    from: "€25",
+    from: "€30",
     category: "Culture",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/13/ff/a5/chouara-tannery.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -1125,7 +1125,7 @@ export const tours: Tour[] = [
     name: "Ouarzazate & Aït Ben Haddou Kasbah Day Trip",
     oneLiner: "Hollywood of Morocco & UNESCO film-set earthen fortress.",
     duration: "1 day",
-    from: "€30",
+    from: "€28",
     category: "Culture",
     image: aitbenhaddou,
     blurb:
@@ -1189,7 +1189,7 @@ export const tours: Tour[] = [
     name: "Marrakech Palmeraie Quad Biking Adventure",
     oneLiner: "Thrilling 2-hour quad bike trail across palm groves & Berber hamlets.",
     duration: "3 hours",
-    from: "€39",
+    from: "€40",
     category: "Adventure & Activities",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/24/91/14/caption.jpg?w=1200&h=-1&s=1",
     blurb:
@@ -1347,7 +1347,7 @@ export const tours: Tour[] = [
     name: "Authentic Moroccan Cooking Class & Souk Tour",
     oneLiner: "Shop spice markets and cook tagine with a master Dada chef.",
     duration: "4 hours",
-    from: "€25",
+    from: "€35",
     category: "Experiences & Wellness",
     image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/4d/c5/f1/caption.jpg?w=1200&h=1200&s=1",
     blurb:

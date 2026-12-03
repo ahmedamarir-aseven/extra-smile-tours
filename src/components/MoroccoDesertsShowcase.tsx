@@ -775,7 +775,7 @@ export function MoroccoDesertsShowcase() {
                       <div>
                         <div className="text-[11px] uppercase tracking-wider text-stone-500 font-medium">{dUi.saharaFromLabel}</div>
                         <div className="text-xl sm:text-2xl font-bold text-stone-900">
-                          €125 <span className="text-xs font-normal text-stone-500">{dUi.perPerson}</span>
+                          €360 <span className="text-xs font-normal text-stone-500">{dUi.perPerson}</span>
                         </div>
                       </div>
 
